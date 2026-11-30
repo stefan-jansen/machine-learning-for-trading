@@ -734,11 +734,15 @@ jobs:
           # agree with itself while disagreeing with the Hub - and the selection is what
           # decides whether the prefetch leaves the loaders a weight file to read. It is
           # pure Python and brings no model runtime with it.
+          #
+          # `rapidfuzz` is here because tests/test_ch04_share_classes_stay_separate.py
+          # executes the chapter 4 entity-resolution notebook's matcher, which imports it
+          # at module level. It is one compiled wheel with no dependencies.
           uv pip install --constraint /tmp/locked-constraints.txt \
             pytest pytest-timeout numpy pandas polars pyyaml python-dotenv plotly gymnasium requests \
             scipy statsmodels scikit-learn matplotlib hmmlearn pyarrow nest-asyncio ruff \
             ml4t-diagnostic jupytext papermill ipykernel ml4t-backtest ml4t-data ml4t-engineer databento \
-            huggingface-hub
+            huggingface-hub rapidfuzz
       - name: Run download-logic unit tests
         env:
           PYTHONPATH: ${{ github.workspace }}
