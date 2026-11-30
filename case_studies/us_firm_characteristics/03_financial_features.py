@@ -233,11 +233,11 @@ print(f"Released characteristics consumed: {len(RELEASED)}")
 # high when the market prices a firm below what its accounts say it owns. `CF2P` is cash flow over
 # price and `E2P` earnings over price, the same question asked of two different accounting lines.
 # `PROF` is gross profitability and `ROE` return on equity, two ways of asking how much a firm earns
-# on what it holds. `LME` is log market equity, which is size. `IdioVol` is the volatility of the
-# part of a firm's return that its market exposure does not explain. `r12_2` is the cumulative
-# return from twelve months back to two months back and `r12_7` from twelve back to seven: momentum
-# measured over roughly a year, both stopping short of the most recent month, which tends to
-# reverse rather than continue.
+# on what it holds. `LME` is lagged market equity, the previous month's market capitalization, which
+# is size. `IdioVol` is the volatility of the part of a firm's return that its market exposure does
+# not explain. `r12_2` is the cumulative return from twelve months back to two months back and
+# `r12_7` from twelve back to seven: momentum measured over roughly a year, both stopping short of
+# the most recent month, which tends to reverse rather than continue.
 
 # %%
 MEMBERS = {family.name: [c for c in RELEASED if family.matches(c)] for family in FAMILIES}
