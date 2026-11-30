@@ -166,10 +166,13 @@ VALID_TRANSITIONS: dict[OrderState, dict[OrderEvent, OrderState]] = {
     OrderState.PENDING_NEW: {
         OrderEvent.ACKNOWLEDGE: OrderState.NEW,
         OrderEvent.REJECT: OrderState.REJECTED,
+        OrderEvent.PARTIAL_FILL: OrderState.PARTIALLY_FILLED,  # Fill arrives before the ack
+        OrderEvent.FILL: OrderState.FILLED,  # Fill arrives before the ack
     },
     OrderState.NEW: {
         OrderEvent.ACCEPT: OrderState.ACCEPTED,
         OrderEvent.REJECT: OrderState.REJECTED,
+        OrderEvent.PARTIAL_FILL: OrderState.PARTIALLY_FILLED,  # Fill arrives before the accept
         OrderEvent.FILL: OrderState.FILLED,
         OrderEvent.CANCEL_REQUEST: OrderState.PENDING_CANCEL,
     },
@@ -465,15 +468,11 @@ try:
 except ValueError as e:
     print(f"  Error: {e}")
 
-# Create new order and try invalid sequence
+# A fill that overtakes its acknowledgment is a valid ordering anomaly, not an error
 order2 = Order(id="ORD-002", symbol="MSFT", side="sell", qty=50, order_type="market")
 print(f"\nOrder {order2.id} state: {order2.state.name}")
-
-try:
-    # Try to fill before acknowledgment
-    order2.apply_event(OrderEvent.FILL)
-except ValueError as e:
-    print(f"  Error: {e}")
+order2.apply_event(OrderEvent.FILL, {"qty": 50, "price": 415.20})
+print(f"  Fill before acknowledgment -> {order2.state.name}, filled {order2.filled_qty:g}")
 
 # Invalid fill metadata must be atomic: state, history, and fill accounting
 # remain unchanged after rejection.
@@ -500,8 +499,11 @@ assert after_invalid_fill == before_invalid_fill
 
 
 # %% [markdown]
-# The lifecycle walkthrough shows both valid progress and explicit rejection of invalid
-# transitions.
+# The lifecycle walkthrough shows valid progress, a fill that arrives before its
+# acknowledgment, and explicit rejection of invalid transitions. The acknowledgment that
+# reaches ORD-002 after its fill carries no new information: a broker adapter drops a
+# confirmation for an order already past the state it confirms, instead of passing it to the
+# state machine, where the terminal `FILLED` state would reject it.
 #
 # State machines are useful because they make operational errors impossible to ignore;
 # an illegal broker event becomes a concrete exception instead of silent state corruption.
