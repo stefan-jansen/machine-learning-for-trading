@@ -112,7 +112,7 @@ if FUTURES_START_DATE:
     )
 
 print(f"Futures: {len(futures):,} rows")
-print(f"Products: {futures['product'].unique().to_list()}")
+print(f"Products: {futures['product'].unique().sort().to_list()}")
 print(f"Tenors: {futures['tenor'].unique().sort().to_list()}")
 print(f"Date range: {futures['session_date'].min()} to {futures['session_date'].max()}")
 
@@ -485,6 +485,13 @@ print(f"Cross-asset universe: {ca_etfs['symbol'].n_unique()} assets, {len(ca_etf
 # Rolling beta measures time-varying sensitivity to the market factor:
 #
 # $$\beta_{t,a} = \frac{\text{Cov}(r_a, r_m)_t}{\text{Var}(r_m)_t}$$
+#
+# The panel stacks eight ETFs in one frame, so the rolling window has to restart for each
+# one: computed over the stacked rows, the first windows of every ETF after the first would
+# reach back into the previous ETF's returns. `.over("symbol")` restarts it, after an
+# explicit sort, because a join does not promise to keep its input's row order. The window
+# reports a beta only once it holds all 63 sessions, so `beta_63d` always means what its
+# name says.
 
 # %%
 from ml4t.engineer.features.cross_asset import beta_to_market
@@ -498,11 +505,11 @@ spy_ret = ca_returns.filter(pl.col("symbol") == "SPY").select(
 )
 
 # Join market returns to all ETFs
-ca_with_market = ca_returns.join(spy_ret, on="timestamp", how="inner")
+ca_with_market = ca_returns.join(spy_ret, on="timestamp", how="inner").sort(["symbol", "timestamp"])
 
-# Rolling 63-day beta
+# Rolling 63-day beta, one window per ETF
 beta_df = ca_with_market.with_columns(
-    beta_to_market("ret", "market_ret", window=63).alias("beta_63d")
+    beta_to_market("ret", "market_ret", window=63, min_periods=63).over("symbol").alias("beta_63d")
 )
 
 # Show latest cross-section
