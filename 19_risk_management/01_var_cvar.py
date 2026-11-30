@@ -322,23 +322,34 @@ show_plotly_with_alt(
 # %% [markdown]
 # ## 3. Conditional Value at Risk (CVaR / Expected Shortfall)
 #
-# CVaR is the average loss conditional on a VaR breach. Unlike VaR, CVaR is subadditive
-# and provides full-tail information - both properties that make it the preferred
-# coherent risk measure when tail severity matters more than tail frequency.
+# CVaR, or expected shortfall, is the average loss over the worst $1-\alpha$ share of outcomes.
+# For a continuous distribution this equals the average loss conditional on a VaR breach.
+# Unlike VaR, CVaR is subadditive and provides full-tail information - both properties that
+# make it the preferred coherent risk measure when tail severity matters more than tail
+# frequency.
 
 # %% [markdown]
 # ### Historical CVaR
 #
-# Historical CVaR averages the realized losses that fall beyond the VaR threshold.
+# Historical CVaR averages the worst $(1-\alpha) \cdot n$ realized returns, giving the boundary
+# observation the fractional remainder when that count is not a whole number. Averaging every
+# return at or below the VaR quantile instead is not the same estimator once returns repeat: if
+# the quantile lands on a run of flat days, every one of those days enters the average, the
+# tail covers more than its $1-\alpha$ probability mass, and the result is no longer
+# subadditive.
 
 
 # %%
 def historical_cvar(returns: np.ndarray, confidence: float = 0.95) -> float:
-    """Historical CVaR (Expected Shortfall): $\\mathbb{E}[L \\mid L \\geq \\text{VaR}_\\alpha]$."""
-    alpha = 1 - confidence
-    var_q = np.percentile(returns, alpha * 100)
-    tail_losses = returns[returns <= var_q]
-    return -np.mean(tail_losses)
+    """Historical expected shortfall: the mean loss over the worst $1-\\alpha$ of the sample.
+
+    Each of the n observations carries probability 1/n. The worst floor(m) returns enter in
+    full and the next one with the fractional remainder of m = (1 - confidence) * n, so ties
+    at the VaR threshold cannot widen the tail beyond its stated probability mass.
+    """
+    m = (1 - confidence) * len(returns)
+    weights = np.clip(m - np.arange(len(returns)), 0, 1)
+    return -float(np.dot(np.sort(returns), weights) / m)
 
 
 # %% [markdown]
