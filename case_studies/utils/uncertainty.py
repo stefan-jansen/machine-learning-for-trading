@@ -1425,18 +1425,29 @@ def compute_cohort_metrics(
             out[f"expected_max_sharpe_{suffix}"] = None
             out[f"min_trl_periods_{suffix}"] = None
 
-    # RAS — Rademacher Adjusted Sharpe lower bound on leader Sharpe
+    # RAS - Rademacher Adjusted Sharpe lower bound on leader Sharpe. The bound (Paleologo
+    # 2024, Procedure 8.2) holds for the per-period Sharpe ratio of returns scaled to unit
+    # variance, with the complexity measured on those same scaled returns; its penalties
+    # are per-period quantities. The leader's bound is annualized only after subtracting
+    # them, as 16_strategy_simulation/13_ras_protocol does.
     try:
-        complexity = rademacher_complexity(
+        sigma = trial_matrix.std(axis=0, ddof=1)
+        # A flat trial contributes a zero series: Sharpe 0, and nothing to the supremum.
+        standardized = np.divide(
             trial_matrix,
+            sigma,
+            out=np.zeros_like(trial_matrix, dtype=float),
+            where=sigma > 1e-12,
+        )
+        complexity = rademacher_complexity(
+            standardized,
             n_simulations=rademacher_n_simulations,
             random_state=rademacher_seed,
         )
-        annualized_sharpes = trial_sharpes  # already annualized
         ras_result = cast(
             RASResult,
             ras_sharpe_adjustment(
-                annualized_sharpes,
+                standardized.mean(axis=0),
                 complexity=complexity,
                 n_samples=n_periods,
                 n_strategies=k_trials,
@@ -1445,7 +1456,9 @@ def compute_cohort_metrics(
         )
         out["ras_complexity"] = float(complexity)
         out["ras_n_strategies"] = float(k_trials)
-        out["ras_leader"] = float(ras_result.adjusted_values[trial_leader_idx])
+        out["ras_leader"] = float(
+            ras_result.adjusted_values[trial_leader_idx] * np.sqrt(periods_per_year)
+        )
         # RASResult reports adjusted values, not a p-value, so there is no
         # p-value to surface for the RAS adjustment.
         out["ras_pvalue"] = None
