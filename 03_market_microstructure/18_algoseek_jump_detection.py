@@ -91,8 +91,9 @@ from utils.style import COLORS, show_with_alt
 #
 # `JUMP_ALPHA` is the significance level for the whole session, not for one bar. A
 # session holds dozens of bars, so testing each one at that level independently would
-# flag several a day by chance alone; the threshold computed below is the one that
-# holds the error rate at this level across the session as a whole.
+# flag several a day by chance alone; the threshold computed below targets this level
+# across the session as a whole. It reaches that level only as the volatility window grows,
+# and section 3 measures how far from it the test runs at `LEE_MYKLAND_K`.
 
 # %% tags=["parameters"]
 SYMBOLS = ["AMD", "AMZN", "FB"]
@@ -229,6 +230,7 @@ annual_summary = (
         cont_vol_annual=(pl.col("bv_annual").sqrt()),
         rv_vol_annual=(pl.col("rv_annual").sqrt()),
     )
+    .sort("symbol")
 )
 annual_summary
 
@@ -258,6 +260,11 @@ annual_summary
 # Bonferroni adjustment. Lee and Mykland recommend $K \approx \sqrt n$
 # (≈9 for 78 5-minute bars per day); we use $K = 12$ as a slightly more
 # conservative window.
+#
+# The Gumbel limit assumes the local volatility is known. With $K = 12$ it is estimated
+# from ten pair products, so it is often far too small, the statistic's tails are much
+# heavier than the limit, and the test flags many more bars than $\alpha$ implies. The
+# simulation after the real-data count measures that rate.
 
 
 # %%
@@ -323,9 +330,54 @@ jumps = flagged.filter(pl.col("is_jump"))
 print(f"Bars per session (median): {N_PER_SESSION}")
 print(f"Lee–Mykland critical value at α={JUMP_ALPHA}: {threshold_used:.3f}")
 print(f"Jumps flagged: {jumps.height:,} across {flagged['symbol'].n_unique()} symbols")
-print(
-    f"Jumps per symbol-day: {jumps.height / max(1, flagged.group_by(['symbol', 'date']).len().height):.2f}"
+jumps_per_symbol_day = jumps.height / max(1, flagged.group_by(["symbol", "date"]).len().height)
+print(f"Jumps per symbol-day: {jumps_per_symbol_day:.2f}")
+
+# %% [markdown]
+# ### How often the test fires on sessions without jumps
+#
+# The rejection rule is calibrated on its asymptotic distribution, so the rate it delivers
+# at this window and session length is an empirical question. The cell below answers it by
+# running the same function, threshold and window on simulated sessions of Gaussian
+# returns with constant volatility and no jumps. Every flag on those sessions is a false
+# one, and the share of sessions with at least one flag is the test's actual family-wise
+# error rate, to compare with `JUMP_ALPHA`.
+
+# %%
+N_NULL_SESSIONS = 5_000
+null_rng = np.random.default_rng(7)
+null_returns = pl.DataFrame(
+    {
+        "symbol": "NULL",
+        "date": np.repeat(np.arange(N_NULL_SESSIONS), N_PER_SESSION),
+        "log_return": null_rng.standard_normal(N_NULL_SESSIONS * N_PER_SESSION),
+    }
 )
+null_flags = (
+    lee_mykland_jumps_session(null_returns, k=LEE_MYKLAND_K, threshold=threshold_used)
+    .group_by("date")
+    .agg(pl.col("is_jump").sum())["is_jump"]
+    .to_numpy()
+)
+null_flags_per_session = float(null_flags.mean())
+null_family_wise_rate = float((null_flags > 0).mean())
+print(f"Jump-free sessions simulated: {N_NULL_SESSIONS:,} of {N_PER_SESSION} returns")
+print(f"Flags per jump-free session: {null_flags_per_session:.2f}")
+print(
+    f"Jump-free sessions with at least one flag: {null_family_wise_rate:.1%} "
+    f"(target α = {JUMP_ALPHA:.0%})"
+)
+print(
+    f"Real-data jumps per symbol-day above the jump-free rate: "
+    f"{jumps_per_symbol_day - null_flags_per_session:.2f} of {jumps_per_symbol_day:.2f}"
+)
+
+# %% [markdown]
+# At this window the test flags at least one bar in far more jump-free sessions than the
+# `JUMP_ALPHA` the threshold targets, so a large part of the real-data count is what the test
+# produces without any jumps. Counts at this window compare symbols, days and times of day
+# under the same rule; they are not estimates of how many jumps occurred. A longer window
+# shrinks the excess at the cost of more untestable bars at the start of each session.
 
 # %% [markdown]
 # ## 4. How often do jumps fire and how big are they?
@@ -562,10 +614,12 @@ features.head(10)
 # - Realized variance over-states diffusive risk because it absorbs
 #   jumps; bipower variation gives a jump-robust continuous-variance
 #   estimate and the difference times jump contribution.
-# - The Lee–Mykland test fires the multiple-testing-correct number of
-#   jumps per day in expectation and adapts to time-varying volatility,
-#   so it is comparable across regimes in a way that fixed-threshold
-#   rules are not.
+# - The Lee–Mykland test adapts to time-varying volatility, so it is
+#   comparable across regimes in a way that fixed-threshold rules are
+#   not. Its multiple-testing threshold holds the family-wise level only
+#   asymptotically: with a twelve-bar volatility window it flags many
+#   more jump-free sessions than `JUMP_ALPHA` implies, and section 3
+#   prints the rate to subtract before reading a count as jumps.
 # - The Lee–Mykland jump rate by time of day shows a clear close-of-day
 #   uptick within the testable window (the first `LEE_MYKLAND_K - 1` bars
 #   of each session are not directly testable). See §5 for the printed
