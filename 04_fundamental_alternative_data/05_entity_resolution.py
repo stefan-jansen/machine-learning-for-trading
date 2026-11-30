@@ -731,9 +731,16 @@ class SecurityMaster:
 
 
 # %% [markdown]
-# The four entities below carry exactly the aliases that the two previous stages could not
+# The entities below carry exactly the aliases that the two previous stages could not
 # reach: the former names, the subsidiary brands, and the tickers. Each one is a decision
 # somebody made and recorded, which is what makes it auditable and what makes it correct.
+#
+# Alphabet appears twice because it has two listed share classes: Class A trades as `GOOGL`
+# and Class C as `GOOG`, under one issuer and one CIK. They are separate securities with
+# their own prices and share counts, so each gets its own entry. Listing `GOOG` as an alias
+# of `GOOGL` would merge them, and so would leaving it out: the fuzzy stage scores "goog"
+# against "googl" at 89, well above the threshold, and would return `GOOGL`. A match on the
+# issuer is not a match on the security.
 
 # %%
 master = SecurityMaster()
@@ -746,8 +753,9 @@ master.add(
     "Alphabet Inc.",
     "GOOGL",
     "0001652044",
-    aliases=["Google Inc", "Google LLC", "Google", "GOOGL", "GOOG"],
+    aliases=["Google Inc", "Google LLC", "Google", "GOOGL"],
 )
+master.add("Alphabet Inc. Class C", "GOOG", "0001652044", aliases=["GOOG"])
 
 master.entities
 
@@ -757,6 +765,7 @@ queries = [
     ("Facebook", None),
     ("Google LLC", None),
     ("MSFT", None),
+    ("GOOG", None),
     ("Palantir Technologies", None),
 ]
 pl.DataFrame(
@@ -768,7 +777,9 @@ pl.DataFrame(
 # subsidiary brand - are answered by the alias stage at full confidence, and the name that no
 # entity in the master accounts for comes back unresolved rather than attached to its nearest
 # candidate. That is the whole argument for the alias table: it turns two of the three failure
-# modes from a scoring problem into a lookup, and it makes the third one visible.
+# modes from a scoring problem into a lookup, and it makes the third one visible. `GOOG`
+# resolves to its own Class C entry at the alias stage, not to the Class A listing it is one
+# letter away from.
 
 # %% [markdown]
 # ## Key Takeaways
