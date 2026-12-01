@@ -899,6 +899,12 @@ headline = pl.DataFrame(
 print("Rank-1 headline metrics with 95% CIs:")
 print(headline)
 
+# %% [markdown]
+# The table mixes two units. Sharpe, Sortino and Calmar are annualized; the three DSR rows and
+# the expected maximum Sharpe are per day, as the registry stores them. Multiply those by the
+# square root of 252 to compare them with the Sharpe row. Their signs and p-values are the same
+# on either scale.
+
 # %%
 # Forest plot: selected-lineage metrics with CI bars + reference lines
 ew_val = load_benchmark_metrics(CASE_STUDY, PRIMARY_LABEL, period="validation")
@@ -1019,8 +1025,7 @@ show_with_alt(
 #
 # The companion quantity is the track record length required for a result of this
 # size to become distinguishable from zero. When it exceeds the history
-# available, the honest statement is that the window cannot settle the question,
-# whatever the point estimate.
+# available, the window cannot settle the question, whatever the point estimate.
 
 # %% [markdown]
 # ## §4 Risk and drawdown analysis
