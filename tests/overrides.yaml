@@ -1429,24 +1429,24 @@
   #
   # CANDIDATE_CONFIG is overridden for the reason given under 02: the fixture holds a
   # different slice of the linear grid, and ridge_a100.0 is not in it. Production's
-  # default candidate demonstrates the case the gate exists for - an improvement that
-  # is positive and falls short of the required threshold - so what is worth covering
-  # here is the other branch, a candidate that clears all five criteria.
+  # default candidate falls short of the minimum effect size; ridge_a10000000.0 covers
+  # the other way a candidate is held, a gain above the effect size that the paired test
+  # cannot tell from noise.
   #
-  # ridge_a10000000.0 is the one that does. Measured 2026-09-10 against the shipped
-  # fixture at TOP_K: 10, it promotes on all five: Sharpe improvement +3.49 against 0.20,
+  # Measured 2026-11-29 against the fixture at the `ci` tag with TOP_K: 10: Sharpe
+  # improvement +3.49 against 0.20, paired p-value 0.107 against 0.10 (the two books'
+  # daily returns correlate at 0.43, so the paired 95% interval is [-0.53, +7.96]),
   # signal correlation 0.368 and position agreement 0.341 against 0.30 each, drawdown
-  # ratio 0.58 against 1.25, over the full 63 sessions. The two similarity criteria are
-  # what to watch - they clear by 0.068 and 0.041, so they are what a fixture rebuild
-  # would flip first. The previous pin, ridge_a100000.0, fails on Sharpe improvement at
-  # +0.18 against the required 0.20, which is the same criterion and the same direction
-  # production fails on, so CI was covering the rejection path twice and the promotion
-  # path not at all. Of the fixture's remaining linear configs, ols is the incumbent and
-  # ridge_a0.001 has a registry row whose predictions parquet was never sampled, so it
-  # resolves to nothing.
+  # ratio 0.58 against 1.25, over the full 63 sessions. Every criterion but the p-value
+  # clears, and the decision is to hold. Before the paired test was added this candidate
+  # promoted. No other linear config in the fixture can promote on all six: ols is the
+  # incumbent, ridge_a100000.0 fails on Sharpe improvement at +0.18, and ridge_a0.001 has
+  # a registry row whose predictions parquet was never sampled. The promotion branch is
+  # covered by tests/test_ch26_promotion_needs_a_significant_paired_difference.py.
   #
-  # Nothing asserts the verdict, in this notebook or in the harness, so a fixture rebuild
+  # Nothing in the notebook or the harness asserts the verdict, so a fixture rebuild
   # that moves this model's predictions will silently change which branch CI covers.
+  # The p-value clears its threshold by 0.0075, so it is what a rebuild would flip first.
   # Re-measure after a rebuild, and re-pick from whatever linear configs the rebuilt
   # fixture carries if the margins above have gone.
   parameters:

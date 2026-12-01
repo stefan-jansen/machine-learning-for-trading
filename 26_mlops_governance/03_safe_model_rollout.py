@@ -29,7 +29,7 @@
 #   decision is made by the rule rather than by whoever reads the result.
 # - Check that a candidate is still trading the same kind of book as the model it would
 #   replace, not just earning a better number.
-# - Read a gate that a candidate fails on one criterion and say what would have to change for
+# - Read a gate that a candidate fails and say what would have to change for
 #   it to pass.
 #
 # **Shadow mode** runs a candidate model on live data, records the trades it produces, and
@@ -42,7 +42,7 @@
 # computed, and both models are read from stored prediction sets, so nothing about this
 # comparison depends on the order the notebook happens to evaluate things in.
 #
-# The gate below has five criteria and a candidate has to clear all of them. That structure is
+# The gate below has six criteria and a candidate has to clear all of them. That structure is
 # the lesson: any single criterion can be met by a model that should not be deployed, and a
 # rule with one number in it is a rule that will eventually promote on noise.
 
@@ -69,13 +69,21 @@
 # or the two legs draw from the same assets and every spread falls to near zero; the
 # construction below raises rather than let that happen quietly.
 #
-# **What promotion requires.** All five thresholds are fixed here, before any of them is
+# **What promotion requires.** All six thresholds are fixed here, before any of them is
 # evaluated.
 #
-# `MIN_SHARPE_IMPROVEMENT` is the smallest gain that counts. It is not zero because a
-# sixty-three-session Sharpe estimate carries a standard error of roughly `sqrt(252/63)`, near
-# 2, so a small positive difference between two models is indistinguishable from noise, and a
-# gate that promotes on any improvement promotes on noise about half the time.
+# `MIN_SHARPE_IMPROVEMENT` is the minimum effect size: the smallest gain in annualized Sharpe
+# worth the cost and risk of replacing a running model. It says what improvement would matter,
+# and it is set from that judgment, not from the data.
+#
+# `MAX_P_VALUE` asks the separate question of whether the measured improvement is
+# distinguishable from noise. The noise that matters is the noise in the difference between the
+# two Sharpe ratios, measured on the same sessions. Each ratio on its own carries a standard
+# error near `sqrt(252/63)`, about 2, over sixty-three sessions, but two books that rank the
+# same universe almost the same way share most of that noise, and the difference cancels it. The
+# test therefore resamples the two daily return series together, keeping each session paired, and
+# `N_BOOTSTRAP` is the number of resamples. A candidate can clear the effect size on noise, and it
+# can be significantly better by an amount too small to act on, so the gate requires both.
 #
 # `MIN_OBSERVATION_SESSIONS` is the shortest window the gate will decide on, which stops a
 # candidate being promoted early on a good fortnight.
@@ -102,6 +110,8 @@ ROLLOUT_END = "2015-12-31"
 SHADOW_SESSIONS = 63
 TOP_K = 100
 MIN_SHARPE_IMPROVEMENT = 0.20
+MAX_P_VALUE = 0.10
+N_BOOTSTRAP = 2_000
 MIN_OBSERVATION_SESSIONS = 63
 MIN_SIGNAL_CORRELATION = 0.30
 MIN_POSITION_AGREEMENT = 0.30
@@ -124,6 +134,7 @@ import polars as pl
 import yaml
 from IPython.display import Markdown, display
 
+from case_studies.utils.uncertainty import compute_paired_uncertainty
 from utils.paths import get_case_study_dir, registry_readonly_uri
 from utils.reproducibility import set_global_seeds
 from utils.style import COLORS, FIGSIZE, add_message_title, format_pct_axis, show_with_alt
@@ -554,10 +565,41 @@ shadow_stats
 
 
 # %% [markdown]
+# ### Test the difference on paired sessions
+#
+# The paired test resamples blocks of sessions with the same indices for both books, so every
+# resample compares the two models on the same days, and it records the Sharpe difference each
+# time. The spread of those differences is the uncertainty of the comparison the gate makes. The
+# p-value is two-sided: the share of resampled differences, centred on their mean, that lie as
+# far from zero as the observed one.
+
+
+# %%
+paired_test = compute_paired_uncertainty(
+    shadow_pivot[candidate].to_numpy(),
+    shadow_pivot[incumbent].to_numpy(),
+    periods_per_year=TRADING_DAYS_PER_YEAR,
+    label=PRIMARY_LABEL,
+    n_boot=N_BOOTSTRAP,
+    seed=SEED,
+)
+print(
+    f"Sharpe difference {paired_test['sharpe_diff']:+.3f}, paired 95% interval "
+    f"[{paired_test['sharpe_diff_ci95_lo']:+.3f}, {paired_test['sharpe_diff_ci95_hi']:+.3f}], "
+    f"p = {paired_test['p_value']:.3f} "
+    f"(block length {paired_test['bootstrap_block_length']:.0f} sessions)"
+)
+print(
+    "Daily return correlation between the two books: "
+    f"{shadow_pivot[candidate].corr(shadow_pivot[incumbent]):.3f}"
+)
+
+
+# %% [markdown]
 # ## 4. Apply the promotion gate
 #
-# The five thresholds were fixed in the settings cell, before any of the numbers above existed.
-# Promotion requires all five, and the reason it is a conjunction rather than a score is that
+# The six thresholds were fixed in the settings cell, before any of the numbers above existed.
+# Promotion requires all six, and the reason it is a conjunction rather than a score is that
 # each criterion covers a way the others can be satisfied by a model that should not be
 # deployed: a Sharpe improvement bought with more risk, a Sharpe improvement inside the
 # estimate's own noise, or a genuine improvement from a strategy that is no longer the strategy
@@ -570,6 +612,7 @@ class PromotionCriteria:
     """What a candidate has to clear to leave shadow mode."""
 
     min_sharpe_improvement: float = MIN_SHARPE_IMPROVEMENT
+    max_p_value: float = MAX_P_VALUE
     min_observation_sessions: int = MIN_OBSERVATION_SESSIONS
     min_signal_correlation: float = MIN_SIGNAL_CORRELATION
     min_position_agreement: float = MIN_POSITION_AGREEMENT
@@ -578,7 +621,7 @@ class PromotionCriteria:
 
 # %% [markdown]
 # Each observed value is compared with the threshold declared for it. The decision is the
-# conjunction of the five rows, so the table below is the whole audit trail: a reader can see
+# conjunction of the six rows, so the table below is the whole audit trail: a reader can see
 # which criterion decided the outcome and by how much.
 
 
@@ -606,6 +649,12 @@ promotion_checks = pd.DataFrame(
             sharpe_improvement,
             criteria.min_sharpe_improvement,
             sharpe_improvement >= criteria.min_sharpe_improvement,
+        ),
+        (
+            "Sharpe difference p-value",
+            paired_test["p_value"],
+            criteria.max_p_value,
+            paired_test["p_value"] <= criteria.max_p_value,
         ),
         (
             "Observation sessions",
@@ -638,12 +687,12 @@ promotion_checks
 
 
 # %% [markdown]
-# The decision is whatever the five rows say. It is read off the table rather than written
+# The decision is whatever the six rows say. It is read off the table rather than written
 # down, so a rerun against a rebuilt case study reports what that case study produced.
 #
 # Two things in the table are worth reading before the decision line. The signal correlation
 # and position agreement both come in very high, which means this candidate is a small
-# adjustment to the incumbent rather than a different model, and criteria three and four are
+# adjustment to the incumbent rather than a different model, and those two criteria are
 # doing no work here. That is the usual case: those two criteria exist for the candidate that
 # arrives from a different family, and they cost nothing on the candidate that does not.
 #
@@ -680,9 +729,9 @@ required {criteria.min_sharpe_improvement:.2f}.
 #
 # Two panels, and they answer different questions. The first shows what the two books actually
 # did over the shadow window, which is what a reader wants before accepting any summary
-# statistic computed from it. The second puts the observed Sharpe difference next to the
-# threshold it is being measured against, because which line finishes higher is not the
-# comparison the gate makes.
+# statistic computed from it. The second puts the observed Sharpe difference, with its paired
+# interval, next to the threshold it is being measured against, because which line finishes
+# higher is not the comparison the gate makes.
 
 
 # %%
@@ -731,15 +780,21 @@ def draw_shadow_panel(ax) -> None:
 
 # %% [markdown]
 # The second panel compares the observed Sharpe improvement directly with the required hurdle.
+# The error bar is the paired interval printed above: where it reaches below zero, the data do
+# not rule out that the candidate is worse.
 
 
 # %%
 def draw_hurdle_panel(ax) -> None:
     """Draw observed Sharpe improvement against the fixed promotion hurdle."""
+    interval = (paired_test["sharpe_diff_ci95_lo"], paired_test["sharpe_diff_ci95_hi"])
     ax.barh(
         ["Observed lift"],
         [sharpe_improvement],
+        xerr=[[sharpe_improvement - interval[0]], [interval[1] - sharpe_improvement]],
         color=COLORS["blue"],
+        ecolor=COLORS["neutral"],
+        capsize=6,
         height=0.45,
     )
     ax.axvline(
@@ -751,7 +806,7 @@ def draw_hurdle_panel(ax) -> None:
     )
     ax.annotate(
         f"{sharpe_improvement:.3f}",
-        (sharpe_improvement, 0),
+        (sharpe_improvement, 0.3),
         xytext=(4, 0),
         textcoords="offset points",
         va="center",
@@ -760,13 +815,17 @@ def draw_hurdle_panel(ax) -> None:
     add_message_title(
         ax,
         "Observed Sharpe difference against the required threshold",
-        subtitle="Candidate minus incumbent, annualized over the shadow window",
+        subtitle=(
+            "Candidate minus incumbent, annualized over the shadow window, "
+            "with its paired 95% interval"
+        ),
     )
     ax.set_xlabel("Annualized Sharpe improvement")
-    ax.set_xlim(
-        min(0.0, sharpe_improvement * 1.15),
-        max(criteria.min_sharpe_improvement, sharpe_improvement) * 1.15,
-    )
+    low = min(0.0, interval[0])
+    high = max(criteria.min_sharpe_improvement, interval[1])
+    margin = 0.1 * (high - low)
+    ax.set_xlim(low - margin, high + margin)
+    ax.axvline(0.0, color=COLORS["neutral"], linewidth=0.8)
     ax.set_ylim(-0.7, 0.7)
     ax.legend(loc="upper right")
 
@@ -792,7 +851,8 @@ show_with_alt(
     "Two stacked panels. Upper: cumulative net return over the shadow window for the "
     "incumbent as a solid grey line and the candidate as a dashed blue line, both as "
     "percentages against a date axis. Lower: a single horizontal bar giving the candidate's "
-    "annualized Sharpe improvement over the incumbent, annotated with its value, against a "
+    "annualized Sharpe improvement over the incumbent, annotated with its value, with an "
+    "error bar spanning its paired-bootstrap 95% interval, a thin vertical line at zero and a "
     "dashed vertical line at the threshold promotion requires.",
 )
 
@@ -803,15 +863,18 @@ show_with_alt(
 # 1. Write the promotion rule down before the evaluation runs. A threshold chosen after seeing
 #    the result is not a threshold, and the order the notebook does things in is the only thing
 #    keeping the two apart.
-# 2. Require a minimum effect, not a positive one. Over sixty-three sessions the standard error
-#    of an annualized Sharpe estimate is around two, so a gate that promotes on any improvement
-#    is promoting on sampling noise roughly half the time.
+# 2. Require an improvement that is both large enough and distinguishable from noise, and treat
+#    them as two checks. The minimum effect size says what gain is worth a switch. The noise
+#    check belongs on the paired difference: two books that rank the same names almost the
+#    same way share most of their sampling error, so the difference between their Sharpe ratios
+#    is far less noisy than either ratio, and a test on unpaired estimates would see almost
+#    nothing.
 # 3. Ask whether the candidate is still the same strategy. Scores that correlate with the
 #    incumbent's and a book that overlaps it are what make this a model upgrade; without them
 #    the same numbers describe a different exposure, and that is a decision for a person.
 # 4. Charge each model for its own turnover. A candidate that trades more can show a better
 #    gross number and a worse net one, and the gate has to see the net one.
-# 5. Holding a candidate in shadow is a complete outcome, not a deferral. When one criterion is
+# 5. Holding a candidate in shadow is a complete outcome, not a deferral. When any criterion is
 #    unmet there is nothing to stage and nothing to A/B test, and the candidate keeps running
 #    with no capital until it clears or is withdrawn.
 #
