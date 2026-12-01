@@ -645,23 +645,37 @@ print(f"\n{'SIGNIFICANT' if dsr_best > 0.95 else 'NOT SIGNIFICANT'} at 95% confi
 # Both DSR and RAS address backtest overfitting, but from different perspectives:
 # - **DSR**: Multiple testing correction (how many strategies tested?)
 # - **RAS**: Complexity penalty (how readily the candidate return class fits random signs)
+#
+# The RAS bound holds for the per-period Sharpe ratio of returns scaled to unit variance. The code
+# therefore divides each variant's returns by its own volatility before measuring the complexity,
+# subtracts both penalties from the per-period ratio, and annualizes the bound afterwards so it can
+# sit beside the annualized DSR figure.
 
 # %%
-# Compute complexity from the same candidate return class selected above.
+# Compute complexity from the same candidate return class, scaled to unit variance per variant.
+standardized_variants = variant_returns / variant_returns.std(axis=0, ddof=1)
 R_hat = rademacher_complexity(
-    variant_returns,
+    standardized_variants,
     n_simulations=1000,
     random_state=SEED,
 )
+annualizer = np.sqrt(252)
 
-# Apply RAS adjustment (expects array input)
-ras_adjusted = ras_sharpe_adjustment(
-    observed_sharpe=np.array([best["observed_sharpe"]]),
-    complexity=R_hat,
-    n_samples=n_periods,
-    n_strategies=n_variants,
-    delta=0.05,
-)[0]  # Get scalar result
+
+def ras_per_period(observed_annual_sharpe: float):
+    """RAS adjustment of one annualized Sharpe ratio, with every term in per-period units."""
+    return ras_sharpe_adjustment(
+        observed_sharpe=np.array([observed_annual_sharpe / annualizer]),
+        complexity=R_hat,
+        n_samples=n_periods,
+        n_strategies=n_variants,
+        delta=0.05,
+        return_result=True,
+    )
+
+
+ras_best = ras_per_period(best["observed_sharpe"])
+ras_adjusted = float(ras_best.adjusted_values[0] * annualizer)
 
 # DSR adjusted Sharpe
 dsr_adjusted_sharpe = deflated_sharpe_ratio(
@@ -681,9 +695,21 @@ print(f"\nObserved Sharpe: {best['observed_sharpe']:.3f}")
 print(f"\nDSR Adjusted Sharpe: {dsr_adjusted_sharpe:.3f}")
 print(f"RAS Adjusted Sharpe: {ras_adjusted:.3f}")
 print(f"\nRademacher Complexity: {R_hat:.4f}")
+print(
+    f"Annualized RAS penalties: data snooping {ras_best.data_snooping_penalty * annualizer:.2f}, "
+    f"estimation error {ras_best.estimation_error * annualizer:.2f}"
+)
 print("\nInterpretation:")
 print(f"  DSR penalizes for {n_variants} trials tested")
 print(f"  RAS penalizes the candidate return class (R={R_hat:.4f})")
+
+# %% [markdown]
+# The two RAS penalties have different sources. The data-snooping term is twice the complexity of
+# the standardized variants, so it grows with how many independent return patterns the family
+# contains. The estimation-error term depends only on the sample length, the number of variants and
+# `delta`, because the bound must hold for every variant at once, and annualizing multiplies it by
+# the square root of the periods per year. The sweep below holds both fixed and varies only the
+# observed ratio, so the RAS line is the diagonal shifted down by their sum.
 
 # %%
 # Visualize adjustments across range of observed Sharpes
@@ -703,13 +729,7 @@ for sr in observed_range:
         return_format="adjusted",
     )
 
-    ras_adj = ras_sharpe_adjustment(
-        observed_sharpe=np.array([sr]),
-        complexity=R_hat,
-        n_samples=n_periods,
-        n_strategies=n_variants,
-        delta=0.05,
-    )[0]
+    ras_adj = float(ras_per_period(sr).adjusted_values[0] * annualizer)
 
     dsr_adjusted_list.append(dsr_adj)
     ras_adjusted_list.append(ras_adj)
@@ -758,8 +778,9 @@ show_plotly_with_alt(
         "adjustments as separate lines and a dashed grey diagonal marking no adjustment at "
         "all. Both adjustments are applied to the same observed values on the horizontal "
         "axis, so vertical distance from the diagonal is each method's penalty at that "
-        "observation. Drawn against the identity because the two methods are otherwise on "
-        "different scales."
+        "observation. Both are in annualized Sharpe units, and the RAS line sits a constant "
+        "penalty below the diagonal because its complexity term does not depend on the "
+        "observed value."
     ),
 )
 
