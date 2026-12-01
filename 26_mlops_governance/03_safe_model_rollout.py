@@ -29,7 +29,7 @@
 #   decision is made by the rule rather than by whoever reads the result.
 # - Check that a candidate is still trading the same kind of book as the model it would
 #   replace, not just earning a better number.
-# - Read a gate that a candidate fails on one criterion and say what would have to change for
+# - Read a gate that a candidate fails and say what would have to change for
 #   it to pass.
 #
 # **Shadow mode** runs a candidate model on live data, records the trades it produces, and
@@ -874,7 +874,7 @@ show_with_alt(
 #    the same numbers describe a different exposure, and that is a decision for a person.
 # 4. Charge each model for its own turnover. A candidate that trades more can show a better
 #    gross number and a worse net one, and the gate has to see the net one.
-# 5. Holding a candidate in shadow is a complete outcome, not a deferral. When one criterion is
+# 5. Holding a candidate in shadow is a complete outcome, not a deferral. When any criterion is
 #    unmet there is nothing to stage and nothing to A/B test, and the candidate keeps running
 #    with no capital until it clears or is withdrawn.
 #
