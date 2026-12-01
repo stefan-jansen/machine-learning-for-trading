@@ -1161,12 +1161,15 @@ pl.DataFrame(
 strategy_arrays = [strategy_returns[name].values for name in strategy_returns]
 dsr_result = lib_dsr(strategy_arrays, frequency="daily")
 
+# The library returns the expected maximum and the deflated Sharpe per period; annualize
+# them to compare with the best Sharpe.
+annualizer = np.sqrt(252)
 print("=== Library DSR: 30 Simulated Strategies ===")
-print(f"  Best Sharpe (annualized): {dsr_result.sharpe_ratio_annualized:.3f}")
-print(f"  DSR probability:          {dsr_result.probability:.1%}")
-print(f"  Expected max from noise:  {dsr_result.expected_max_sharpe:.4f}")
-print(f"  Deflated Sharpe:          {dsr_result.deflated_sharpe:.4f}")
-print(f"  Significant (95%):        {dsr_result.is_significant}")
+print(f"  Best Sharpe (annualized):             {dsr_result.sharpe_ratio_annualized:.3f}")
+print(f"  DSR probability:                      {dsr_result.probability:.1%}")
+print(f"  Expected max from noise (annualized): {dsr_result.expected_max_sharpe * annualizer:.3f}")
+print(f"  Deflated Sharpe (annualized):         {dsr_result.deflated_sharpe * annualizer:.3f}")
+print(f"  Significant (95%):                    {dsr_result.is_significant}")
 
 # %%
 # --- MinTRL via library ---

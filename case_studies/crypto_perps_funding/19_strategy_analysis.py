@@ -68,6 +68,7 @@ from case_studies.research import (
 )
 from case_studies.utils.strategy_analysis import resolve_solvent_carrier
 from case_studies.utils.uncertainty import (
+    annualize_per_period_sharpe_fields,
     compute_backtest_uncertainty,
     compute_cohort_metrics,
     load_daily_returns_with_timestamp,
@@ -289,12 +290,7 @@ if cohort["leader_hash"] != selected.hash:
 
 # %% tags=["results"]
 annualizer = float(cohort["periods_per_year"]) ** 0.5
-per_period = {"expected_max_sharpe_raw", "dsr_raw", "dsr_mp", "dsr_er"}
-statistics = {**interval, **cohort}
-statistics = {
-    key: value * annualizer if key in per_period and value is not None else value
-    for key, value in statistics.items()
-}
+statistics = annualize_per_period_sharpe_fields({**interval, **cohort}, cohort["periods_per_year"])
 correction_table = pl.DataFrame(
     [
         {

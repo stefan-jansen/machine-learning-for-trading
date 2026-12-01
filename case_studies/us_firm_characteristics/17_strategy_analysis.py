@@ -224,7 +224,7 @@ def _fmt(val: float | None, fmt: str = ".4f") -> str:
 # %%
 from case_studies.utils.cohort_metrics import compute_and_register
 from case_studies.utils.paired_metrics import populate_paired_metrics
-from case_studies.utils.uncertainty import ENTIRE_REGISTRY
+from case_studies.utils.uncertainty import ENTIRE_REGISTRY, annualize_per_period_sharpe_fields
 
 _db = CASE_DIR / "run_log" / "registry.db"
 # The prediction sets their publishers still stand behind. `compute_and_register` scopes cohorts
@@ -961,13 +961,16 @@ headline_rows = [
     for name, point, lo, hi in metric_specs
 ]
 headline_rows.append(_row("PSR p-value (H0: SR <= 0)", _fmt(full["psr_pvalue"]), "-", "-", "n/a"))
+# The registry stores the deflated and expected-maximum Sharpe per period; the rows show them
+# annualized, on the Sharpe row's scale.
+deflation = annualize_per_period_sharpe_fields(COHORT, PERIODS_PER_YEAR) if COHORT else None
 
 for name, key, p_key, prefix in [
     ("DSR raw", "dsr_raw", "dsr_raw_pvalue", "raw"),
     ("DSR ER (maintainer default)", "dsr_er", "dsr_er_pvalue", "er"),
     ("DSR MP", "dsr_mp", "dsr_mp_pvalue", "mp"),
 ]:
-    point = _fmt(COHORT[key]) if COHORT else "unavailable"
+    point = _fmt(deflation[key]) if deflation else "unavailable"
     status = (
         f"{prefix}_p={COHORT[p_key]:.3f}" if COHORT and COHORT[p_key] is not None else "unavailable"
     )
@@ -975,7 +978,9 @@ for name, key, p_key, prefix in [
 
 headline_rows.extend(
     [
-        _row("Expected max Sharpe (ER)", _fmt(COHORT["expected_max_sharpe_er"]), "-", "-", "n/a"),
+        _row(
+            "Expected max Sharpe (ER)", _fmt(deflation["expected_max_sharpe_er"]), "-", "-", "n/a"
+        ),
         _row("PBO", _fmt(COHORT["pbo"]), "-", "-", "n/a"),
         _row("k variants (family cohort)", str(int(COHORT["k_variants"])), "-", "-", "n/a"),
     ]

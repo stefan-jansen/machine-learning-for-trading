@@ -93,7 +93,11 @@ from case_studies.utils.benchmark import load_benchmark_metrics, load_benchmark_
 from case_studies.utils.cohort_metrics import compute_and_register
 from case_studies.utils.cohort_reporting import cohort_metric_attribution, reportable_pbo
 from case_studies.utils.paired_metrics import populate_paired_metrics, rung_for
-from case_studies.utils.uncertainty import ENTIRE_REGISTRY, cohort_member_digest
+from case_studies.utils.uncertainty import (
+    ENTIRE_REGISTRY,
+    annualize_per_period_sharpe_fields,
+    cohort_member_digest,
+)
 from case_studies.utils.factor_attribution import (
     compute_bootstrap_ci,
     load_factor_data,
@@ -815,9 +819,11 @@ performance_rows.append(_row("PSR p-value (H0: SR≤0)", _fmt(full["psr_pvalue"]
 
 # %% [markdown]
 # Attribute each DSR variant to the exact cross-family cohort and keep
-# the insufficient family PBO visibly separate.
+# the insufficient family PBO visibly separate. The registry stores the deflated Sharpe per day;
+# the table annualizes it so it sits on the same scale as the Sharpe row above it.
 
 # %%
+deflation = annualize_per_period_sharpe_fields(SEARCH_COHORT, PERIODS_PER_YEAR)
 dsr_rows = []
 for suffix, label in [("raw", "DSR_raw"), ("er", "DSR_ER"), ("mp", "DSR_MP")]:
     pvalue = SEARCH_COHORT[f"dsr_{suffix}_pvalue"]
@@ -825,7 +831,7 @@ for suffix, label in [("raw", "DSR_raw"), ("er", "DSR_ER"), ("mp", "DSR_MP")]:
     dsr_rows.append(
         _row(
             f"{label} ({_lineage['val_stage']} leader {SEARCH_COHORT['leader_hash']})",
-            _fmt(SEARCH_COHORT[f"dsr_{suffix}"]),
+            _fmt(deflation[f"dsr_{suffix}"]),
             "-",
             "-",
             status,
