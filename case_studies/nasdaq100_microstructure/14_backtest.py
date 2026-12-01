@@ -1557,6 +1557,10 @@ else:
 # carries the chosen design across models plus contrasts, not the full grid.
 # The DSR therefore reflects selection over the model family at the fixed design,
 # not the full config search — a caveat the synthesis chapter makes explicit.
+#
+# The table prints the registry as stored, in two units: `leader_sharpe` is annualized and
+# `dsr_er` is per day. Multiply `dsr_er` by the square root of 252 to put it on the leader
+# Sharpe's scale; its sign and p-value are the same on either.
 
 # %%
 conn = sqlite3.connect(str(db_path))

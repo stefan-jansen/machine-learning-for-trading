@@ -264,7 +264,9 @@ def selection_adjusted_leader_table(
     leader-hash. The legacy column names (``dsr``, ``dsr_pvalue``,
     ``expected_max_sharpe``) carry the **effective-rank (ER) DSR** — the
     library maintainer's recommended default. ``dsr_mp`` and ``dsr_raw``
-    are surfaced alongside for sensitivity. Non-leader family rows have
+    are surfaced alongside for sensitivity. The registry stores the deflated
+    and expected-maximum Sharpe per period; they are returned annualized, on
+    the ``sharpe`` column's scale. Non-leader family rows have
     NULL selection-bias columns. When ``prediction_hashes`` is supplied,
     leaders are selected only from that population.
 
@@ -310,7 +312,8 @@ def selection_adjusted_leader_table(
             cm.ras_pvalue,
             cm.reality_check_pvalue,
             cm.pbo,
-            cm.k_variants
+            cm.k_variants,
+            cm.periods_per_year AS cohort_periods_per_year
         FROM backtest_runs b
         JOIN backtest_metrics bm ON b.backtest_hash = bm.backtest_hash
         JOIN prediction_sets p ON b.prediction_hash = p.prediction_hash
@@ -357,6 +360,10 @@ def selection_adjusted_leader_table(
     casts = [pl.col(c).cast(pl.Float64) for c in float_cols if c in rows.columns]
     if casts:
         rows = rows.with_columns(casts)
+    annualizer = pl.col("cohort_periods_per_year").cast(pl.Float64).sqrt()
+    rows = rows.with_columns(
+        pl.col(c) * annualizer for c in ("dsr", "expected_max_sharpe", "dsr_mp", "dsr_raw")
+    ).drop("cohort_periods_per_year")
 
     leaders = rows.sort("sharpe", descending=True, nulls_last=True).group_by("family").first()
     return leaders.drop("prediction_hash").sort("sharpe", descending=True, nulls_last=True)
