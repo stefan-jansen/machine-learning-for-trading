@@ -54,6 +54,7 @@ from contextlib import closing
 
 import plotly.graph_objects as go
 import polars as pl
+from IPython.display import Markdown, display
 
 from case_studies.crypto_perps_funding.research_workflow import (
     ALL_LABELS,
@@ -278,16 +279,27 @@ if cohort["leader_hash"] != selected.hash:
     )
 
 # %% [markdown]
-# The selected configuration read three ways. `sharpe` is what it scored; `ras_sharpe` is a lower
-# bound that holds across the whole search; the three `dsr_*` rows are the selection-corrected
-# Sharpe under different assumptions about how independent the candidates were.
+# The selected configuration read three ways. The selected Sharpe is what it scored; the
+# Rademacher-adjusted Sharpe is a lower bound that holds across the whole search; the three
+# deflated Sharpe rows are the selected Sharpe minus the Sharpe the best of K worthless
+# candidates would be expected to reach, under different assumptions about how independent the
+# candidates were. K counts distinct return series: configurations that produced the same series
+# as another member are one trial. The deflation is computed per period; the table annualizes it,
+# with the expected maximum, so every Sharpe in it is on the same scale.
 
 # %% tags=["results"]
-pl.DataFrame(
+annualizer = float(cohort["periods_per_year"]) ** 0.5
+per_period = {"expected_max_sharpe_raw", "dsr_raw", "dsr_mp", "dsr_er"}
+statistics = {**interval, **cohort}
+statistics = {
+    key: value * annualizer if key in per_period and value is not None else value
+    for key, value in statistics.items()
+}
+correction_table = pl.DataFrame(
     [
         {
             "metric": name,
-            "value": {**interval, **cohort}.get(key),
+            "value": statistics.get(key),
         }
         for name, key in [
             ("candidates (K)", "k_variants"),
@@ -296,15 +308,44 @@ pl.DataFrame(
             ("Sharpe, 95% interval high", "sharpe_ci95_hi"),
             ("probabilistic Sharpe p-value", "psr_pvalue"),
             ("bootstrap block length", "bootstrap_block_length"),
-            ("expected max Sharpe under the null", "expected_max_sharpe_raw"),
+            ("expected max Sharpe under the null, raw K", "expected_max_sharpe_raw"),
             ("deflated Sharpe, raw K", "dsr_raw"),
             ("deflated Sharpe, Marchenko-Pastur K", "dsr_mp"),
             ("deflated Sharpe, effective-rank K", "dsr_er"),
             ("Rademacher-adjusted Sharpe", "ras_leader"),
             ("periods needed for significance, effective-rank K", "min_trl_periods_er"),
         ]
-        if key in {**interval, **cohort}
+        if key in statistics
     ]
+)
+with pl.Config(tbl_rows=correction_table.height, fmt_str_lengths=60):
+    display(correction_table)
+
+# %% [markdown]
+# The same rows read as sentences. The Rademacher bound subtracts two things from the selected
+# Sharpe: twice the pool's Rademacher complexity, and two estimation terms that depend only on
+# the number of candidates and the length of the series. The complexity term is reported by the
+# metrics bundle, so the estimation terms are what remains of the gap.
+
+# %% tags=["results"]
+data_snooping = 2.0 * statistics["ras_complexity"] * annualizer
+estimation = statistics["leader_sharpe"] - statistics["ras_leader"] - data_snooping
+common_periods = aligned_periods if aligned_periods is not None else shortest
+display(
+    Markdown(
+        f"The selected configuration posts a validation Sharpe of {statistics['leader_sharpe']:.2f}. "
+        f"Its bootstrap interval is [{statistics['sharpe_ci95_lo']:.2f}, "
+        f"{statistics['sharpe_ci95_hi']:.2f}], its probabilistic Sharpe p-value is "
+        f"{statistics['psr_pvalue']:.3f}, and it needs "
+        f"{statistics['min_trl_periods_er']:.0f} periods to reach significance and has "
+        f"{common_periods}. The best of {statistics['k_variants']:,} worthless candidates with "
+        f"Sharpe ratios this dispersed would be expected to reach "
+        f"{statistics['expected_max_sharpe_raw']:.2f}, so the deflated Sharpe is "
+        f"{statistics['dsr_raw']:.2f} under the raw count, and {statistics['dsr_mp']:.2f} and "
+        f"{statistics['dsr_er']:.2f} under the two shrunk counts. The Rademacher-adjusted Sharpe "
+        f"is {statistics['ras_leader']:.2f}: {data_snooping:.2f} for complexity and "
+        f"{estimation:.2f} for estimation on {common_periods} observations."
+    )
 )
 
 # %% [markdown]
@@ -465,10 +506,10 @@ for sharpe, cagr, max_drawdown, n_periods in holdout_metrics:
     )
 
 # %% [markdown]
-# The holdout Sharpe is negative, on the configuration section 3 measured at a validation
-# Sharpe of 1.57, with a bootstrap interval excluding zero and a probabilistic Sharpe p-value
-# of 0.011. Every uncorrected statistic there said the strategy worked. The deflated Sharpe, at
-# -0.15, said it did not, and the holdout agrees with the deflation.
+# The holdout Sharpe is negative, on the configuration whose bootstrap interval in section 3
+# excluded zero and whose probabilistic Sharpe test rejected zero. Every uncorrected statistic
+# there said the strategy worked. The deflated Sharpe said it did not, and the holdout agrees
+# with the deflation.
 #
 # This is one draw and it is not proof that the deflation is right in general. What it does
 # establish is that the disagreement in section 3 was not academic: a reader who stopped at the
@@ -485,24 +526,24 @@ for sharpe, cagr, max_drawdown, n_periods in holdout_metrics:
 # ## 6. What to notice
 #
 # **The funnel narrows the search, it does not remove it.** Every stage ran fewer configurations
-# than the one before, which is why the pool is in the hundreds rather than the thousands. It is
-# still a search, and the correction in section 3 is the price of having run it. A case study
-# that reported only the highest Sharpe would be reporting the largest of several hundred draws
-# as though it were one measurement.
+# than the one before, as the funnel table in section 2 shows, and the pool still holds every
+# configuration each stage ran. It is a search, and the correction in section 3 is the price of
+# having run it. A case study that reported only the highest Sharpe would be reporting the
+# largest of thousands of draws as though it were one measurement.
 #
 # **Every uncorrected statistic here says the selection is real, and the correction says it is
-# not.** The selected configuration posts a validation Sharpe of 1.57. Its bootstrap interval is
-# [0.27, 2.80] and excludes zero; its probabilistic Sharpe p-value is 0.0107; it needs 374 periods
-# to reach significance and it has 729. Read on their own, all four say the strategy works. The
-# deflated Sharpe is -0.15, and under either shrunk trial count it is still below zero. The
-# disagreement is not a contradiction: the interval and the p-value are computed for one series
-# and answer whether *this* return stream differs from zero, while the deflation asks whether the
-# best of 2,807 differs from what the best of 2,807 worthless strategies would have produced. The
-# largest of 2,807 draws lands near 1.6 whether or not any of them has an edge, so 1.57 is what
-# this search returns when nothing works.
+# not.** In section 3 the selected configuration's bootstrap interval excludes zero, its
+# probabilistic Sharpe test rejects zero, and it has more periods than it needs to reach
+# significance. Read on their own, all four say the strategy works. The deflated Sharpe is below
+# zero under all three trial counts. The disagreement is not a contradiction: the interval and
+# the p-value are computed for one series and answer whether *this* return stream differs from
+# zero, while the deflation asks whether the best of K distinct results differs from what the
+# best of K worthless strategies would have produced. With Sharpe ratios as dispersed as these,
+# that expected maximum is above the selected Sharpe, so the selection is less than this search
+# returns when nothing works.
 #
 # That is the whole reason the pool is frozen before it is read. A case study free to stop at the
-# interval would have reported a Sharpe of 1.57 significant at the 1% level, with each supporting
+# interval would have reported a significant Sharpe ratio, with each supporting
 # number correctly computed.
 #
 # **The interval and the correction answer different questions.** The bootstrap interval widens
@@ -510,11 +551,15 @@ for sharpe, cagr, max_drawdown, n_periods in holdout_metrics:
 # has a tight interval and no deflation. A short backtest of five hundred has both problems, and
 # two validation folds of 8-hourly crypto data is closer to the second.
 #
-# The Rademacher-adjusted Sharpe of 1.09 stays positive where the deflated Sharpe does not, and
-# the two are not interchangeable. It penalizes the complexity of the strategy class by what the
-# same procedure achieves on permuted returns; the deflation penalizes the number of draws taken.
-# On a pool this size the count dominates, so where they disagree the deflation is the one being
-# asked the question this stage exists to ask.
+# The Rademacher-adjusted Sharpe is a different correction. It is a lower bound on the selected
+# strategy's true Sharpe that holds for every candidate at once at the bound's confidence level.
+# It subtracts twice the pool's Rademacher complexity, how well the best candidate fits random
+# sign flips of the standardized returns, and two estimation terms that grow with the log of the
+# number of candidates and shrink with the square root of the series length. On two years of
+# daily observations the estimation terms alone exceed any Sharpe in the pool, as section 3
+# shows, so the bound cannot certify any strategy on a series this short. The deflation estimates
+# the noise maximum from the candidates' own spread, and it is the one asked the question this
+# stage exists to ask.
 #
 # **Funding is a separate return stream, not a cost line.** It is reported beside commission and
 # slippage above because all three reduce or increase the same total, but it is the only one that

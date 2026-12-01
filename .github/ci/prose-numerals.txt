@@ -92,15 +92,6 @@ case_studies/crypto_perps_funding/03_financial_features.py	91.60%	1
 case_studies/crypto_perps_funding/09_dl_lstm.py	0.1	1
 case_studies/crypto_perps_funding/16_costs.py	1.209	1
 case_studies/crypto_perps_funding/16_costs.py	1.274	1
-case_studies/crypto_perps_funding/19_strategy_analysis.py	-0.15	2
-case_studies/crypto_perps_funding/19_strategy_analysis.py	0.0107	1
-case_studies/crypto_perps_funding/19_strategy_analysis.py	0.011	1
-case_studies/crypto_perps_funding/19_strategy_analysis.py	0.27	1
-case_studies/crypto_perps_funding/19_strategy_analysis.py	1%	1
-case_studies/crypto_perps_funding/19_strategy_analysis.py	1.09	1
-case_studies/crypto_perps_funding/19_strategy_analysis.py	1.57	4
-case_studies/crypto_perps_funding/19_strategy_analysis.py	1.6	1
-case_studies/crypto_perps_funding/19_strategy_analysis.py	2.80	1
 case_studies/etfs/02_labels.py	99.55%	1
 case_studies/etfs/02_labels.py	99.89%	1
 case_studies/etfs/03_financial_features.py	0.1%	1
