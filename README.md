@@ -1,5 +1,7 @@
 # Machine Learning for Trading, 3rd Edition
 
+[![Reader install](https://github.com/stefan-jansen/machine-learning-for-trading/actions/workflows/reader-install.yml/badge.svg?branch=main)](https://github.com/stefan-jansen/machine-learning-for-trading/actions/workflows/reader-install.yml)
+
 **Build, test, and deploy ML-driven trading strategies, from data sourcing to live execution.**
 
 The code for [*Machine Learning for Trading, 3rd Edition*](https://amzn.to/4eigy2F) by
