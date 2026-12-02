@@ -70,6 +70,7 @@ from case_studies.utils.artifact_quality import quality_report, render_quality_r
 from case_studies.utils.label_diagnostics import effective_sample_size, panel_autocorrelation
 from case_studies.utils.warning_policy import apply_notebook_warning_policy
 from data import load_cme_futures
+from data.futures.contracts import annualized_carry, expiry_ordered_curve
 from utils.artifact_specs import resolve_label_horizon
 from utils.paths import get_case_study_dir
 from utils.style import COLORS, FIGSIZE, add_message_title, show_with_alt
@@ -583,11 +584,11 @@ print(
 )
 
 # %% [markdown] tags=["results"]
-# On the development window the weekly label has a standard deviation of 0.03138 and the
-# monthly label 0.06407, a ratio of 2.04 against the 2.05 that square-root-of-horizon
+# On the development window the weekly label has a standard deviation of 0.03144 and the
+# monthly label 0.06421, a ratio of 2.04 against the 2.05 that square-root-of-horizon
 # scaling implies. One target column, two ways of not being one scale: across products the
 # daily spread peaks at 3.9% in 2020 against a 2.7% median year, and within sector the weekly
-# label runs from 0.008213 in treasuries to 0.055872 in energy, so the widest sector is 6.8x
+# label runs from 0.008212 in treasuries to 0.055922 in energy, so the widest sector is 6.8x
 # the narrowest.
 
 # %% [markdown]
@@ -664,7 +665,7 @@ for label_name, horizon in HORIZONS.items():
 # reference value because each product's series has two ends: the windows there overlap fewer
 # neighbours than an interior one does, and the reference assumes every window is full.
 # Autocorrelation falls from 0.797 at lag one to -0.004 at lag five for the weekly label, and
-# from 0.950 to -0.013 at lag twenty-one for the monthly one - a straight line to zero at
+# from 0.950 to -0.014 at lag twenty-one for the monthly one - a straight line to zero at
 # each label's own horizon, and nothing left beyond it.
 
 # %% [markdown]
@@ -672,19 +673,18 @@ for label_name, horizon in HORIZONS.items():
 #
 # Before any feature is built, one signal is measured against the primary label so that a
 # later improvement can be read against something. The signal is the **carry** the hypothesis
-# in Section A names: how far the front contract sits from the next one along, as a fraction
-# of the front price,
+# in Section A names: the log price of the nearer contract over the next one out, per year
+# between their expiries,
 #
-# $$c_{p,t} = \frac{F^{(0)}_{p,t} - F^{(1)}_{p,t}}{F^{(0)}_{p,t}}$$
+# $$c_{p,t} = \frac{12}{m^{(1)}_{p,t} - m^{(0)}_{p,t}} \, \ln \frac{F^{(0)}_{p,t}}{F^{(1)}_{p,t}}$$
 #
-# where the superscript is `position`, so $F^{(0)}$ is the front contract and $F^{(1)}$ the
-# next one along, and both are **raw** settlements: a difference between two adjusted series
-# would measure their accumulated roll history rather than today's curve. The quantity is
-# positive in backwardation and negative in contango.
-# [`03_financial_features`](03_financial_features.ipynb) builds the same spread as its
-# `carry_pct` feature, on a twelve-times-larger scale. Multiplying by a positive constant
-# leaves every within-session ranking untouched, so it changes nothing the score below
-# reads; it does mean the two notebooks print the quantity at different magnitudes.
+# where the superscript orders the contracts quoted on that session by expiry, $m$ is the
+# contract month, and both prices are **raw** settlements: a difference between two adjusted
+# series would measure their accumulated roll history rather than today's curve. The order
+# comes from each row's `contract_month` and not from `position`, which ranks contracts by
+# volume and around a roll puts the expiring contract second. The quantity is positive in
+# backwardation and negative in contango, and it is the `carry_pct` feature
+# [`03_financial_features`](03_financial_features.ipynb) builds.
 #
 # The score is the **information coefficient**: the rank correlation between the signal and
 # the label, computed across the products quoted on each session and then averaged over
@@ -702,18 +702,13 @@ for label_name, horizon in HORIZONS.items():
 # readings. Both statistics are printed below, so the size of that correction is visible.
 
 # %%
-second = bars.filter(pl.col("position") == 1).select(
-    ["product", "timestamp", pl.col("raw_close").alias("_next_close")]
+carry = expiry_ordered_curve(bars).select(
+    "product",
+    "timestamp",
+    annualized_carry(pl.col("f0"), pl.col("f1"), pl.col("m0"), pl.col("m1")).alias("carry"),
 )
 baseline = (
-    dev[PRIMARY_LABEL]
-    .join(second, on=["product", "timestamp"], how="inner")
-    .with_columns(
-        pl.when(pl.col("raw_close") > 0)
-        .then((pl.col("raw_close") - pl.col("_next_close")) / pl.col("raw_close"))
-        .alias("carry")
-    )
-    .drop_nulls("carry")
+    dev[PRIMARY_LABEL].join(carry, on=["product", "timestamp"], how="inner").drop_nulls("carry")
 )
 min_obs = int(baseline.group_by("timestamp").len()["len"].median() // 2)
 
@@ -738,12 +733,12 @@ print(
 )
 
 # %% [markdown] tags=["results"]
-# Carry earns a mean information coefficient of 0.0069 against the weekly label, positive as
+# Carry earns a mean information coefficient of 0.0236 against the weekly label, positive as
 # the backwardation hypothesis implies, over the 3,337 of 3,350 development sessions that
 # have at least 14 products quoted. Under the plain standard error that is a t-statistic of
-# 1.61; the Newey-West rule picks 8 lags here, above the four the horizon alone requires, and
-# the HAC statistic is 0.87 with a p-value of 0.387. So the level any feature has to beat is
-# a mean IC of 0.0069, and this evidence cannot separate that level from zero.
+# 5.42; the Newey-West rule picks 8 lags here, above the four the horizon alone requires, and
+# the HAC statistic is 2.80 with a p-value of 0.0051. So the level any feature has to beat is
+# a mean IC of 0.0236, and the overlap-corrected evidence separates that level from zero.
 
 # %% [markdown]
 # ## H. Artifacts and the audit record

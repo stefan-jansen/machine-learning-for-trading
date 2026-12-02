@@ -35,7 +35,9 @@ def load_cme_futures(
     Args:
         products: Product codes (e.g., ``["ES", "NQ", "GC"]``).
                  If None, loads all available products.
-        tenors: Contract tenors (0=front month, 1=second, 2=third).
+        tenors: Volume ranks within each session (0 = most traded contract). A rank is
+            not an expiry order: order by ``contract_month`` for the curve, as
+            ``data.futures.contracts.expiry_ordered_curve`` does.
         start_date: Filter start date (YYYY-MM-DD).
         end_date: Filter end date (YYYY-MM-DD).
         frequency: ``"daily"`` (default) for session-aligned bars, or
@@ -52,7 +54,8 @@ def load_cme_futures(
 
         Daily columns: session_date, product, tenor, adj_open, adj_high,
         adj_low, adj_close, raw_open, raw_high, raw_low, raw_close, cum_ratio,
-        volume, bar_count, session_start, session_end. There is no bare
+        instrument_id, raw_symbol, contract_month, volume, bar_count,
+        session_start, session_end. There is no bare
         ``close``: use ``adj_close`` for returns / momentum / volatility /
         labels (roll-continuous) and ``raw_close`` for carry / term structure
         / roll yield / notional / costs (contemporaneous traded levels);
