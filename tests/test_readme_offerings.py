@@ -398,3 +398,27 @@ def test_december_trading_workshop_offer_keeps_tracking_and_expires_in_eastern_t
     assert "promoCode" not in offerings.render_all(*offerings.collect(props, cutoff))
     props["course_cohorts"] = [_cohort(1, "2027-01-23T15:00:00Z")]
     assert "promoCode" not in offerings.render_all(*offerings.collect(props, before_cutoff))
+
+
+def test_hand_written_placement_tag_survives_a_refresh():
+    """Two links to one path are two placements, and the refresh must not merge them.
+
+    ``tag_readme_urls`` keyed its replacement on ``(hostname, path)`` alone and fell back
+    to a path-derived ``utm_content``, so a placement tag written by hand outside the
+    generated block was overwritten. Both README links to ``/primer/`` then reported as
+    ``readme_resources_primer`` and the edition-guidance clicks were counted under
+    Companion Resources.
+    """
+    text = (
+        "- [primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme"
+        "&utm_campaign=ml4t_resources&utm_content=readme_reading_path) up top\n"
+        "- [primers](https://ml4trading.io/primer/) further down\n"
+    )
+    out = offerings.tag_readme_urls(text, "")
+
+    assert "utm_content=readme_reading_path" in out, (
+        "the hand-written placement tag was overwritten by the path-derived default"
+    )
+    assert "utm_content=readme_resources_primer" in out, (
+        "the untagged link should still receive the path-derived default"
+    )
