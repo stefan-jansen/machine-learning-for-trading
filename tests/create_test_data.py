@@ -1165,25 +1165,30 @@ def build_fnspid(source: Path, output: Path) -> list[Path]:
 # date only where ten products carry the feature, so a reduced panel scores nothing.
 # The hourly bars are read by one notebook, `02_financial_data_universe/
 # 04_cme_futures_eda`, and only for ES, so eight products is already generous there
-# and 22 more would be 300 MB of weight.
+# and 22 more would be 300 MB of weight. The contract symbol table that maps every
+# bar's instrument id to its listed contract is 0.6 MB and goes whole, so the hourly
+# bars of any product attach to their contracts.
 #
-# Neither half is transformed, so the builder copies rather than rewrites: all 121
-# files are byte-identical to production's, and a parquet round-trip through polars
-# would change their bytes while changing nothing a reader can see.
+# Nothing is transformed, so the builder copies rather than rewrites: every file is
+# byte-identical to production's, and a parquet round-trip through polars would
+# change their bytes while changing nothing a reader can see.
 
 CME_CONTINUOUS = Path("futures") / "market" / "continuous"
 CME_DAILY = CME_CONTINUOUS / "daily" / "continuous_daily.parquet"
 CME_HOURLY = CME_CONTINUOUS / "hourly"
+CME_SYMBOLS = CME_CONTINUOUS / "contract_symbols.parquet"
 CME_HOURLY_PRODUCTS = ("6E", "CL", "ES", "GC", "NQ", "SI", "ZB", "ZN")
 
 
 def build_cme_futures(source: Path, output: Path) -> list[Path]:
-    """Copy the whole daily panel and the hourly bars for ``CME_HOURLY_PRODUCTS``."""
+    """Copy the daily panel, the contract symbols and ``CME_HOURLY_PRODUCTS``' hourly bars."""
     written: list[Path] = []
 
     (output / CME_DAILY).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source / CME_DAILY, output / CME_DAILY)
     written.append(output / CME_DAILY)
+    shutil.copy2(source / CME_SYMBOLS, output / CME_SYMBOLS)
+    written.append(output / CME_SYMBOLS)
     daily = pl.scan_parquet(output / CME_DAILY).select("product").collect()
     print(f"    continuous_daily: {daily.height:,} rows, {daily['product'].n_unique()} products")
 
@@ -2088,7 +2093,7 @@ DATASETS: tuple[Dataset, ...] = (
             f"reduced to the {len(CME_HOURLY_PRODUCTS)} products a notebook reads"
         ),
         build=build_cme_futures,
-        owns=(CME_DAILY, CME_HOURLY),
+        owns=(CME_DAILY, CME_HOURLY, CME_SYMBOLS),
         budget={
             "daily": "none - setup.yaml declares 30 products and sizes the backtest for them",
             "hourly_products": list(CME_HOURLY_PRODUCTS),

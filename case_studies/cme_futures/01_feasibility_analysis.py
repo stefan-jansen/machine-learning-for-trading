@@ -632,7 +632,7 @@ print(
 
 # %% [markdown] tags=["results"]
 # The median round-trip spread across the thirty products is 1.13 bps, ranging from 0.43 bps on
-# the E-mini Nasdaq-100 to 5.80 bps on corn. The median absolute five-session move is 121.2 bps,
+# the E-mini Nasdaq-100 to 5.80 bps on corn. The median absolute five-session move is 121.3 bps,
 # roughly a hundred times the median spread, and 0.991 of moves are larger than the spread of
 # the product on which they occurred.
 

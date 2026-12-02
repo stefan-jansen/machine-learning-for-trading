@@ -30,13 +30,16 @@
 # - Apply ratio (multiplicative) back-adjustment to a continuous series so
 #   percentage returns are preserved across rolls.
 # - Aggregate hourly bars to session-correct daily OHLCV across all 30 products
-#   and three tenors (front month, first deferred, second deferred).
+#   and the three most-traded contracts of each, recording which listed contract
+#   each bar holds and its contract month.
 #
 # **Book reference**: §2.2, "The asset-class market data landscape" - the futures part of
 # it. `06_futures_continuous` compares the adjustment methods.
 #
 # **Prerequisites**: `data` package on `PYTHONPATH`; hourly continuous parquet
-# present at `ML4T_DATA_PATH/futures/market/continuous/`. See
+# and the contract symbol table `contract_symbols.parquet` present at
+# `ML4T_DATA_PATH/futures/market/continuous/` (both written by
+# `data/futures/market/download.py`). See
 # [`06_futures_continuous`](06_futures_continuous.ipynb) for the teaching
 # explanation of ratio vs Panama adjustment.
 
@@ -53,6 +56,7 @@ import polars as pl
 from plotly.subplots import make_subplots
 
 from data import load_cme_futures
+from data.futures.contracts import attach_contracts, load_contract_symbols
 from data.futures.roll import roll_factors
 from utils import ML4T_DATA_PATH
 from utils.paths import REPO_ROOT, get_chapter_dir
@@ -182,10 +186,37 @@ print(f"Tenors: {sorted(hourly['tenor'].unique().to_list())}")
 print(f"Date range: {hourly['timestamp'].min()} to {hourly['timestamp'].max()}")
 print(f"Available products: {', '.join(products)}")
 
+# %% [markdown]
+# ### Which contract each bar holds
+#
+# Databento's continuous symbols `ES.v.0`, `ES.v.1` and `ES.v.2` rank a product's listed
+# contracts by volume on each day, so `tenor` is a volume rank, not an expiry order. Around a
+# roll the contract that expires first has usually lost the volume lead, and `tenor` 1 then
+# holds an earlier contract than `tenor` 0. Anything that reads the curve - carry, the slope
+# between two expiries, the time between them - needs the contract itself.
+#
+# Each bar carries the `instrument_id` of the contract it came from. Databento reuses those ids
+# over time, so the contract symbol table maps each id to its exchange ticker over a date range,
+# and the ticker's month code and year digit give the contract month: `ESH1` on a 2011 bar is
+# the March 2011 contract.
+
 # %%
+hourly = attach_contracts(hourly, load_contract_symbols())
 hourly.filter(pl.col("product") == "ES").select(
-    "timestamp", "product", "tenor", "open", "high", "low", "close", "volume"
-).head(10)
+    "timestamp", "product", "tenor", "raw_symbol", "contract_month", "close", "volume"
+).head(9)
+
+# %%
+# How often the volume ranking puts a later contract ahead of an earlier one
+rank_order = (
+    hourly.group_by("product", pl.col("timestamp").dt.date().alias("date"), "tenor")
+    .agg(pl.col("contract_month").last())
+    .pivot(on="tenor", index=["product", "date"], values="contract_month")
+    .drop_nulls(["0", "1"])
+)
+inverted = (rank_order["1"] < rank_order["0"]).mean()
+print(f"Product-days with tenors 0 and 1: {len(rank_order):,}")
+print(f"  tenor 1 expires before tenor 0 on {inverted:.1%} of them")
 
 # %% [markdown]
 # ## 3. Assign Session Dates
@@ -541,6 +572,10 @@ hourly_with_sessions = hourly_adjusted.rename({"_cumulative_ratio": "cum_ratio"}
 # - **Low**: Minimum low
 # - **Close**: Last bar's close
 # - **Volume**: Sum of all volumes
+#
+# The contract columns (`instrument_id`, `raw_symbol`, `contract_month`) are the last bar's,
+# so on a day the series switches contracts they describe the contract `raw_close` was quoted
+# in.
 
 # %%
 # Aggregate to daily by session_date, product, tenor
@@ -558,6 +593,9 @@ daily = (
             pl.col("raw_low").min(),
             pl.col("raw_close").last(),
             pl.col("cum_ratio").last(),
+            pl.col("instrument_id").last(),
+            pl.col("raw_symbol").last(),
+            pl.col("contract_month").last(),
             pl.col("volume").sum(),
             pl.len().alias("bar_count"),
             pl.col("timestamp").min().alias("session_start"),
@@ -763,6 +801,10 @@ es_nq_2024.head(10)
 #    valid hourly input. Running them is still worth the line, because they catch a broken
 #    input bar or a future edit that computes where it used to select - but the section says
 #    which of those it would be finding, rather than implying the aggregation is on trial.
+# 6. **`tenor` is a volume rank, and the curve is read by contract month.** The daily frame
+#    keeps the contract each row was quoted in, so a term-structure feature can order two
+#    prices by expiry and measure the time between them instead of assuming the second-ranked
+#    contract is the next one out.
 #
 # ## Next Steps
 #

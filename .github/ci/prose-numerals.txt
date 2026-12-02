@@ -59,10 +59,7 @@ case_studies/cme_futures/02_labels.py	0.06%	1
 case_studies/cme_futures/02_labels.py	99.39%	1
 case_studies/cme_futures/02_labels.py	99.85%	1
 case_studies/cme_futures/03_financial_features.py	99.44%	1
-case_studies/cme_futures/04_model_based_features.py	10.4%	1
-case_studies/cme_futures/04_model_based_features.py	11.7%	1
-case_studies/cme_futures/04_model_based_features.py	99.3%	1
-case_studies/cme_futures/04_model_based_features.py	99.87%	2
+case_studies/cme_futures/04_model_based_features.py	99.87%	1
 case_studies/cme_futures/11_causal_dml.py	0.14	1
 case_studies/cme_futures/11_causal_dml.py	0.52	1
 case_studies/cme_futures/12_model_analysis.py	0.0099	1
