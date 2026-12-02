@@ -21,9 +21,10 @@ scratch. [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.c
 is a fair sample: `06_gaussian_mixture_models.ipynb` walks through the expectation-maximization
 algorithm before fitting one, and `02_kmeans_implementation.ipynb` codes k-means by hand. This third
 edition is about the process that turns a model into a strategy you can run and keep running, so a
-notebook here configures a method, explains why it is configured that way, and moves on. When one
-reaches for an algorithm you would rather see taught, the second edition is where it is taught, and
-the
+notebook here configures a method, explains why it is configured that way, and moves on. For the
+classical families the two editions overlap on, among them linear models, trees and gradient
+boosting, clustering, dimensionality reduction and the basic network architectures, the second
+edition is where they are taught; the methods this edition adds are only here. The
 [primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_reading_path)
 cover the surrounding statistics one page per concept.
 
