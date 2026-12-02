@@ -225,7 +225,7 @@ features:
     momentum_composite: [mom_rank_63d, mom_rank_126d, mom_rank_252d]
     sharpe_composite: [sharpe_rank_63d, sharpe_rank_126d, sharpe_rank_252d]
   thresholds:
-    carry_regime_band: 0.01          # carry, on the x12 scale, separating the two regimes from flat
+    carry_regime_band: 0.01          # annualized carry separating the two regimes from flat
     signal_long: 60                  # percentile of the carry-momentum composite
     signal_short: 40
     roll_proximity_day: 25           # calendar day from which the roll week is flagged
