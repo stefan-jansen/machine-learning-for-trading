@@ -742,16 +742,15 @@ comparison
 # %% tags=["results"]
 spread.group_by("label", maintain_order=True).head(5)
 
-# %% [markdown] tags=["results"]
+# %% [markdown]
 # ## 5. What to notice
 #
 # **At the traded horizon nearly every configuration ranks the cross-section the right way, and
 # the best of them clear the linear grid's best.** Thirteen of the fifteen five-day
 # configurations are positive at the end of training - read `above_zero` against
 # `configurations` in the horizons frame - and the two that are not are squared-error fits just
-# below zero. Five exceed +0.013, more than one and a half times the leading full-coverage linear
-# result at that horizon (+0.0085), and the best, `leaves_7_mae` at +0.021, is two and a half
-# times it. Something in this data is available to a model that can split on one feature inside a
+# below zero. Five exceed one and a half times the leading full-coverage linear result at that
+# horizon, and the best, `leaves_7_mae`, is about two and a half times it. Something in this data is available to a model that can split on one feature inside a
 # region defined by another, and is not available to a weighted sum of the columns. The two
 # hand-built interaction terms in the feature set, `carry_mom_composite` and
 # `carry_mom_interaction`, exist because someone had to name that structure for the linear model;
@@ -781,7 +780,7 @@ spread.group_by("label", maintain_order=True).head(5)
 # commodity moves dominate what each successive tree is fitted to, while a rank correlation cares
 # about order rather than magnitude, and effort spent getting the extremes right buys nothing on
 # this metric. The tails frame is consistent with that without testing it: both labels are heavy
-# tailed, at excess kurtosis 22.9 at five days and 18.7 at 21, and with the same ordering on both
+# tailed, with excess kurtosis near twenty at each horizon, and with the same ordering on both
 # there is no contrast between a heavy and a light tail to read. What the two labels do establish
 # is the part they agree on: **an objective is a claim about which errors matter, and squared
 # error is the wrong claim when the result is judged on ranks.**
@@ -792,7 +791,7 @@ spread.group_by("label", maintain_order=True).head(5)
 # both. So the stopping point is not a detail: it is a second dial of the same order as the
 # first. Adding trees does not settle it either. At five days the median configuration ends
 # where it started, 7 of 15 end lower, and 11 peak at an interior checkpoint; at 21 days 13 of
-# 15 end lower than they started, the median by 0.012, so more trees there mostly fit the
+# 15 end lower than they started, so more trees there mostly fit the
 # training window further. There is no common turning point to read off, which is why the
 # comparison that holds is the fixed-iteration chart rather than each configuration's best
 # moment. Reporting the leading row of the table would be reporting the maximum of every

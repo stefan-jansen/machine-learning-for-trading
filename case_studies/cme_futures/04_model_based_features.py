@@ -647,8 +647,7 @@ def _date_lit(value) -> pl.Expr:
 # most recent spans 2015 to 2023, the oldest 2011 to 2019 - so forecasting per period repeats the
 # same product-dates up to five times and keeps one. On this panel the one walk issues 86,513
 # forecasts before the holdout, one per product-session after each product's burn-in year.
-
-# %% [markdown] tags=["results"]
+#
 # ### The order is declared, not searched for
 #
 # The order is read from `setup.yaml` rather than chosen automatically at every refit by a

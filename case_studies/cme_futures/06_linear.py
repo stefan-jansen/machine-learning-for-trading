@@ -664,14 +664,14 @@ else:
         "config/training/*.yaml."
     )
 
-# %% [markdown] tags=["results"]
+# %% [markdown]
 # ## 5. What to notice
 #
 # **About a third of the grid clears zero at each horizon, and not the same third.** Read
 # `above_zero` against `charted` in the horizons frame: 9 of 24 at five days and 10 of 26 at 21
-# days. At five days the leaders sit between +0.007 and +0.009: the `alpha_frac=0.2` pair and
-# Ridge at `alpha=1e5` and `1e6`. At 21 days they are the `alpha_frac=0.7` pair at +0.043 and the
-# `alpha_frac=0.5` pair at +0.016. Ordinary least squares, Ridge up to `alpha=1e3` and the two
+# days. At five days the leaders are the `alpha_frac=0.2` pair and Ridge at `alpha=1e5` and
+# `1e6`, close together. At 21 days they are the `alpha_frac=0.7` pair, well ahead, and the
+# `alpha_frac=0.5` pair. Ordinary least squares, Ridge up to `alpha=1e3` and the two
 # weakest L1 settings are below zero at both horizons; filter the catalog on `model_class` to see
 # it. The comparison that matters is against zero rather than against the rest of the grid, and
 # on that comparison most of this grid fails.
@@ -687,7 +687,7 @@ else:
 # correlation ignores scale, and as `alpha` grows a Ridge fit's predictions shrink towards one
 # fixed direction, each feature weighted by its covariance with the label in the training window,
 # so their ranking settles on a value of its own; at `1e7` the 21-day curve is back near its
-# weak-penalty level. Selection and shrinkage end up close at five days, +0.009 against +0.008 at
+# weak-penalty level. Selection and shrinkage end up close at five days at
 # their best, and far apart at 21 days, where the best L1 setting is about fourteen times the best
 # Ridge one.
 #
@@ -710,8 +710,8 @@ else:
 # generalises.
 #
 # **The horizons share the sign at the weak-penalty end and little else.** `rank_correlation` in
-# the `transfer` frame is 0.29 over the 24 configurations both panels charted. The weak-penalty
-# settings are negative at both horizons; which strong penalty works does not transfer. The
+# the `transfer` frame is weakly positive over the 24 configurations both panels charted. The
+# weak-penalty settings are negative at both horizons; which strong penalty works does not transfer. The
 # `alpha_frac=0.2` pair leads at five days and is below zero at 21 days, as is Ridge at `1e6`,
 # while the `alpha_frac=0.5` pair is seventh and eighth of 24 at five days and third and fourth
 # at 21 days. This is the one horizon comparison the coverage filter does not distort, because it
