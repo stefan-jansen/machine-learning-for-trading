@@ -622,7 +622,7 @@ def _date_lit(value) -> pl.Expr:
     return pl.lit(pd.Timestamp(value).date()).cast(_carry_ts_dtype)
 
 
-# %% [markdown]
+# %% [markdown] tags=["results"]
 # **One walk per product over the whole history, not one per period.**
 #
 # The periods do not bound this model. It re-estimates every `ARIMA_REFIT_FREQ` sessions on
@@ -648,7 +648,7 @@ def _date_lit(value) -> pl.Expr:
 # same product-dates up to five times and keeps one. On this panel the one walk issues 86,513
 # forecasts before the holdout, one per product-session after each product's burn-in year.
 
-# %% [markdown]
+# %% [markdown] tags=["results"]
 # ### The order is declared, not searched for
 #
 # The order is read from `setup.yaml` rather than chosen automatically at every refit by a

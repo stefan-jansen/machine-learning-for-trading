@@ -664,7 +664,7 @@ else:
         "config/training/*.yaml."
     )
 
-# %% [markdown]
+# %% [markdown] tags=["results"]
 # ## 5. What to notice
 #
 # **About a third of the grid clears zero at each horizon, and not the same third.** Read

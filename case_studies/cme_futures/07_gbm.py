@@ -17,7 +17,7 @@
 # # CME futures: capacity, loss function, and when to stop adding trees
 #
 # [`06_linear`](06_linear.ipynb) fitted a penalty grid to these 69 features and, at the five-day
-# horizon the strategy chapters trade, found no full-coverage configuration above an IC of 0.01.
+# horizon the strategy chapters trade, found only small rank correlations with the forward return.
 # A linear model can only
 # represent a relationship it is given
 # in the right shape: it sees an interaction between carry and momentum only because someone
@@ -742,7 +742,7 @@ comparison
 # %% tags=["results"]
 spread.group_by("label", maintain_order=True).head(5)
 
-# %% [markdown]
+# %% [markdown] tags=["results"]
 # ## 5. What to notice
 #
 # **At the traded horizon nearly every configuration ranks the cross-section the right way, and
