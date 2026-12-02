@@ -80,6 +80,7 @@ from plotly.subplots import make_subplots
 
 from case_studies.cme_futures.research_workflow import supersedes_declaration
 from case_studies.research import (
+    SUPERSEDES_LIVE,
     declared_labels,
     load_model_configs,
     model_requests,
@@ -97,7 +98,7 @@ LABELS: list[str] = []
 EXECUTION_TIER = "canonical"
 WORKSPACE: str = ""
 PREVIEW_REDUCTIONS: dict = {}
-SUPERSEDES_POPULATION: str = "8337482ecb59"
+SUPERSEDES_POPULATION: str = SUPERSEDES_LIVE
 CONFIG_NAMES: list[str] = []
 POPULATION_NAME = ""
 
@@ -278,25 +279,19 @@ plan.select(
 # `SUPERSEDES_POPULATION` names the population hash this run replaces. A population is the set of
 # prediction identities, so anything that moves a training identity produces a different
 # population under the same name, and the registry refuses to write it without being told which
-# snapshot it supersedes. Here it records the refit onto the corrected ARIMA feature: `04` now
-# walks each product over its own history instead of truncating all thirty to the shortest, which
-# moved `model_based.parquet`'s digest and therefore every training identity fitted on it.
+# snapshot it supersedes.
 #
-# It defaults to the hash the published population actually superseded, not to empty. The hash is
-# part of what the snapshot is hashed over, so a run that left it empty would compute a different
-# population and be refused against the one on record.
+# The default, `"live"`, names whichever generation is in force when the run starts, so it does not
+# go stale each time a run publishes the way a quoted hash does. `population_supersedes` resolves it
+# against the registry, and offers nothing where no population of that name exists yet: `run_log/`
+# is not in the repository, so a reader running this notebook from a fresh checkout writes the first
+# version of its population, and so does a run narrowed under a `POPULATION_NAME` of the caller's
+# choosing, which the worked example below does. `OfficialPopulation.create` refuses a first version
+# that claims to supersede anything, so withholding the declaration there is what lets both run. A
+# preview is withheld as well, since its population is discarded with its workspace and has no
+# lineage to extend.
 #
-# **A default that is a real hash only means something where a population of that name already
-# exists**, and two ordinary situations reach this cell where one does not. `run_log/` is not in
-# the repository, so a reader running this notebook from a fresh checkout is writing the first
-# version of its population; and a run narrowed under a `POPULATION_NAME` of the caller's choosing,
-# which the worked example below does, is the first version of that name whatever the built-in
-# default says. In both, a hash passed here is refused by `OfficialPopulation.create` as a first
-# version that cannot supersede anything, before any fit happens. `population_supersedes` drops it in
-# exactly those two cases and in a preview, where a population is discarded with its workspace and
-# has no lineage to extend.
-#
-# What it does not do is second-guess a disagreement. A hash naming neither the generation in force
+# A declaration may also be a quoted hash. One naming neither the generation in force
 # nor the one that generation superseded describes no state this registry is in, so it is withheld
 # and `OfficialPopulation.create` refuses the changed population with a message naming the snapshot
 # it requires. The refusal is the registry's to make; withholding is how it is left to it.
@@ -658,9 +653,9 @@ if ridge.height:
     show_plotly_with_alt(
         fig_alpha,
         "Line chart of mean validation information coefficient against the base-ten logarithm of "
-        "the Ridge penalty, one line per label, against a dashed zero line. Both lines sit below "
-        "zero across the grid, flat at weak penalties and rising towards zero as the penalty "
-        f"strengthens. The peak on each line is ringed: {peak_text}.",
+        "the Ridge penalty, one line per label, against a dashed zero line. Both lines are flat "
+        "and below zero at weak penalties, rise above zero at strong ones and turn down again "
+        f"towards the strongest. The peak on each line is ringed: {peak_text}.",
     )
 else:
     print(
@@ -672,52 +667,55 @@ else:
 # %% [markdown]
 # ## 5. What to notice
 #
-# **Almost nothing in the grid clears zero, and what does is L1.** Read `above_zero` against
-# `charted` in the horizons frame: a handful at each horizon, out of two dozen charted.
-# Every one of them is a Lasso or an ElasticNet at `alpha_frac=0.5` or `alpha_frac=0.7` - a
-# penalty strong enough to zero most of the columns outright. No Ridge configuration clears
-# zero at either horizon; filter the catalog on `model_class` to see it. The comparison that
-# matters is against zero rather than against the rest of the grid, and on that comparison most
-# of this grid fails.
+# **About a third of the grid clears zero at each horizon, and not the same third.** Read
+# `above_zero` against `charted` in the horizons frame: 9 of 24 at five days and 10 of 26 at 21
+# days. At five days the leaders sit between +0.007 and +0.009: the `alpha_frac=0.2` pair and
+# Ridge at `alpha=1e5` and `1e6`. At 21 days they are the `alpha_frac=0.7` pair at +0.043 and the
+# `alpha_frac=0.5` pair at +0.016. Ordinary least squares, Ridge up to `alpha=1e3` and the two
+# weakest L1 settings are below zero at both horizons; filter the catalog on `model_class` to see
+# it. The comparison that matters is against zero rather than against the rest of the grid, and
+# on that comparison most of this grid fails.
 #
-# **Shrinkage and selection do different things here, and only one of them helps.** The Ridge
-# curve has the same shape at both horizons: flat and negative at weak penalties, rising towards
-# zero as the penalty strengthens. The five-day curve peaks at `alpha=1e6`, one step short of the
-# grid's edge; the 21-day curve peaks at `1e7`, which *is* the edge, so nothing here rules out
-# its optimum lying beyond the strongest penalty declared. That shape
-# reads cleanly. The 69 columns let a weakly penalized fit chase relationships in the training
-# window that reverse out of it, and a negative out-of-sample IC is what a reversed relationship
-# looks like; each order of magnitude of penalty removes more of that, and the value it converges
-# on is zero, because a sufficiently penalized linear model predicts a constant and a constant
-# has no rank correlation with anything. Shrinking every family towards the others is therefore
-# damage limitation. Discarding most of them outright is the only setting that ends up on the
-# right side of zero, which says the blocked design matrix has fewer usable directions than it
-# has families.
+# **Shrinkage helps only inside a band of strong penalties, and the band sits at a different
+# strength at each horizon.** Both Ridge curves are flat and negative from `alpha=1e-3` to `1e2`,
+# at about the OLS value, then rise above zero. The 21-day curve peaks at `alpha=1e4` and is back
+# below zero by `1e6`; the five-day curve peaks at `1e6` and is still above zero at `1e7`, the
+# grid's edge. Each peak is one grid point, so the best Ridge strength is resolved only to an
+# order of magnitude. The weak end reads cleanly: the 69 columns let a lightly penalized fit chase
+# relationships in the training window that reverse out of it, and a negative out-of-sample IC is
+# what a reversed relationship looks like. The strong end does not converge on zero. Rank
+# correlation ignores scale, and as `alpha` grows a Ridge fit's predictions shrink towards one
+# fixed direction, each feature weighted by its covariance with the label in the training window,
+# so their ranking settles on a value of its own; at `1e7` the 21-day curve is back near its
+# weak-penalty level. Selection and shrinkage end up close at five days, +0.009 against +0.008 at
+# their best, and far apart at 21 days, where the best L1 setting is about fourteen times the best
+# Ridge one.
 #
-# **The charted gap between the horizons is large, and most of it is the coverage filter.** Read
-# `best_ic` down the horizons frame and 21 days is an order of magnitude above five. That
-# reading does not survive inspection. The five-day configurations that would be nearest the
-# top - the `alpha_frac=0.7` pair, and `alpha_frac=0.85` - are the ones the coverage filter
-# removes, and their raw ICs are in the partial-coverage frame above; the `alpha_frac=0.7` pair
-# is full-coverage at 21 days and is exactly what leads there. Compared like against like the
-# gap is a small multiple, and it is a comparison between two configurations that are not
-# measured on the same set of dates.
+# **The charted gap between the horizons is large, and much of it is the coverage filter.** Read
+# `best_ic` down the horizons frame and 21 days is about five times five days. That reading does
+# not survive inspection. The five-day configurations that would be nearest the top - the
+# `alpha_frac=0.7` pair, and `alpha_frac=0.85` - are the ones the coverage filter removes, and
+# their raw ICs are in the partial-coverage frame above; the `alpha_frac=0.7` pair is
+# full-coverage at 21 days and is exactly what leads there. Compared like against like the gap is
+# about threefold, and it is a comparison between two configurations that are not measured on the
+# same set of dates.
 #
 # **What the gap is not is a clean property of the horizon.** The two labels do not share a
 # protocol: their purge buffers are `5D` and `21D`, which is why the plan frame shows different
 # eligible rows and a different `validation_end`, so the features, folds and sample are not held
 # fixed across the comparison. What can be said without qualification is narrower and still
 # useful: **whatever the linear family finds here, it finds more of at 21 days than at five, and
-# only through L1.** The 21-day Ridge curve is the worse of the two, so shrinkage is not carrying
-# any of it. `07_gbm` fits the same two labels and settles how far this reading generalises.
+# the excess is all L1.** The 21-day Ridge curve peaks lower than the five-day one, so shrinkage
+# carries none of it. `07_gbm` fits the same two labels and settles how far this reading
+# generalises.
 #
-# **The horizons agree on the ordering while disagreeing on the level.** `rank_correlation` in
-# the `transfer` frame is high over the configurations both panels charted, while `best_config`
-# names a different one at each. So the broad direction transfers: strong L1, then weak L1,
-# then Ridge, then no penalty, in that order at both horizons. What does not transfer is how
-# far up the scale that ordering reaches. This is the one horizon comparison the coverage
-# filter does not distort, because it is computed over exactly the configurations both panels
-# charted.
+# **The horizons share the sign at the weak-penalty end and little else.** `rank_correlation` in
+# the `transfer` frame is 0.29 over the 24 configurations both panels charted. The weak-penalty
+# settings are negative at both horizons; which strong penalty works does not transfer. The
+# `alpha_frac=0.2` pair leads at five days and is below zero at 21 days, as is Ridge at `1e6`,
+# while the `alpha_frac=0.5` pair is seventh and eighth of 24 at five days and third and fourth
+# at 21 days. This is the one horizon comparison the coverage filter does not distort, because it
+# is computed over exactly the configurations both panels charted.
 #
 # **Read the ranking with the coverage column or it will mislead you, and read it per label.**
 # `alpha_frac=0.85` is missing from both panels: it zeros all but a couple of features on some
@@ -727,16 +725,16 @@ else:
 # a sample it selected by going degenerate everywhere else, and a metric averaged over a set
 # the model itself chose is not a metric. **At five days `alpha_frac=0.7` goes the same way**
 # and is excluded on the same dates. The same pair is full-coverage at 21 days and leads that
-# panel. So the exclusion is asymmetric between the horizons, and the next paragraph is where
-# that matters.
+# panel. So the exclusion is asymmetric between the horizons, which is why the horizon gap above
+# shrinks once it is compared like against like.
 #
 # **A cross-sectional ranking may still be the wrong question for this universe.** The features
 # here describe each product against its own history - carry against its own z-score, momentum
 # against its own trailing window - and the label is that product's own forward return. Ranking
 # those predictions across corn, notes and crude asks the model to make one number comparable
 # across assets whose return distributions are not. The literature on futures returns is largely
-# a time-series literature for that reason. That a handful of configurations do clear zero says
-# the question is not hopeless as posed; it does not make it the right question.
+# a time-series literature for that reason. That a third of the grid clears zero says the
+# question is not hopeless as posed; it does not make it the right question.
 #
 # **None of this selects anything.** IC measures whether predictions rank products correctly, not
 # whether a strategy trading them makes money after costs and turnover. Those are different
@@ -749,8 +747,8 @@ else:
 # for serial dependence, and both labels overlap: consecutive decision dates share most of their
 # forward window, so their daily correlations are not independent draws and the 21-day number is
 # the less precise of the two at the same nominal date count. In the other direction, 30 products
-# is a narrow cross-section for a daily rank correlation, which is why `ic_std` is an order of
-# magnitude larger than any `ic_mean` in the table. `05_evaluation` does the inference for
+# is a narrow cross-section for a daily rank correlation, which is why `ic_std` is at least twice
+# as large as every `ic_mean` in the table. `05_evaluation` does the inference for
 # individual features. The grid is a one-dimensional sweep of penalty strength at fixed features
 # and fixed folds, so it says nothing about interactions between the penalty and either. And
 # every number here is measured on the validation folds, which have been read many times over by
@@ -761,5 +759,5 @@ else:
 # `carry_mom_composite` and `carry_mom_interaction`, which exist because a linear model can only
 # see an interaction if someone multiplies the columns first; a tree ensemble does not need them
 # named in advance. It fits both labels too, so the two questions this notebook leaves open carry
-# over: whether anything clears zero at the traded horizon, and whether the 21-day advantage is a
-# property of the horizon or of what L1 happened to keep.
+# over: how far above zero the traded five-day horizon can get, and whether the 21-day advantage
+# is a property of the horizon or of what L1 happened to keep.

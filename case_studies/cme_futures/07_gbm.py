@@ -16,8 +16,9 @@
 # %% [markdown]
 # # CME futures: capacity, loss function, and when to stop adding trees
 #
-# [`06_linear`](06_linear.ipynb) fitted a penalty grid to these 69 features and found almost
-# nothing above zero at the five-day horizon the strategy chapters trade. A linear model can only
+# [`06_linear`](06_linear.ipynb) fitted a penalty grid to these 69 features and, at the five-day
+# horizon the strategy chapters trade, found no full-coverage configuration above an IC of 0.01.
+# A linear model can only
 # represent a relationship it is given
 # in the right shape: it sees an interaction between carry and momentum only because someone
 # multiplied those columns together and named the product. Gradient boosting has no such
@@ -85,6 +86,7 @@ from plotly.subplots import make_subplots
 
 from case_studies.cme_futures.research_workflow import supersedes_declaration
 from case_studies.research import (
+    SUPERSEDES_LIVE,
     declared_labels,
     load_model_configs,
     model_requests,
@@ -104,7 +106,7 @@ WORKSPACE: str = ""
 PREVIEW_REDUCTIONS: dict = {}
 CONFIG_NAMES: list[str] = []
 POPULATION_NAME = ""
-SUPERSEDES_POPULATION: str = "9f26b89f9310"
+SUPERSEDES_POPULATION: str = SUPERSEDES_LIVE
 
 # %%
 study = open_study("cme_futures", execution_tier=EXECUTION_TIER, workspace=WORKSPACE or None)
@@ -115,7 +117,7 @@ study = open_study("cme_futures", execution_tier=EXECUTION_TIER, workspace=WORKS
 # The labels are the same two the linear notebook fitted: `fwd_ret_5d`, the total return over the
 # five trading days after the decision date, and `fwd_ret_21d` over 21 days. Keeping the set fixed
 # is what makes the two populations comparable - the families differ, the targets do not. It also
-# carries the horizon question forward: `06_linear` found the 21-day label reaching fifteen times
+# carries the horizon question forward: `06_linear` found the 21-day label reaching five times
 # what the traded five-day label reached, and a grid fitted on one label could not say whether
 # that is a property of the horizon or of the linear family. `LABELS` restricts the run to a
 # subset when you want one, and defaults to everything the menus declare.
@@ -257,20 +259,14 @@ plan.select(
 # prediction identities, so anything that moves a training identity - a changed estimator
 # parameter as much as a changed configuration menu - produces a different population under the
 # same name, and the registry refuses to write it without being told which snapshot it supersedes.
-# That lineage is the only record of which generation is which. It has advanced twice: first for
-# the refit onto LightGBM's CPU `max_bin` default, and now for the refit onto the corrected ARIMA
-# feature, since `04` walking each product over its own history moved `model_based.parquet`'s
-# digest and with it every training identity fitted on it. The value here is the generation this
-# run replaces, not the first one.
+# That lineage is the only record of which generation is which.
 #
-# It defaults to the hash the published population actually superseded, not to empty. The hash is
-# part of what the snapshot is hashed over, so a run that left it empty would compute a different
-# population and be refused against the one on record. Carrying the value the published run used
-# is what lets this notebook re-run and resolve to the population it published rather than to a
-# new one.
+# The default, `"live"`, names whichever generation is in force when the run starts, so it does not
+# go stale each time a run publishes the way a quoted hash does. Re-running an unchanged notebook
+# resolves to the population it published, and a refit publishes the next generation over it.
 #
-# **A default that is a real hash rather than empty cannot be passed unconditionally**, and
-# `population_supersedes` is where the three cases that must drop it are decided. A preview population
+# **The declaration cannot be passed unconditionally**, and `population_supersedes` is where the
+# three cases that must drop it are decided. A preview population
 # is discarded with its workspace, so it has no lineage to extend and `run_model_population`
 # refuses one that carries a hash - passing it would fail every preview of this notebook before it
 # reached a fit, which is how the reduced-scale preview that gates the production run would go red
@@ -278,7 +274,7 @@ plan.select(
 # does not exist yet: `run_log/` is not in the repository, so a reader running this from a fresh
 # checkout is writing a first version, and so is anyone narrowing a run under a `POPULATION_NAME`
 # of their own. `OfficialPopulation.create` refuses a first version that supersedes anything, so
-# without this the default would break both.
+# without this the declaration would break both.
 #
 # Where a generation exists and the declaration names neither it nor the one it superseded, the
 # hash is withheld and `OfficialPopulation.create` refuses the changed population, naming the
@@ -488,12 +484,13 @@ show_plotly_with_alt(
     "Line charts of mean validation information coefficient against boosting iteration, one line "
     "per configuration, coloured by loss function: dark navy for squared error, gold for absolute "
     "error, copper for Huber. Each panel carries a dashed zero line. The five-day panel sits "
-    "almost entirely above that line, with the copper Huber lines running highest and the navy "
-    "squared-error lines lowest; the 21-day panel sits below it, and its two lowest navy lines "
-    "run near -0.04 throughout. Counted from the underlying frame, the lines that dip below zero "
-    f"at some checkpoint are {dip_text}. The lines wander "
-    "up and down rather than rising to a common peak and falling away, so no single stopping "
-    "point stands out in either panel.",
+    "mostly above that line, with gold and copper lines running highest and three navy "
+    "squared-error lines at or just below it from 250 trees on; the 21-day panel sits below it, "
+    "one copper line touching it between 250 and 350 trees, and its two lowest navy lines run "
+    "between -0.035 and -0.045 from 250 trees on. Counted from the underlying frame, the lines "
+    f"that dip below zero at some checkpoint are {dip_text}. No single stopping point stands "
+    "out: the five-day lines cross one another, and most 21-day lines drift lower as trees are "
+    "added.",
 )
 
 # %% [markdown]
@@ -606,19 +603,21 @@ show_plotly_with_alt(
     "Stacked bar charts of mean validation information coefficient at the final boosting "
     "iteration, coloured by loss function: dark navy for squared error, gold for absolute error, "
     "copper for Huber. The configurations are in the same order in each panel, that order being "
-    f"their ranking on {order_label}, and each panel carries a dashed zero line. Every bar in the "
-    "five-day panel rises above the line, from 0.026 down to 0.006, led by four copper Huber bars "
-    "and a gold one. Every bar in the 21-day panel hangs below it, and the two longest there are "
-    "navy squared-error bars near -0.042 that sit seventh and thirteenth in the panel above.",
+    f"their ranking on {order_label}, and each panel carries a dashed zero line. Thirteen of the "
+    "fifteen bars in the five-day panel rise above the line, from 0.021 down to under 0.001, led "
+    "by a gold absolute-error bar and two copper Huber bars; the two below it are navy "
+    "squared-error bars. Every bar in the 21-day panel hangs below the line, and the two longest "
+    "there are navy squared-error bars near -0.044 and -0.040, thirteenth and fifteenth in the "
+    "panel above.",
 )
 
 # %% [markdown]
 # ### Whether the horizon does here what it did to the linear grid
 #
 # The question this notebook took from `06_linear`, answered at the same training length for
-# every configuration. There the best full-coverage IC and the count above zero both rose sharply
-# with the horizon, and every configuration that cleared zero was an L1 fit; the frame below says
-# whether a tree ensemble reproduces that.
+# every configuration. There the best full-coverage IC rose about fivefold with the horizon while
+# the count above zero stayed near a third of the grid, and the 21-day leaders were L1 fits; the
+# frame below says whether a tree ensemble reproduces that.
 
 # %% tags=["results"]
 horizons = (
@@ -746,71 +745,72 @@ spread.group_by("label", maintain_order=True).head(5)
 # %% [markdown]
 # ## 5. What to notice
 #
-# **At the traded horizon every configuration ranks the cross-section the right way, which the
-# linear grid did not.** Every five-day configuration is positive at the end of training - read
-# `above_zero` against `configurations` in the horizons frame - and the weakest of them is a
-# multiple of the leading full-coverage linear result at that horizon. Something in this data
-# is available to a model that can split on one
-# feature inside a region defined by another, and is not available to a weighted sum of the
-# columns. The two hand-built interaction terms in the feature set, `carry_mom_composite` and
+# **At the traded horizon nearly every configuration ranks the cross-section the right way, and
+# the best of them clear the linear grid's best.** Thirteen of the fifteen five-day
+# configurations are positive at the end of training - read `above_zero` against
+# `configurations` in the horizons frame - and the two that are not are squared-error fits just
+# below zero. Five exceed +0.013, more than one and a half times the leading full-coverage linear
+# result at that horizon (+0.0085), and the best, `leaves_7_mae` at +0.021, is two and a half
+# times it. Something in this data is available to a model that can split on one feature inside a
+# region defined by another, and is not available to a weighted sum of the columns. The two
+# hand-built interaction terms in the feature set, `carry_mom_composite` and
 # `carry_mom_interaction`, exist because someone had to name that structure for the linear model;
 # the trees are finding more of it than was named.
 #
 # **The horizons reverse between the two families, which is what fitting both labels here was
 # for.** The linear grid did better at 21 days than at five - by how much depends on how the
 # coverage filter is handled, and `06_linear` works that through - while this grid does the
-# opposite outright: every five-day configuration above zero, and *nothing* above zero at 21,
-# where `best_ic` and `worst_ic` in the horizons frame are both negative. The direction of the
-# reversal
-# does not depend on any of the qualifications the linear comparison needs, which is what makes
-# it the durable finding here. What each family can represent decides which horizon it reads. So
-# neither notebook's horizon ranking carries into the other, and the strong-L1 advantage at 21
-# days in the linear notebook is a fact about that family on that label rather than about the
-# label.
+# opposite outright: thirteen of fifteen five-day configurations above zero, and *nothing* above
+# zero at 21, where `best_ic` and `worst_ic` in the horizons frame are both negative. The
+# direction of the reversal does not depend on any of the qualifications the linear comparison
+# needs, which is what makes it the durable finding here. What each family can represent decides
+# which horizon it reads. So neither notebook's horizon ranking carries into the other, and the
+# strong-L1 advantage at 21 days in the linear notebook is a fact about that family on that label
+# rather than about the label.
 #
 # It does not follow that five days is the better horizon. The two labels are fitted under
 # different purge buffers, so they resolve different folds and different samples, and a
 # comparison across them is between two label-specific protocols. What is being compared cleanly
 # is the two *families* on each label, and there the answer is unambiguous at both.
 #
-# **Squared error is last at both horizons; the rest of the ordering is not stable.** At five
-# days the objective frame gives the textbook ordering - Huber, then absolute error, then
-# squared error - and at 21 days absolute error and Huber swap while squared error stays
-# clearly last. The mechanism usually offered is the label's tails: squared error
-# weights an observation by the square of its error, so the largest commodity moves dominate what
-# each successive tree is fitted to, while a rank correlation cares about order rather than
-# magnitude, and effort spent getting the extremes right buys nothing on this metric. The tails
-# frame is consistent with that as far as it goes - the five-day label carries the heavier excess
-# kurtosis of the two, and the clean ordering is on the heavier one - but the two kurtoses are
-# close enough that this is one observation and not a demonstration. What the two labels do
-# establish is the part
-# that did not move: **an objective is a claim about which errors matter, and squared error is the
-# wrong claim when the result is judged on ranks.**
+# **Squared error is last at both horizons, and the textbook ordering holds at both.** By mean IC
+# in the objective frame, Huber leads, absolute error is next and squared error is last, on the
+# five-day label and on the 21-day one. The ordering is of each loss function's average: the best
+# single five-day configuration is an absolute-error fit. The mechanism usually offered is the
+# label's tails: squared error weights an observation by the square of its error, so the largest
+# commodity moves dominate what each successive tree is fitted to, while a rank correlation cares
+# about order rather than magnitude, and effort spent getting the extremes right buys nothing on
+# this metric. The tails frame is consistent with that without testing it: both labels are heavy
+# tailed, at excess kurtosis 22.9 at five days and 18.7 at 21, and with the same ordering on both
+# there is no contrast between a heavy and a light tail to read. What the two labels do establish
+# is the part they agree on: **an objective is a claim about which errors matter, and squared
+# error is the wrong claim when the result is judged on ranks.**
 #
 # **The checkpoint moves the answer within a small factor of what the model does.** The
 # `comparison` frame puts the spread across the configurations against the median
 # configuration's own checkpoint range at each horizon, and the ratio is a small multiple at
 # both. So the stopping point is not a detail: it is a second dial of the same order as the
-# first. Adding trees does not settle it either - the median configuration ends near where it
-# started at both horizons, a substantial share end lower, and the best checkpoint is an
-# interior one for most configurations at 21 days. There is no common turning point to read
-# off, which is why the comparison that holds is the fixed-iteration chart rather than each
-# configuration's best moment. Reporting the leading row of the table would be reporting the
-# maximum of every candidate as though it were one.
+# first. Adding trees does not settle it either. At five days the median configuration ends
+# where it started, 7 of 15 end lower, and 11 peak at an interior checkpoint; at 21 days 13 of
+# 15 end lower than they started, the median by 0.012, so more trees there mostly fit the
+# training window further. There is no common turning point to read off, which is why the
+# comparison that holds is the fixed-iteration chart rather than each configuration's best
+# moment. Reporting the leading row of the table would be reporting the maximum of every
+# candidate as though it were one.
 #
-# **The capacity axis does not produce the textbook shape.** The usual reason to sweep leaf count
-# is to find where out-of-sample performance turns over, and here it does not turn over cleanly:
-# the deepest and shallowest settings both appear near the top and near the bottom depending on
-# the objective they are paired with, at both horizons. Capacity and loss interact, and a
-# one-dimensional reading of either axis on its own will find a pattern that the other axis
-# explains.
+# **The capacity axis points towards shallow trees.** The usual reason to sweep leaf count is to
+# find where out-of-sample performance turns over, and here it does not turn over inside the
+# grid: the 7-leaf setting is in the top five at both horizons, under two of the three objectives
+# at five days and all three at 21, while 63 leaves is never in the top five at either. The grid
+# stops at 7 leaves, so if the turnover exists it lies at or below the shallowest setting
+# declared.
 #
 # **None of this selects anything.** IC measures whether predictions rank products correctly, not
 # whether a strategy trading them makes money after costs and turnover. A few hundredths of rank
 # correlation is not by itself a tradeable edge, and turnover on a five-day horizon is exactly
-# where a small ranking advantage is lost. Selection is on validation backtest Sharpe over the population just
-# published, and it happens in [`13_backtest`](13_backtest.ipynb), where the checkpoint is part of
-# what is selected.
+# where a small ranking advantage is lost. Selection is on validation backtest Sharpe over the
+# population just published, and it happens in [`13_backtest`](13_backtest.ipynb), where the
+# checkpoint is part of what is selected.
 #
 # **Known limitations.** The IC is an average of daily rank correlations with no adjustment for
 # the serial dependence overlapping returns create, so it is a diagnostic rather than a test, and
