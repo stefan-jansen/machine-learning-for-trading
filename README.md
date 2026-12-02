@@ -14,6 +14,16 @@ run, and keep running, in a live market.
 **Looking for the second edition?** It is complete and stable on the `second-edition` branch:
 `git checkout second-edition`, and everything is exactly where that book describes it.
 
+**Which edition you want depends on what you are after, and many readers use both.** The second
+edition implements the machine learning algorithms themselves, one family per chapter, building each
+one up before applying it; [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.com/stefan-jansen/machine-learning-for-trading/tree/second-edition/13_unsupervised_learning/03_clustering_algorithms)
+is a fair sample of how it reads. This third edition is about the process that turns a model into a
+strategy you can run and keep running, so a notebook here configures a method, explains why it is
+configured that way, and moves on. When one reaches for an algorithm you would rather see built from
+scratch, the second edition is where it is built, and the
+[primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_reading_path)
+cover the surrounding statistics one page per concept.
+
 ## Contents
 
 - [What's new in the third edition](#whats-new-in-the-third-edition)
@@ -341,7 +351,7 @@ reprint.
   covering what a chapter assumes you already know: limit order book mechanics, bitemporal data
   models, fractional differencing, multiple testing in factor research, conformal prediction, the
   deflated Sharpe ratio, hierarchical risk parity, Almgren-Chriss execution, walk-forward
-  validation. Nothing to install and nothing to sign up for.
+  validation. Nothing to install; reading them needs a free account.
 - **[61 agent skills](https://ml4trading.io/skills/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_skills)** are task recipes for coding agents, each
   carrying the same guards against lookahead bias, leakage, and multiple testing that the task needs
   when a person does it by hand. They span the research loop: building bars and triple-barrier
