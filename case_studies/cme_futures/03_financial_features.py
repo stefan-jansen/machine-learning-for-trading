@@ -89,6 +89,7 @@ from case_studies.utils.feature_engineering import (
 )
 from case_studies.utils.warning_policy import apply_notebook_warning_policy
 from data import load_cme_futures
+from data.futures.contracts import annualized_carry, expiry_ordered_curve
 from utils.artifact_specs import resolve_label_horizon
 from utils.paths import display_path, get_case_study_dir
 from utils.style import COLORS, show_plotly_with_alt, style_subplot_titles
@@ -247,26 +248,28 @@ print(f"{bars['timestamp'].min()} to {bars['timestamp'].max()}")
 #
 # ### C.1 Term structure
 #
-# Carry is how far the front contract settles above the next one along, as a fraction of the front
-# price, scaled by twelve:
+# Carry is the log price of the nearer contract over the next one out, per year between their
+# expiries:
 #
-# $$c_{p,t} = 12 \times \frac{F^{(0)}_{p,t} - F^{(1)}_{p,t}}{F^{(0)}_{p,t}}$$
+# $$c_{p,t} = \frac{12}{m^{(1)}_{p,t} - m^{(0)}_{p,t}} \, \ln \frac{F^{(0)}_{p,t}}{F^{(1)}_{p,t}}$$
 #
-# where the superscript is the contract position, so $F^{(0)}$ is the front contract and
-# $F^{(1)}$ the next one along. It is positive in **backwardation**, where the near contract is
-# dearer than the deferred one, and negative in **contango**, where it is cheaper.
+# where the superscript orders the contracts quoted on that date by expiry, $F$ is a settlement
+# price and $m$ the contract month. It is positive in **backwardation**, where the near contract
+# is dearer than the deferred one, and negative in **contango**, where it is cheaper.
 #
-# The twelve would turn a one-month spread into a yearly rate, and four of these thirty products -
-# the energy curves - do list a contract every month. The other twenty-six are on quarterly or
-# irregular cycles, so for them the twelve is a scale factor and not an annual rate. It is the
-# same constant for every product and every date, so it moves no ranking and no z-score; what it
-# does not give is a level comparable between an energy curve and a Treasury one, which is why
-# C.5 also ranks carry inside its own sector.
+# The three contract positions in this panel are Databento's volume ranks, not expiry order:
+# around a roll the contract about to expire has lost the volume lead and sits at position 1
+# behind the one replacing it. So the curve is built from each row's `contract_month`, which the
+# Chapter 2 aggregation carries, and the spacing comes from the same months: one month apart on
+# the energy curves, three on the financial ones, and irregular on the grains and livestock.
+# Dividing by it puts every product's carry on the same yearly scale, which the cross-sectional
+# rankings in C.5 compare.
 #
-# Curvature is the second difference across all three tenors: a curve can be in backwardation and
-# still be bent, and the two say different things about where the pressure on it sits. Both
-# quantities are one value per product-date, shared by the three positions, and both read
-# `raw_close` for the reason B gives.
+# Curvature is the carry from the first to the second contract minus the carry from the second
+# to the third, each on that yearly scale: a curve can be in backwardation and still be bent,
+# and the two say different things about where the pressure on it sits. Both quantities are one
+# value per product-date, shared by the three positions, and both read `raw_close` for the
+# reason B gives.
 #
 # The smoothing, z-score and change windows below span the sessions on which the curve was
 # actually quoted, not every session in the panel. A product-date where the second contract did
@@ -286,17 +289,11 @@ print(f"{bars['timestamp'].min()} to {bars['timestamp'].max()}")
 def term_structure(bars: pl.DataFrame) -> pl.DataFrame:
     """Carry, curvature, and how unusual each is for this product, per product-date."""
     smoothing = WINDOWS["carry_smoothing"]
+    near = annualized_carry(pl.col("f0"), pl.col("f1"), pl.col("m0"), pl.col("m1"))
+    far = annualized_carry(pl.col("f1"), pl.col("f2"), pl.col("m1"), pl.col("m2"))
     curve = (
-        bars.filter(pl.col("position") <= 2)
-        .pivot(on="position", index=["product", "timestamp"], values="raw_close")
-        .rename({"0": "c0", "1": "c1", "2": "c2"})
-        .sort(["product", "timestamp"])
-        .with_columns(
-            ((pl.col("c0") - pl.col("c1")) / pl.col("c0") * 12).alias("carry_pct"),
-            ((pl.col("c0") - 2 * pl.col("c1") + pl.col("c2")) / pl.col("c1")).alias(
-                "curve_curvature_norm"
-            ),
-        )
+        expiry_ordered_curve(bars.filter(pl.col("position") <= 2))
+        .with_columns(near.alias("carry_pct"), (near - far).alias("curve_curvature_norm"))
         .drop_nulls("carry_pct")
     )
     band = LEVEL["carry_regime_band"]
@@ -325,7 +322,7 @@ def term_structure(bars: pl.DataFrame) -> pl.DataFrame:
             rolling_zscore("carry_21d", w, "product").clip(-5.0, 5.0).alias(f"carry_zscore_{w}d")
             for w in WINDOWS["carry_zscore"]
         ],
-    ).drop("c0", "c1", "c2")
+    ).drop("f0", "f1", "f2", "m0", "m1", "m2")
 
 
 # %% [markdown]
@@ -660,7 +657,7 @@ register_frame(FAMILIES, feature_cols).select(["family", "columns", "role", "rep
 # %% [markdown] tags=["results"]
 # The matrix carries **62 features** on **310,866 rows** across **30 products** at three contract
 # positions, from **2011-02-01** to **2025-12-31**. The null policy dropped **1,912 rows**. Past the
-# warmup boundary at **2011-12-21** the thinnest family in any month is **0.906** covered, and it is
+# warmup boundary at **2011-12-21** the thinnest family in any month is **0.910** covered, and it is
 # term structure: carry needs a second listed contract and curvature needs a third, so a product
 # quoting only the front and the next has a curvature the panel cannot fill.
 
@@ -763,11 +760,11 @@ plot_feature_distributions(
     alt=(
         "Six histograms in two rows. The three level features - the raw carry spread, its "
         "smoothed version and its one-month change - are all sharply peaked at zero with long "
-        "thin tails to either side. The 63-session z-score below them is a broad, roughly "
-        "symmetric bell spanning about minus three to three. The two percentiles spread across "
+        "thin tails to either side. The 63-session z-score below them is a broad bell with two "
+        "shallow humps, spanning about minus three to three. The two percentiles spread across "
         "their whole range instead, both of them combed into discrete teeth: the unconditional "
         "ranking has teeth across the full zero-to-one-hundred axis with the tallest at either "
-        "end, and the within-sector one is reduced to a few tall spikes because a sector holds "
+        "end, and the within-sector one is reduced to about a dozen tall spikes because a sector holds "
         "only three to six products to rank within."
     ),
 )
@@ -789,8 +786,8 @@ plot_cross_sectional_dispersion(
     alt=(
         "Shaded band of the 10th to 90th percentile of front-month carry by month, with the "
         "median drawn through it. The median stays close to zero throughout. The band spans "
-        "roughly minus 0.15 to plus 0.15 in calm periods and never narrows to nothing; it "
-        "reaches below minus 0.7 in 2020 and widens again through 2021 and 2022."
+        "roughly minus 0.1 to plus 0.05 in calm periods and never narrows to nothing; it "
+        "reaches below minus 0.7 in 2020 and above plus 0.5 in 2022."
     ),
 )
 
@@ -830,7 +827,7 @@ clusters = plot_redundancy_clusters(
 )
 
 # %% [markdown] tags=["results"]
-# Cutting the redundancy tree at $|\rho_s| = 0.7$ leaves **25 clusters** across the **62** columns,
+# Cutting the redundancy tree at $|\rho_s| = 0.7$ leaves **23 clusters** across the **62** columns,
 # so well over half the matrix repeats an ordering another column already carries.
 
 # %%
@@ -878,20 +875,17 @@ plot_persistence(
     entity="product",
     max_lag=4 * DECISION_CYCLE,
     decision_dates=DECISION_DATES,
-    title="Carry's ordering is the least stable across rebalances",
+    title="Feature autocorrelation and rank stability across rebalances",
     subtitle=f"Front month; median over products to {4 * DECISION_CYCLE} sessions",
     alt=(
-        "Two panels. On the left, autocorrelation against lag: four of the five start near one "
-        "and the raw carry starts near 0.8, and all of them decay over twenty sessions. The "
-        "three-month return and the one-month volatility fall slowest, to roughly 0.6, while the "
-        "carry z-score falls fastest and reaches zero; the raw carry drops steeply over the first "
-        "ten sessions and then flattens near 0.27, and the oscillator ends near 0.2. The "
-        "bootstrap ribbon is widest around the raw carry and around the carry z-score as it "
-        "approaches zero, and narrow elsewhere. On the right, the cross-sectional rank "
-        "correlation between consecutive weekly "
-        "rebalances puts the one-month volatility highest at nearly one and the raw carry lowest "
-        "at roughly 0.6, with the oscillator, the three-month return and the carry z-score "
-        "between."
+        "Two panels. On the left, autocorrelation against lag: all five start between 0.9 and "
+        "one and decay over twenty sessions. The raw carry, the three-month return and the "
+        "one-month volatility fall slowest, to between roughly 0.55 and 0.65; the carry z-score "
+        "falls to about 0.35, and the oscillator falls fastest, to about 0.2. The bootstrap "
+        "ribbon is widest around the carry z-score and narrow elsewhere. On the right, the "
+        "cross-sectional rank correlation between consecutive weekly rebalances puts the "
+        "one-month volatility highest at nearly one, the raw carry, the carry z-score and the "
+        "three-month return close behind at about 0.88, and the oscillator lowest at about 0.68."
     ),
 )
 
@@ -996,10 +990,10 @@ fig.update_layout(height=400)
 show_plotly_with_alt(
     fig,
     "Bar chart of carry on one date, one bar per product, sorted from most negative to most "
-    "positive and coloured by regime. Lean hogs sits furthest into contango at the left and "
-    "natural gas furthest into backwardation at the right, each roughly twice the size of any "
-    "other bar. Between them the bars shrink to almost nothing, so most of the universe is close "
-    "to flat and the two extremes carry the spread.",
+    "positive and coloured by regime. Natural gas sits furthest into backwardation at the right, "
+    "about nine times the next bar, and lean hogs furthest into contango at the left, about "
+    "twice the next. Between them the bars shrink to almost nothing, so most of the universe is "
+    "close to flat and the two extremes carry the spread.",
 )
 
 # %% [markdown]
@@ -1105,15 +1099,9 @@ render_quality_report(report)
 #
 # ### Known limitations
 #
-# - Carry is measured between the first two contract positions, and how far apart in time those
-#   two sit depends on the product's own listing cycle: one month for the four energy curves,
-#   three for the equity-index, Treasury and currency contracts, and anywhere from one to three
-#   for the metals, grains and livestock, whose cycles are irregular and whose gap therefore
-#   changes within the year. The construction applies the same factor of twelve to all of them, so
-#   the carry level is a per-year rate only for the monthly cycles and is not comparable
-#   between sectors - which is the reason the within-sector percentile is carried beside the
-#   unconditional one. Making the level comparable would need each contract's own expiry date,
-#   which the continuous panel does not carry.
+# - Carry's spacing counts whole contract months from the listing codes, not days between the two
+#   contracts' last trading dates, so two expiries that fall on different days of their months are
+#   taken to be exactly one, two or three months apart.
 # - The roll-week flag is a calendar approximation, not a contract's own expiry. Products on
 #   quarterly cycles do not roll every month, and the flag marks the last week of every month for
 #   all of them.
