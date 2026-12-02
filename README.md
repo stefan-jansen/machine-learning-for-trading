@@ -117,7 +117,7 @@ The workflow this repository implements, taught end to end.
 |------|----------|---------------------|
 | Self-paced | [Foundations](https://maven.com/stefan-jansen/ml4t-foundations?utm_source=github&utm_medium=readme&utm_campaign=foundations_self_paced&utm_content=readme_offering_ml4t_foundations) | Build the ML for Trading pipeline yourself, end to end, and the evidence to say what it does and does not establish. |
 | Dec 3 – Feb 18, 2027 · Feb 11 – Apr 29, 2027 | [Research to Production](https://maven.com/stefan-jansen/research-to-production?utm_source=github&utm_medium=readme&utm_campaign=r2p&utm_content=readme_offering_research_to_production) | Take one research idea from a question to a costed, monitored strategy, with the evidence trail that makes the result checkable. |
-| Dec 12, 2026 · Jan 23, 2027 | [ML for Trading in the Age of AI Agents](https://maven.com/stefan-jansen/ml4t-ai-agents?promoCode=ML4T-WS-50&utm_source=github&utm_medium=readme&utm_campaign=trading_workshop&utm_content=readme_offering_ml4t_ai_agents) | Work through an ETF strategy from idea to a realistic trading simulation. |
+| Dec 12, 2026 · Jan 23, 2027 | [ML for Trading in the Age of AI Agents](https://maven.com/stefan-jansen/ml4t-ai-agents?utm_source=github&utm_medium=readme&utm_campaign=trading_workshop&utm_content=readme_offering_ml4t_ai_agents) | Work through an ETF strategy from idea to a realistic trading simulation. |
 
 **Free live sessions**, with the recording sent to everyone who registers: [ML for Trading, 3rd Edition: From Data to AI Agents](https://maven.com/p/71e502?utm_source=github&utm_medium=readme&utm_campaign=lesson_71e502&utm_content=readme_lesson_71e502) (Wed, Dec 23, 11:00 AM ET / 16:00 UTC) · [Build ML for Trading Strategies with AI Agents](https://maven.com/p/f4e7f5?utm_source=github&utm_medium=readme&utm_campaign=lesson_f4e7f5&utm_content=readme_lesson_f4e7f5) (Thu, Jan 21, 11:00 AM ET / 16:00 UTC)
 
@@ -361,19 +361,21 @@ reprint.
   when a person does it by hand. They span the research loop: building bars and triple-barrier
   labels, feature selection, purged walk-forward CV, cost models and tear sheets, position sizing,
   kill switches, live monitoring. Browsing the catalog is free; opening a skill's detail requires a
-  website account.
+  website account. The skills themselves are Markdown, Apache-2.0, and installed from
+  [`ml4t/skills`](https://github.com/ml4t/skills) by `scripts/install.sh`, which flattens them into
+  whatever directory your agent reads.
 - **[Six Python libraries](https://ml4trading.io/libraries/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_libraries)** carry the pipeline the notebooks are
   built on, one per stage of the workflow. Each is a production package, documented and usable on
   its own:
 
-| Library                                                     | Stage      | What it does                                                                   |
-|-------------------------------------------------------------|------------|--------------------------------------------------------------------------------|
-| [`ml4t-data`](https://ml4trading.io/docs/data/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_data)             | Data       | Unified market-data acquisition from 19+ providers behind one interface        |
-| [`ml4t-engineer`](https://ml4trading.io/docs/engineer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_engineer)     | Signal     | Features, labels, alternative bars, and leakage-safe dataset preparation       |
-| [`ml4t-models`](https://ml4trading.io/docs/models/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_models)         | Models     | Finance-native latent factors, SDFs, direct prediction, and portfolio learning |
-| [`ml4t-diagnostic`](https://ml4trading.io/docs/diagnostic/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_diagnostic) | Evaluation | Feature validation, strategy diagnostics, and the Deflated Sharpe Ratio        |
-| [`ml4t-backtest`](https://ml4trading.io/docs/backtest/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_backtest)     | Strategy   | Event-driven backtesting with realistic execution                              |
-| [`ml4t-live`](https://ml4trading.io/docs/live/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_live)             | Deployment | Production trading with broker integrations                                    |
+| Library                                                     | Stage      | What it does | Source                                             |
+|-------------------------------------------------------------|------------|--------------------------------------------------------------------------------|----------------------------------------------------|
+| [`ml4t-data`](https://ml4trading.io/docs/data/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_data)             | Data       | Unified market-data acquisition from 19+ providers behind one interface | [`ml4t/data`](https://github.com/ml4t/data) |
+| [`ml4t-engineer`](https://ml4trading.io/docs/engineer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_engineer)     | Signal     | Features, labels, alternative bars, and leakage-safe dataset preparation | [`ml4t/engineer`](https://github.com/ml4t/engineer) |
+| [`ml4t-models`](https://ml4trading.io/docs/models/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_models)         | Models     | Finance-native latent factors, SDFs, direct prediction, and portfolio learning | [`ml4t/models`](https://github.com/ml4t/models) |
+| [`ml4t-diagnostic`](https://ml4trading.io/docs/diagnostic/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_diagnostic) | Evaluation | Feature validation, strategy diagnostics, and the Deflated Sharpe Ratio | [`ml4t/diagnostic`](https://github.com/ml4t/diagnostic) |
+| [`ml4t-backtest`](https://ml4trading.io/docs/backtest/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_backtest)     | Strategy   | Event-driven backtesting with realistic execution | [`ml4t/backtest`](https://github.com/ml4t/backtest) |
+| [`ml4t-live`](https://ml4trading.io/docs/live/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_live)             | Deployment | Production trading with broker integrations | [`ml4t/live`](https://github.com/ml4t/live) |
 
 ---
 
