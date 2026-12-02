@@ -15,12 +15,15 @@ run, and keep running, in a live market.
 `git checkout second-edition`, and everything is exactly where that book describes it.
 
 **Which edition you want depends on what you are after, and many readers use both.** The second
-edition implements the machine learning algorithms themselves, one family per chapter, building each
-one up before applying it; [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.com/stefan-jansen/machine-learning-for-trading/tree/second-edition/13_unsupervised_learning/03_clustering_algorithms)
-is a fair sample of how it reads. This third edition is about the process that turns a model into a
-strategy you can run and keep running, so a notebook here configures a method, explains why it is
-configured that way, and moves on. When one reaches for an algorithm you would rather see built from
-scratch, the second edition is where it is built, and the
+edition teaches the machine learning algorithms themselves, one family per chapter: what the model
+assumes, how it is fitted, and what the fitting procedure does step by step, with some coded from
+scratch. [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.com/stefan-jansen/machine-learning-for-trading/tree/second-edition/13_unsupervised_learning/03_clustering_algorithms)
+is a fair sample: `06_gaussian_mixture_models.ipynb` walks through the expectation-maximization
+algorithm before fitting one, and `02_kmeans_implementation.ipynb` codes k-means by hand. This third
+edition is about the process that turns a model into a strategy you can run and keep running, so a
+notebook here configures a method, explains why it is configured that way, and moves on. When one
+reaches for an algorithm you would rather see taught, the second edition is where it is taught, and
+the
 [primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_reading_path)
 cover the surrounding statistics one page per concept.
 
