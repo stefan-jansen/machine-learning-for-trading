@@ -146,12 +146,11 @@ from case_studies.research import causal_supersedes
 EXECUTION_TIER = "canonical"
 WORKSPACE: str | None = None
 PREVIEW_REDUCTIONS: dict = {}
-# Retired by this run: the block-permutation refutation now compares the HAC t-statistic
-# rather than the raw effect, so CAUSAL_RUNNER_VERSION moved and every causal identity with
-# it. The rows named here hold a p-value computed on the shrunken placebo effects; this run
-# supersedes them rather than correcting them, because the statistic is different, not the
-# arithmetic. Read out of each registry's current canonical identity per label, 2026-09-10.
-SUPERSEDES_CAUSAL: str = '{"fwd_ret_5d": "4abb82b8141c", "fwd_ret_21d": "ac5c1a480d24"}'
+# Retired by this run: the estimates fitted before carry was read in expiry order and before
+# the daily panel took the corrected roll factors. Both changes moved the features and labels
+# the estimate is fitted on, and with them every causal identity. Read out of the registry's
+# current canonical identity per label, 2026-12-02.
+SUPERSEDES_CAUSAL: str = '{"fwd_ret_5d": "a50a55ef32e8", "fwd_ret_21d": "8d7cc0d7a423"}'
 
 # %% [markdown]
 # ## Resolve the estimands
