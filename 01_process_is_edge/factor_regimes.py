@@ -55,6 +55,17 @@
 #
 # ## Prerequisites
 #
+# - Gaussian mixture models, and the two unrelated kinds of criterion this notebook reads
+#   against each other: an information criterion that penalises fitted likelihood by
+#   parameter count (BIC, AIC), and a geometric measure of cluster separation (the
+#   silhouette score). What each one rewards, and what their disagreement tells you, is
+#   explained below. How a mixture is fitted is not: the EM algorithm behind
+#   `GaussianMixture.fit` is taken as given here. For that, the `second-edition` branch of
+#   this repository has `13_unsupervised_learning/03_clustering_algorithms/`, where
+#   `06_gaussian_mixture_models.ipynb` walks through the expectation and maximization steps
+#   before fitting the same model this notebook applies, and `02_kmeans_implementation.ipynb`
+#   beside it codes k-means by hand. Concept pages on the surrounding statistics are at
+#   https://ml4trading.io/primer/.
 # - Monthly return series and standardization (subtracting a mean, dividing by a standard
 #   deviation) so that series with different scales contribute comparably to a distance.
 # - The AQR Century of Factor Premia dataset, which `AQRFactorProvider` reads from

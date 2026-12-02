@@ -461,9 +461,17 @@ def tag_readme_urls(text: str, rendered_block: str) -> str:
         if parts.hostname not in {"maven.com", "ml4trading.io", "insights.ml4trading.io"}:
             return url
         path_id = re.sub(r"[^a-z0-9]+", "_", parts.path.lower()).strip("_") or "home"
+        # A placement tag written by hand outside the generated block is the only record of
+        # where a link sits, and two links to one path are two placements. Keep an explicit
+        # utm_content when the rendered block has no tag for this path, or every link to
+        # /primer/ reports as readme_resources_primer and the placements become one row.
+        own_content = parse_qs(parts.query).get("utm_content", [None])[0]
         campaign, content = planned.get(
             (parts.hostname, parts.path),
-            (marketing_links.campaign_for_url(url), "readme_resources_" + path_id),
+            (
+                marketing_links.campaign_for_url(url),
+                own_content or "readme_resources_" + path_id,
+            ),
         )
         return marketing_links.build(url, "github", "readme", campaign, content)
 

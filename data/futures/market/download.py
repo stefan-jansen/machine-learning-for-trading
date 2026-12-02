@@ -122,6 +122,37 @@ def get_partition_path(data_dir: Path, product: str, year: int) -> Path:
     return get_hive_base_path(data_dir) / f"product={product}" / f"year={year}" / "data.parquet"
 
 
+def get_contract_symbols_path(data_dir: Path) -> Path:
+    """Path to the instrument-id-to-ticker table the continuous bars are read with."""
+    return data_dir / "futures" / "market" / "continuous" / "contract_symbols.parquet"
+
+
+def write_contract_symbols(data_dir: Path, dataset: str) -> int:
+    """Resolve every instrument id in the hourly bars to its ticker and write the table.
+
+    The continuous bars rank contracts by volume, so the ticker is the only record of which
+    contract a bar holds and when it expires. The lookup is not billed. Returns the number
+    of ids resolved.
+    """
+    from data.futures.contracts import resolve_contract_symbols
+
+    bars = pl.scan_parquet(
+        get_hive_base_path(data_dir) / "product=*" / "year=*" / "data.parquet",
+        hive_partitioning=True,
+    )
+    span = bars.select(
+        pl.col("instrument_id").unique().implode().alias("ids"),
+        pl.col("timestamp").min().dt.date().alias("start"),
+        (pl.col("timestamp").max().dt.date() + timedelta(days=1)).alias("end"),
+    ).collect()
+    ids = span["ids"][0].to_list()
+    symbols = resolve_contract_symbols(ids, span["start"][0], span["end"][0], dataset=dataset)
+    path = get_contract_symbols_path(data_dir)
+    symbols.write_parquet(path)
+    print(f"Contract symbols: {len(ids):,} instrument ids -> {path}")
+    return len(ids)
+
+
 def list_existing_years(data_dir: Path, product: str) -> list[int]:
     """List years with existing data for a product."""
     product_dir = get_hive_base_path(data_dir) / f"product={product}"
@@ -570,6 +601,9 @@ Examples:
 
     # Force re-download specific years
     python cme_futures.py --product ES --year 2024 --force
+
+    # Rewrite only the instrument-id-to-ticker table (no data billed)
+    python cme_futures.py --symbology-only
         """,
     )
 
@@ -644,6 +678,11 @@ Examples:
         help="Path to config YAML (default: config/cme_futures.yaml)",
     )
     parser.add_argument(
+        "--symbology-only",
+        action="store_true",
+        help="Only (re)write the instrument-id-to-ticker table for the bars on disk (free)",
+    )
+    parser.add_argument(
         "--parallel",
         "-j",
         type=int,
@@ -664,6 +703,10 @@ Examples:
 
     # Get data directory
     data_dir = resolve_data_dir(None)
+
+    if args.symbology_only:
+        write_contract_symbols(data_dir, config.dataset)
+        return 0
 
     # Determine products to process
     if args.products:
@@ -747,6 +790,8 @@ Examples:
         print("All products are up to date!")
         if not args.force:
             print("Use --force to re-download anyway.")
+            if not get_contract_symbols_path(data_dir).exists():
+                write_contract_symbols(data_dir, config.dataset)
             return 0
 
     # Cost estimation - ALWAYS estimate before any download. Estimate the
@@ -833,6 +878,9 @@ Examples:
     if "skipped" in stats:
         print(f"Skipped: {stats['skipped']}")
     print(f"Failed: {stats['failed']}")
+
+    if stats["downloaded"]:
+        write_contract_symbols(data_dir, config.dataset)
 
     return 0
 

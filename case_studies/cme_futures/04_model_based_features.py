@@ -98,6 +98,7 @@ from case_studies.utils.temporal import (
 )
 from case_studies.utils.warning_policy import apply_notebook_warning_policy
 from data import load_cme_futures
+from data.futures.contracts import annualized_carry, expiry_ordered_curve
 from utils.artifact_specs import load_setup_config, resolve_label_buffer
 from utils.cv_splits import generate_cv_splits, load_evaluation_config, select_folds
 from utils.paths import get_case_study_dir
@@ -215,8 +216,11 @@ print(f"  carry regime burn-in {HMM_BURNIN:>4}, refit every {HMM_REFIT_EVERY:>3}
 # One row per product, expiry and session, carrying that contract's settlement price.
 # **Product** is a futures contract's underlying - corn, gold, the S&P 500 index - and
 # each product trades in several contracts at once that differ only in when they expire.
-# Those are indexed by `position`: position 0 is the contract expiring soonest, the
-# **front month**; position 1 is the one after it; position 2 the one after that.
+# Those are indexed by `position`, Databento's daily volume rank: position 0 is the most
+# traded contract, the **front month** for most of each contract's life, and positions 1
+# and 2 the next two by volume. Volume is not expiry order - around a roll the contract
+# about to expire trades second - so each row also carries its `contract_month`, and the
+# curve below is read in that order.
 
 # %%
 df = load_cme_futures(products=sorted(ALL_PRODUCTS)).rename(
@@ -489,22 +493,18 @@ show_plotly_with_alt(
 # %% [markdown]
 # ## The input all three models read: carry
 #
-# Carry is how far the front-month contract settles above the next one along, as a
-# fraction of the front price, scaled by twelve:
+# Carry is the log price of the nearer contract over the next one out, per year between
+# their expiries:
 #
-# $$c_{p,t} = 12 \times \frac{F^{(0)}_{p,t} - F^{(1)}_{p,t}}{F^{(0)}_{p,t}}$$
+# $$c_{p,t} = \frac{12}{m^{(1)}_{p,t} - m^{(0)}_{p,t}} \, \ln \frac{F^{(0)}_{p,t}}{F^{(1)}_{p,t}}$$
 #
-# where the superscript is the contract position. A trader holding the front month has to
-# replace it with the next contract before it expires, and that gap is what the
-# replacement earns or costs. It is positive in **backwardation**, where the nearer
-# contract is the dearer one, and negative in **contango**, where it is the cheaper one.
-#
-# **The twelve is a scale factor, not an annual rate.** It would turn a one-month spread
-# into a yearly one, and the four energy curves in this universe do list a contract every
-# month. The other twenty-six are on quarterly or irregular cycles, so for them twelve is
-# the wrong multiple for an annual rate and the number is not one. It is the same constant
-# for every product on every date, so it changes no ranking and no z-score; what it does
-# not deliver is a level that means the same thing on a Treasury curve as on a crude one.
+# where the superscript orders the contracts quoted that session by expiry and $m$ is the
+# contract month. A trader holding the nearer contract has to replace it with the next one
+# before it expires, and that gap is what the replacement earns or costs. It is positive in
+# **backwardation**, where the nearer contract is the dearer one, and negative in
+# **contango**, where it is the cheaper one. Dividing by the months between the two expiries
+# - one on the energy curves, three on the financial ones - makes it a yearly rate on every
+# curve, so a level means the same thing on a Treasury curve as on a crude one.
 #
 # Two derived series come out of it. **Smoothed carry** is carry averaged over
 # `CARRY_SMOOTHING` sessions, which removes the daily settlement noise the models would
@@ -523,24 +523,15 @@ show_plotly_with_alt(
 
 # %%
 def compute_carry(data: pl.DataFrame) -> pl.DataFrame:
-    """Compute carry percentage from front and deferred month prices."""
+    """Annualized carry between the two earliest-expiring contracts, smoothed and z-scored."""
     # Raw (unadjusted) close: the term-structure spread must read contemporaneous
-    # tenor levels, not the ratio-adjusted series whose levels encode roll history.
-    front = (
-        data.filter(pl.col("position") == 0)
-        .select(["product", "timestamp", "raw_close"])
-        .rename({"raw_close": "c0_price"})
+    # contract levels, not the ratio-adjusted series whose levels encode roll history.
+    carry_df = expiry_ordered_curve(data).select(
+        "product",
+        "timestamp",
+        annualized_carry(pl.col("f0"), pl.col("f1"), pl.col("m0"), pl.col("m1")).alias("carry_pct"),
     )
-    second = (
-        data.filter(pl.col("position") == 1)
-        .select(["product", "timestamp", "raw_close"])
-        .rename({"raw_close": "c1_price"})
-    )
-
-    carry_df = front.join(second, on=["product", "timestamp"], how="inner")
-    carry_df = carry_df.with_columns(
-        ((pl.col("c0_price") - pl.col("c1_price")) / pl.col("c0_price") * 12).alias("carry_pct")
-    )
+    carry_df = carry_df.drop_nulls("carry_pct")
 
     # Smoothed carry and z-score, on the windows setup.yaml declares
     carry_df = carry_df.sort(["product", "timestamp"])
@@ -631,7 +622,7 @@ def _date_lit(value) -> pl.Expr:
     return pl.lit(pd.Timestamp(value).date()).cast(_carry_ts_dtype)
 
 
-# %% [markdown]
+# %% [markdown] tags=["results"]
 # **One walk per product over the whole history, not one per period.**
 #
 # The periods do not bound this model. It re-estimates every `ARIMA_REFIT_FREQ` sessions on
@@ -649,15 +640,14 @@ def _date_lit(value) -> pl.Expr:
 # empty of a feature its fits declared they were using. The second cost is quieter: the burn-in
 # year would be paid once per period rather than once.
 #
-# Carry is not thin early. It is 99.3% non-null across all thirty products back to 2011; the gap
-# would be the call shape.
+# Carry is not thin early. The two nearest-expiring contracts are both quoted on 98.5% of the
+# panel's product-sessions, for all thirty products back to 2011; the gap would be the call shape.
 #
 # One walk per product is also **cheaper than a walk per period**. The five periods overlap - the
 # most recent spans 2015 to 2023, the oldest 2011 to 2019 - so forecasting per period repeats the
-# same product-dates up to five times and keeps one. On this panel: 86,204 forecasts against
-# 123,870.
-
-# %% [markdown]
+# same product-dates up to five times and keeps one. On this panel the one walk issues 86,513
+# forecasts before the holdout, one per product-session after each product's burn-in year.
+#
 # ### The order is declared, not searched for
 #
 # The order is read from `setup.yaml` rather than chosen automatically at every refit by a
@@ -665,11 +655,11 @@ def _date_lit(value) -> pl.Expr:
 # point. That is a choice about the model rather than about the code around it, so here is the
 # measurement behind it.
 #
-# Sampling eight refit cutoffs on each of the 30 eligible products - 240 order searches - the
-# automatic selection returns **34 distinct orders**, and **no product holds a single order
-# across its own walk**. The most common, `(2,0,1)`, takes 11.7% of the searches and `(2,0,2)`
-# 10.4%; the steadiest product spends 6 of its 8 cutoffs on one order and the rest move more
-# than that.
+# Sampling eight evenly spaced refit cutoffs on each of the 30 eligible products - 240 order
+# searches with `statsforecast`'s stepwise `auto_arima` - the automatic selection returns **52
+# distinct orders**, and **no product holds a single order across its own walk**. The most
+# common, `(2,0,1)`, takes 8.3% of the searches and the next, `(2,1,2)`, 6.2%; the steadiest
+# product spends 6 of its 8 cutoffs on one order and the rest move more than that.
 #
 # An order that changes almost every month, on an expanding window of the same series, is the
 # information criterion tracking the sample rather than structure being found. It also makes
@@ -677,11 +667,10 @@ def _date_lit(value) -> pl.Expr:
 # breaks a comparison across chapters: two products' forecasts, or the same product's in two
 # periods, would not be made by the same model.
 #
-# `(2,0,1)` is the modal selection, and the more parsimonious of the two orders that are
-# indistinguishable from each other. The differencing is not a search result at all: carry is
+# `(2,0,1)` is the modal selection. The differencing is not a search result at all: carry is
 # already a rolling z-score clipped to plus or minus five, so it is stationary before this
-# model reads it, and `d=0` follows from how the input is built. 199 of the 240 searches
-# agreed; the 41 that differenced it were over-differencing a bounded series.
+# model reads it, and `d=0` follows from how the input is built. 144 of the 240 searches
+# agreed; the 96 that differenced it were over-differencing a bounded series.
 
 
 # %%
@@ -1690,7 +1679,7 @@ if len(hmm_pl) > 0:
             "the short ones included, are in the table above.</sup>"
         ),
     )
-    fig.update_yaxes(title_text="Average carry (spread x12)", row=1, col=1)
+    fig.update_yaxes(title_text="Average carry (annualized log)", row=1, col=1)
     fig.update_yaxes(title_text="P(higher-carry state)", row=2, col=1)
     fig.update_xaxes(title_text="Session", row=2, col=1)
     show_plotly_with_alt(
@@ -1826,7 +1815,7 @@ if len(hmm_param_df) > 0:
         )
     fig.add_hline(y=0.0, line_dash="dash", line_color=COLORS["neutral"], row=1, col=1)
     fig.update_annotations(font_size=13)
-    fig.update_yaxes(title_text="Average carry (spread x12)", row=1, col=1)
+    fig.update_yaxes(title_text="Average carry (annualized log)", row=1, col=1)
     fig.update_yaxes(title_text="Expected run length (sessions)", rangemode="tozero", row=1, col=2)
     fig.update_xaxes(title_text="Last session behind the estimate", row=1, col=1)
     fig.update_xaxes(title_text="Last session behind the estimate", row=1, col=2)
@@ -1845,21 +1834,22 @@ if len(hmm_param_df) > 0:
         "Two side-by-side line panels against the last session behind each estimate, running "
         "from the end of the burn-in to the start of the holdout, one point per quarterly "
         "refit. The left panel plots average carry in each state: the higher-carry state "
-        "stays above zero and the lower-carry state well below it throughout, and the two "
-        "lines never approach each other. The right panel plots one dotted line per state, "
-        "each the run length that state's own staying probability implies as 1/(1 - p). Both "
-        "stay close together, so the states differ in the carry they carry rather than in "
-        "how long they last.",
+        "sits above zero for most of the span and dips just below it around 2021 and 2022, "
+        "the lower-carry state stays well below zero throughout, and the two lines never "
+        "cross. The right panel plots one dotted line per state, each the run length that "
+        "state's own staying probability implies as 1/(1 - p). The two lines track each "
+        "other between about 50 and 155 sessions, higher before 2020 than after it, so the "
+        "states differ in the carry they carry rather than in how long they last.",
     )
 
 # %% [markdown] tags=["results"]
-# **What the re-estimation bought.** The two state averages never come close to each other
-# as the schedule rolls, so the feature keeps meaning the same thing along its whole
-# length, and the staying probabilities move within a narrow band that the table reads as
-# expected runs of roughly a trading month. Parameters that move this little across
-# thirteen years of expanding windows say the re-estimation is cheap insurance rather than
-# a source of variation in the feature - but that is a fact about this signal on this
-# universe, not a reason to skip the re-estimation on another one. The numbers themselves
+# **What the re-estimation bought.** The two state averages never cross as the schedule
+# rolls, so the feature keeps meaning the same thing along its whole length. The staying
+# probabilities stay between about 0.98 and 0.99, which the table reads as expected runs of
+# roughly two to seven months, shorter after 2020 than before it. State averages that hold
+# their order across thirteen years of expanding windows say the re-estimation is cheap
+# insurance rather than a source of variation in the feature - but that is a fact about this
+# signal on this universe, not a reason to skip the re-estimation on another one. The numbers themselves
 # are in the two table extracts above; they are not quoted here, because a run that moved
 # them would leave this paragraph describing the previous one.
 
@@ -2404,24 +2394,20 @@ if temporal_ic:
         fig,
         "Horizontal bar chart of the average rank correlation with the next return, one bar per "
         "temporal feature, sorted from the most positive at the top to the most negative at the "
-        "bottom. Every bar is short, within a few hundredths of zero, and each carries a "
-        "Newey-West whisker several times its own length that crosses zero. "
-        + (
-            "No bar is filled, because none clears the multiplicity-corrected threshold."
-            if n_fdr_sig == 0
-            else f"{n_fdr_sig} filled bars clear the multiplicity-corrected threshold; the "
-            "hollow ones do not."
-        ),
+        "bottom. The top bar, fft_dominant_period, is the only one filled and the longest, at "
+        "about 0.03, and its Newey-West whisker stays to the right of zero. The other six are "
+        "hollow, within a few thousandths of zero, and each carries a whisker many times its "
+        "own length that crosses zero.",
     )
 else:
     print("Chart omitted: no feature produced enough sessions to measure.")
 
 # %% [markdown] tags=["results"]
-# **What the screen measured.** 38,244 front-month rows across 1285 evaluation sessions
+# **What the screen measured.** 38,262 front-month rows across 1285 evaluation sessions
 # carry a return, and 7 of the 9 features admit a ranking across products at all. The
-# average rank correlation runs from -0.031161 for `fft_energy_63d`, whose corrected
-# t-statistic is -2.102071, up to 0.016074 for `fft_dominant_period` at 1.468945. One
-# feature clears |t| > 1.96 taken on its own, and none clears Benjamini-Hochberg across
+# average rank correlation runs from -0.004028 for `fft_spectral_entropy`, whose corrected
+# t-statistic is -0.288417, up to 0.030182 for `fft_dominant_period` at 2.779028. That one
+# feature clears |t| > 1.96 taken on its own, and it also clears Benjamini-Hochberg across
 # the seven.
 #
 # Two things in the table are worth reading before the bars. The correction used 7 lags

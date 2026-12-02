@@ -306,3 +306,52 @@ def test_a_restored_row_replaces_the_production_row_for_the_same_hash(case_dir):
 
 def test_capturing_from_a_fixture_with_no_prediction_directories_returns_nothing(case_dir):
     assert capture_backed_prediction_rows(case_dir / "run_log" / "registry.db", case_dir) == {}
+
+
+def _run_dir(case_dir, subdir: str, name: str):
+    path = case_dir / "run_log" / subdir / name
+    path.mkdir(parents=True)
+    (path / "spec.json").write_text("{}")
+    return path
+
+
+def test_pruning_removes_the_directories_its_rows_named_and_any_no_row_names(case_dir):
+    """A pruned row's directory, left behind, made `register_training_run` refuse the next
+    generation's identical spec hash ("immutable training spec artifact conflict"), which
+    stopped the cme_futures fixture at 06_linear on 2026-12-02."""
+    on_disk = sha256_file(case_dir / "features/financial.parquet")
+    db = _connect(case_dir)
+    db.execute(
+        "INSERT INTO training_runs VALUES (?,?,?)",
+        ("t_local", "fwd_ret_1d", _spec(financial=on_disk)),
+    )
+    db.execute(
+        "INSERT INTO training_runs VALUES (?,?,?)",
+        ("t_copied", "fwd_ret_1d", _spec(financial="b" * 64)),
+    )
+    db.execute("INSERT INTO prediction_sets VALUES ('p_local','t_local','validation')")
+    db.execute("INSERT INTO prediction_sets VALUES ('p_copied','t_copied','validation')")
+    db.execute("INSERT INTO backtest_runs VALUES ('b_copied','p_copied','signal')")
+    db.commit()
+    db.close()
+    kept = [_run_dir(case_dir, "training", "t_local"), _run_dir(case_dir, "predictions", "p_local")]
+    gone = [
+        _run_dir(case_dir, "training", "t_copied"),
+        _run_dir(case_dir, "predictions", "p_copied"),
+        _run_dir(case_dir, "backtest", "b_copied"),
+        _run_dir(case_dir, "training", "t_never_registered"),
+    ]
+
+    prune_stale_training_runs(case_dir)
+
+    assert all(path.is_dir() for path in kept)
+    assert not any(path.exists() for path in gone)
+
+
+def test_a_fixture_with_no_stale_rows_still_loses_its_unnamed_directories(case_dir):
+    """The 2026-12-02 failure had no stale row at all: the previous generation had
+    already pruned it, and only the directory remained."""
+    orphan = _run_dir(case_dir, "training", "fbbd0cddd9b3")
+    summary = prune_stale_training_runs(case_dir)
+    assert summary["training_runs_pruned"] == 0
+    assert not orphan.exists()

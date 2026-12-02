@@ -927,7 +927,7 @@ fig.update_layout(
     template="ml4t",
     height=620,
     width=900,
-    title_text="Almost nothing here survives false-discovery control",
+    title_text="Mean rank correlation with the forward return, by feature",
     xaxis_title="Mean cross-sectional rank correlation with the forward return",
     xaxis_range=[-ic_span, ic_span],
     yaxis_title="Feature",
@@ -939,9 +939,10 @@ show_plotly_with_alt(
     "Horizontal bar chart of the mean cross-sectional rank correlation with the forward return, "
     "one bar per feature, sorted from the most positive at the top through zero to the most "
     "negative at the bottom, with each bar annotated by its t-statistic. The volatility family "
-    "occupies the positive end and the carry-momentum family the negative end, but every bar is "
-    "small, within a few hundredths of zero. Bars are shaded by whether they clear "
-    "false-discovery control, and almost the whole chart is in the colour that does not.",
+    "occupies the positive end, with carry_21d among it; mom_accel_long sits alone at the "
+    "negative end, with the carry-momentum features above it. Every bar is small, within a few "
+    "hundredths of zero. Bars are shaded by whether they clear false-discovery control, and "
+    "the whole chart is in the colour that does not.",
 )
 
 # %% [markdown]
@@ -983,7 +984,7 @@ fig.update_layout(
     template="ml4t",
     height=520,
     width=900,
-    title_text="Most leading features change sign in one window, and a couple never do",
+    title_text="Each leading feature's mean rank correlation, window by window",
     xaxis_title="Mean rank correlation within one validation window (diamond marks the middle one)",
     margin=dict(l=170),
 )
@@ -991,9 +992,10 @@ show_plotly_with_alt(
     fig,
     "Dot plot with one row per leading feature. Each row shows the feature's mean rank "
     "correlation in each validation window as a small grey dot, with an amber diamond marking "
-    "the middle window. A vertical rule marks zero. Most rows have dots on both sides of that "
-    "rule, so the feature's direction reverses from one window to the next; only a couple of "
-    "rows keep every dot on one side. Within a row the dots are spread across much of the "
+    "the middle window. A vertical rule marks zero. Eight of the twelve rows have one dot on "
+    "the far side of that rule and carry_momentum_5d has two, so the feature's direction "
+    "reverses in some window; three rows, ret_252d, carry_21d and mom_accel_long, keep every "
+    "dot on one side. Within a row the dots are spread across much of the "
     "chart's width, so the disagreement between windows is the dominant feature of the "
     "picture rather than the position of any one of them.",
 )
@@ -1051,7 +1053,7 @@ show_plotly_with_alt(
     "reference line. Every point sits between that line and the horizontal axis rather than on "
     "it, so each corrected value is smaller in magnitude than the uncorrected one, and the gap "
     "widens with distance from the origin. Points are shaded by whether the feature clears "
-    "false-discovery control, and almost all of them are in the colour that does not.",
+    "false-discovery control, and all of them are in the colour that does not.",
 )
 
 # %% [markdown]
@@ -1210,8 +1212,8 @@ show_plotly_with_alt(
     "sign at the primary horizon. In the left panel, measuring the mean rank correlation, the "
     "positive and negative groups stay cleanly on their own sides of zero at both horizons and "
     "no line crosses over. The right panel divides each mean by its spread across windows; the "
-    "same separation holds there, and the negative group sits further from zero on that scale "
-    "than the positive group does.",
+    "same separation holds there, and every line moves toward zero from the shorter horizon "
+    "to the longer.",
 )
 
 # %% [markdown]
@@ -1328,10 +1330,11 @@ if quantile_spreads:
         fig,
         "A grid of small bar charts, one per feature, each showing mean forward return across "
         "the five quintiles of that feature from Q1 to Q5, with a diamond marking the median "
-        "beside every bar. All panels share one vertical scale. The volatility features step "
-        "upward from Q1 to Q5 and the carry-momentum features step downward, each matching the "
-        "sign of its own rank correlation, and the medians track the means. The profiles are "
-        "close to monotonic rather than driven by one extreme quintile.",
+        "beside every bar. All panels share one vertical scale. The four volatility features "
+        "and dist_from_6m_low rise from Q1 to a peak at Q4 and ease at Q5, and mom_accel_long "
+        "steps down, high in Q1 and Q2 and near zero from Q3 on, each matching the sign of its "
+        "own rank correlation. The medians mostly track the means; the Q4 bars of vol_63d and "
+        "dist_from_6m_low run past their markers.",
     )
 
 # %% [markdown]
@@ -1523,28 +1526,31 @@ if ranked_pairs:
     show_plotly_with_alt(
         fig,
         "Horizontal bar chart of pairwise Spearman correlation, one bar per feature pair, "
-        "sorted from the most correlated at the top. Every bar reaches past 0.9 and the "
-        "strongest approaches 1.0, and the bars shorten only slightly down the list, so the "
-        "chart is a nearly flat block rather than a decaying one. The pair labels show why: "
+        "sorted from the most correlated at the top. Every bar but one reaches past 0.9 to the "
+        "right and the strongest approaches 1.0; the exception, fft_spectral_entropy against "
+        "fft_energy_126d, reaches past minus 0.9 to the left. The bars shorten only slightly "
+        "down the list, so the chart is a nearly flat block rather than a decaying one. The pair labels show why: "
         "most are the same quantity at two windows or a level beside its own rank.",
     )
 
 # %% [markdown] tags=["results"]
-# **The carry family runs negative over these validation windows, and the screen reports
-# that rather than resolving it.** The textbook reading of carry says the product whose
-# nearby contract trades furthest above its deferred contract is the one that pays a long
-# holder who rolls forward, so a ranking on carry is normally taken long at the top. What
-# the ranking figure shows over these windows is the opposite sign for the family, and
-# the strongest member is the five-day change in carry rather than its level - a product
-# whose carry has just risen did worse over the following week than one whose carry has
-# just fallen.
+# **Carry's level and its change point in opposite directions over these validation
+# windows, and the screen reports that rather than resolving it.** The textbook reading of
+# carry says the product whose nearby contract trades furthest above its deferred contract
+# is the one that pays a long holder who rolls forward, so a ranking on carry is normally
+# taken long at the top. The level features run that way here: `carry_21d`, carry averaged
+# over 21 sessions, has the largest Newey-West t-statistic in the screen and keeps its sign
+# in all five windows, and `carry_pct` and `carry_rank` point the same way more weakly. The
+# changes run the other way - `carry_momentum_5d` and `carry_momentum_21d` are negative, so
+# a product whose carry has just risen did worse over the following week than one whose
+# carry has just fallen. Averaged over the family, the two directions nearly cancel.
 #
-# Two readings survive this evidence and it does not separate them. Either the premium
-# is absent or reversed in this universe over this period, or the level and the change
-# carry different information and a screen that ranks them side by side is mixing two
-# effects. Nothing here settles it: a univariate correlation over one window and one
-# horizon is not the instrument for that, and a model with both columns in front of it
-# is. What the screen owes the reader is that the sign is visible rather than folded
+# Two readings survive this evidence and it does not separate them. Either the change is
+# a short-horizon reversal distinct from the carry premium, or it is the level's own mean
+# reversion seen at a short horizon, and in either case a screen that ranks the two side
+# by side is mixing effects of opposite sign. Nothing here settles it: a univariate
+# correlation over one window and one horizon is not the instrument for that, and a model
+# with both columns in front of it is. What the screen owes the reader is that the sign is visible rather than folded
 # into a ranking on magnitude, which is why the ranking figure is drawn signed.
 
 # %% [markdown]
@@ -1668,7 +1674,7 @@ with pl.Config(tbl_rows=decision_summary.height, fmt_str_lengths=40):
     display(decision_summary)
 
 # %% [markdown] tags=["results"]
-# **What this screen decided, and how much it is worth.** Few features clear
+# **What this screen decided, and how much it is worth.** No feature clears
 # false-discovery control here, and that is a property of the measurement rather than a
 # fault in the screen. A rank correlation across thirty products carries little
 # information on any one session, and the overlapping weekly label means the sessions
@@ -1676,7 +1682,7 @@ with pl.Config(tbl_rows=decision_summary.height, fmt_str_lengths=40):
 # the number of sessions. A feature has to be strong to clear multiplicity correction
 # under those conditions.
 #
-# **Most of what reaches PROCEED gets there by the exploration route.** With five
+# **Everything that reaches PROCEED gets there by the exploration route.** With five
 # validation windows, sign consistency takes only six possible values and the bar is
 # agreement in three of them, which an association with no substance clears about half
 # the time. So the route rules out a correlation confined to one episode and establishes
