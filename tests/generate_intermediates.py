@@ -345,6 +345,12 @@ def main():
                         f"no longer ships (e.g. {example['training_hash'][:12]} pinned {pins})"
                     )
                     print(f"    rows removed: {rows}")
+                if summary.get("run_dirs_removed"):
+                    dirs = ", ".join(
+                        f"{subdir} {count}"
+                        for subdir, count in sorted(summary["run_dirs_removed"].items())
+                    )
+                    print(f"  removed run_log directories no registry row names: {dirs}")
 
             rel_path = notebook.relative_to(REPO_ROOT).with_suffix("")
             overrides = get_overrides(str(rel_path))

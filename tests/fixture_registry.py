@@ -13,6 +13,7 @@ nothing here may import from ``conftest`` or from pytest.
 from __future__ import annotations
 
 import hashlib
+import shutil
 import sqlite3
 from collections.abc import Iterable
 from pathlib import Path
@@ -202,17 +203,70 @@ def prune_stale_training_runs(case_dir: Path) -> dict:
     db = sqlite3.connect(str(db_path))
     try:
         stale = stale_training_runs(db, case_dir)
-        if not stale:
-            return {"training_runs_pruned": 0}
-        deleted = delete_training_runs(db, set(stale))
+        deleted = delete_training_runs(db, set(stale)) if stale else {}
     finally:
         db.close()
+    removed = remove_unaddressed_run_dirs(case_dir)
+    if not stale:
+        return {"training_runs_pruned": 0, "run_dirs_removed": removed}
     example_hash = sorted(stale)[0]
     return {
         "training_runs_pruned": len(stale),
         "deleted": deleted,
+        "run_dirs_removed": removed,
         "example": {"training_hash": example_hash, "absent_pins": stale[example_hash]},
     }
+
+
+#: Each ``run_log`` subdirectory whose entries are named by a registry hash, with the
+#: table and column that address them.
+_RUN_DIRS: tuple[tuple[str, str, str], ...] = (
+    ("training", "training_runs", "training_hash"),
+    ("predictions", "prediction_sets", "prediction_hash"),
+    ("backtest", "backtest_runs", "backtest_hash"),
+)
+
+
+def unaddressed_run_dirs(case_dir: Path) -> dict[str, list[str]]:
+    """The ``run_log`` artifact directories no registry row names, per subdirectory.
+
+    A pruned row leaves its directory behind, and ``register_training_run`` refuses to
+    register a spec whose hash already has a ``spec.json`` on disk with other contents,
+    so the next generation stops at its first registering stage on an artifact nothing
+    can reach. Returns ``{}`` when the case study has no registry.
+    """
+    db_path = case_dir / "run_log" / "registry.db"
+    if not db_path.is_file():
+        return {}
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        tables = _existing_tables(db)
+        unaddressed: dict[str, list[str]] = {}
+        for subdir, table, column in _RUN_DIRS:
+            root = case_dir / "run_log" / subdir
+            if not root.is_dir():
+                continue
+            named = (
+                {str(row[0]) for row in db.execute(f"SELECT {column} FROM {table}")}
+                if table in tables
+                else set()
+            )
+            orphans = sorted(e.name for e in root.iterdir() if e.is_dir() and e.name not in named)
+            if orphans:
+                unaddressed[subdir] = orphans
+        return unaddressed
+    finally:
+        db.close()
+
+
+def remove_unaddressed_run_dirs(case_dir: Path) -> dict[str, int]:
+    """Delete the directories :func:`unaddressed_run_dirs` finds; the count per subdir."""
+    removed: dict[str, int] = {}
+    for subdir, names in unaddressed_run_dirs(case_dir).items():
+        for name in names:
+            shutil.rmtree(case_dir / "run_log" / subdir / name)
+        removed[subdir] = len(names)
+    return removed
 
 
 #: The tables a prediction set carries with it. Ordered parent first so a re-insert
