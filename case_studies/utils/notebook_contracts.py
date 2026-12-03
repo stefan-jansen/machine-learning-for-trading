@@ -21,6 +21,21 @@ _BACKTEST_EXCLUDED_FAMILIES: set[str] = {"causal_dml"}
 IC_MIN_OBS = 5
 
 
+def require_bool_parameter(name: str, value: object) -> bool:
+    """Return a notebook switch's value, refusing anything that is not a bool.
+
+    Papermill's raw form (`-r`, nb-run's `NAME=value`) injects every value as a string, and the
+    string "False" is truthy. A switch that authorizes deleting registered results must not read
+    "False" as yes.
+    """
+    if not isinstance(value, bool):
+        raise TypeError(
+            f"{name} must be True or False, got {value!r} ({type(value).__name__}). "
+            f"Pass it typed: nb-run {name}:=True, or papermill -p {name} True."
+        )
+    return value
+
+
 def defined_ic(frame: pl.DataFrame, ic_col: str = "ic") -> pl.DataFrame:
     """Drop the dates of an IC series whose coefficient is undefined.
 

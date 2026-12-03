@@ -366,6 +366,26 @@ def test_the_legacy_tables_are_reached_by_the_declared_list_not_the_pragma(
     assert "holdout_staging" not in derived
 
 
+def test_deleting_one_backtest_cleans_the_legacy_rows_naming_it(tmp_path: Path) -> None:
+    """A standalone backtest delete keeps the prediction set, so the legacy rows are not reached
+    through the prediction hash and would keep naming a backtest that no longer exists."""
+    db_path = _legacy_registry(tmp_path)
+
+    deleted = delete_backtest(db_path, "bt_doomed")
+
+    with sqlite3.connect(db_path) as db:
+        assert db.execute("SELECT COUNT(*) FROM holdout_evaluations").fetchone()[0] == 0
+        assert db.execute("SELECT COUNT(*) FROM holdout_staging").fetchone()[0] == 0
+        assert (
+            db.execute(
+                "SELECT COUNT(*) FROM prediction_sets WHERE prediction_hash = 'doomed'"
+            ).fetchone()[0]
+            == 1
+        )
+    assert deleted["holdout_evaluations"] == 1
+    assert deleted["holdout_staging"] == 1
+
+
 def test_a_registry_without_the_legacy_tables_is_unaffected(tmp_path: Path) -> None:
     """The declared entries are guarded by table presence, not assumed to exist."""
     db_path = _registry(tmp_path)

@@ -72,6 +72,7 @@ from case_studies.utils.conformal import (
     ensure_conformal_calibration_identity,
     holdout_conformal_embargo_steps,
 )
+from case_studies.utils.notebook_contracts import require_bool_parameter
 from case_studies.utils.registry import (
     backtest_run_status,
     canonical_json,
@@ -358,6 +359,7 @@ superseded_backtests = sorted(
     }
     - {prospective_hash}
 )
+require_bool_parameter("REPLACE_HOLDOUT", REPLACE_HOLDOUT)
 if superseded_backtests and not REPLACE_HOLDOUT:
     raise RuntimeError(
         "the holdout window already carries a backtest of a different configuration: "

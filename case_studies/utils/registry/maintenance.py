@@ -560,6 +560,14 @@ _UNENFORCED_PREDICTION_REFERENCES = (
     ("holdout_evaluations", "holdout_prediction_hash"),
     ("holdout_staging", "holdout_prediction_hash"),
 )
+# The same two rows, reached from the backtest, for `delete_backtest` alone. A row names one
+# generation, so when that generation's backtest goes and its prediction set stays, the row
+# records an evaluation whose backtest no longer exists. `delete_prediction_generation` keeps to
+# the prediction column for the masking reason above.
+_UNENFORCED_GENERATION_BACKTEST_REFERENCES = (
+    ("holdout_evaluations", "holdout_backtest_hash"),
+    ("holdout_staging", "holdout_backtest_hash"),
+)
 
 
 def _existing(db: sqlite3.Connection, refs: tuple[tuple[str, str], ...]) -> list[tuple[str, str]]:
@@ -593,6 +601,9 @@ def delete_backtest(db_path: Path, backtest_hash: str) -> dict[str, int]:
     with closing(sqlite3.connect(str(db_path))) as db:
         db.execute("PRAGMA foreign_keys = ON")
         _delete_backtest_rows(db, [backtest_hash], counts)
+        for table, column in _existing(db, _UNENFORCED_GENERATION_BACKTEST_REFERENCES):
+            cur = db.execute(f"DELETE FROM {table} WHERE {column} = ?", (backtest_hash,))
+            counts[table] = counts.get(table, 0) + cur.rowcount
         db.commit()
     directory = db_path.parent / "backtest" / backtest_hash
     if directory.is_dir():
