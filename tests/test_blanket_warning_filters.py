@@ -1,8 +1,8 @@
 """No notebook may silence every warning, and the list of the ones that still do may only shrink.
 
 `rules/notebook-standards.md` clause M2 used to prescribe `warnings.filterwarnings("ignore")`
-in every preamble, and 243 files took it up. It was narrowed on 2026-09-08
-(ml4t/agent-workspace#1096): suppress the noisy messages by name, filtered by category and
+in every preamble, and 243 files took it up. It was narrowed on 2026-09-08:
+suppress the noisy messages by name, filtered by category and
 module, and leave visible anything that may report a real problem - a fit that did not
 converge, an overflow, a divide-by-zero.
 

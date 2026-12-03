@@ -18,7 +18,7 @@ calendar:
   # is the resolution the position is watched at between two decisions - which is what a stop
   # or a take-profit needs and what a fifteen-minute feed cannot give it. It is also what makes
   # the fill match the label: `execution_mode: next_bar` on a minute feed enters at t+1 minute,
-  # and the label is priced from the VWAP of t+1 (ml4t/agent-workspace#187).
+  # and the label is priced from the VWAP of t+1.
   data_frequency: 1m
 feed:
   timestamp_col: timestamp

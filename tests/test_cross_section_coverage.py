@@ -169,7 +169,7 @@ class TestTheFoldAxisComesFromTheRun:
     configured fold whatever the run was asked to do, so a run that fitted a subset reads
     at the ratio of the two counts however complete it is - one fold of two here is 50%,
     and a member that far short is dropped from the pool that ranks it. The shape that
-    produces it is `splits[:MAX_FOLDS]`, which ml4t/agent-workspace#1076 finds in three
+    produces it is `splits[:MAX_FOLDS]`, which an audit found in three
     case studies.
 
     The narrowing is on the fold axis alone. Within the folds a run declares, the symbol

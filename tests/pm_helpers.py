@@ -296,7 +296,7 @@ def gpu_skip_reason(overrides: dict) -> str | None:
       one, so on a machine with an NVIDIA card and this repo's own environment, torch
       reports CUDA and LightGBM still raises "CUDA Tree Learner was not enabled in this
       build" from `fit()`. Checking torch for a LightGBM notebook let those four Ch19
-      notebooks run and fail rather than skip - ml4t/agent-workspace#862.
+      notebooks run and fail rather than skip.
 
     ``gpu: true`` is read as ``torch``, which is what it has always meant. A notebook needing
     both writes a list - ``19_risk_management/07_drift_detection`` fits a LightGBM at

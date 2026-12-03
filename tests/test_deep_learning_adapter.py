@@ -647,7 +647,7 @@ class TestDeclaredTrainSequenceStride:
     different spacing and the spacing is whatever the arithmetic lands on. Nasdaq's 750,000
     drew one window every 5.4 minutes against a 15-minute label, so consecutive training
     windows carried overlapping labels - a number carried since the original release with
-    nothing deriving it (ml4t/agent-workspace#1015). Declaring the spacing instead makes the
+    nothing deriving it. Declaring the spacing instead makes the
     one line cover every label, because each label strides its own horizon.
     """
 

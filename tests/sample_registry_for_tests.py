@@ -225,7 +225,7 @@ def sample_registry(cs_id: str, intermediates_dir: Path = DEFAULT_INTERMEDIATES_
     # would drop them. `run_log/predictions/` is deliberately not removed below - a
     # generation writes those artifacts and nothing else does - so rebuilding the
     # registry from production alone leaves each of them addressable by nothing: every
-    # reader resolves a prediction by hash out of the registry (ml4t/agent-workspace#1081).
+    # reader resolves a prediction by hash out of the registry.
     backed = capture_backed_prediction_rows(dst_db, intermediates_dir / cs_id)
 
     # Remove old DB to start fresh. The artifact dirs go too: they are keyed by

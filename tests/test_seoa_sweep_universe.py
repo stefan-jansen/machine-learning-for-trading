@@ -7,7 +7,7 @@ parameters did it between them. `MAX_SYMBOLS: 3` left no declared `k` realizable
 grid. `TOP_K: 1` took the `if TOP_K:` branch, which is where the feasibility check lived,
 so nothing said so. The analysis downstream then summarised 52 backtests the fixture
 already shipped, and the job's green tick was one of the seven conditions the case study
-was declared complete against (ml4t/agent-workspace#1084).
+was declared complete against.
 
 Both halves are pinned, because either alone leaves the failure reachable: a universe that
 realizes the grid, and a check that no parameter can route around.
@@ -116,7 +116,7 @@ def test_the_feasibility_check_is_not_behind_a_parameter():
     assert not calls_under_parameter_branch, (
         f"{NOTEBOOK.name} calls get_top_k_values_for inside a branch on TOP_K "
         f"(line {calls_under_parameter_branch}). Supplying TOP_K then skips the "
-        f"feasibility check, which is how ml4t/agent-workspace#1084 stayed silent."
+        f"feasibility check, which is how an empty sweep grid stayed silent."
     )
 
     called_somewhere = any(

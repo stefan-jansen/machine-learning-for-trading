@@ -1,7 +1,7 @@
 """The block-permutation refutation is computed on t-statistics, not on raw effects.
 
-Comparing raw thetas made this test anti-conservative on every run ever recorded
-(ml4t/agent-workspace#1120). DML's second stage regresses the residualized outcome on the
+Comparing raw thetas made this test anti-conservative on every run ever recorded.
+DML's second stage regresses the residualized outcome on the
 residualized treatment, so ``var(T_res)`` is the estimator's whole denominator. Permuting
 the treatment also frees it from the controls: the first stage can no longer predict it,
 its residual keeps essentially all of its variance, and each placebo divides by a much
@@ -141,7 +141,7 @@ def test_the_effect_scale_puts_the_observed_estimate_further_into_the_tail(analy
 
     The rate is not asserted here and neither statistic is calibrated on this fixture: the DML
     point estimate is itself biased negative on a panel this persistent, which is a separate
-    problem from the denominator that ml4t/agent-workspace#1120 is about. What this change
+    problem from the denominator fixed here. What this change
     fixes is the shrinkage, and the test above measures that directly.
     """
     ref = analysis["refutation"]

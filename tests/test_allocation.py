@@ -471,7 +471,7 @@ def test_mvo_allocates_a_two_asset_cross_section() -> None:
     weights that sum to one. The allocator used to require three names and `continue` past
     every date with fewer, which for a long-only `top_k=2` sweep meant every date: the
     function returned an empty frame, the engine opened no position, and the run registered
-    as a Sharpe of 0.0 over 2,063 periods (ml4t/agent-workspace#1004).
+    as a Sharpe of 0.0 over 2,063 periods.
     """
     predictions, prices = _two_asset_panel()
     out = compute_mvo_weights(predictions, prices, top_k=2, lookback=63)

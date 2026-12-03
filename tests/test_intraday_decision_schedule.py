@@ -6,7 +6,6 @@ nothing checked it. nasdaq100_microstructure did not meet it: its prediction pan
 every minute, so a declared fifteen-minute cadence produced a decision every minute and the
 backtest traded fifteen times more often than its config said.
 
-ml4t/agent-workspace#187.
 """
 
 from __future__ import annotations

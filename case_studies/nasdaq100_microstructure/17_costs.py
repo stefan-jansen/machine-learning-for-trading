@@ -123,12 +123,12 @@ WORKSPACE: str = ""
 # outrank one earned over the whole panel. `us_equities_panel` 16 through 19 already refuse
 # the parameter this way, and `canonically_refused_parameters` reads the refusal out of the
 # source, so the canonical fixture path drops the name rather than handing the notebook
-# something its first cell raises on (ml4t/agent-workspace#911).
+# something its first cell raises on.
 if EXECUTION_TIER == "canonical" and MAX_SYMBOLS:
     raise ValueError(
         "MAX_SYMBOLS narrows the universe this run trades, which makes it a different "
         "portfolio from the declared one and gives it its own backtest identity "
-        "(ml4t/agent-workspace#911). A canonical run trades the declared universe: set "
+        ". A canonical run trades the declared universe: set "
         "MAX_SYMBOLS=0, or run under EXECUTION_TIER='preview' with a WORKSPACE."
     )
 
@@ -944,7 +944,7 @@ def align_predictions_to_bars(
     reach `backtest_hash` with them. Without that second value the fix would be invisible to
     the registry: `prediction_hash` and the strategy spec are unchanged by a filter on the
     aligned frame, so a bounded run and an unbounded one hash alike and the later one is
-    served the earlier one's result - the same shape as ml4t/agent-workspace#911.
+    served the earlier one's result - the shape a MAX_SYMBOLS cut of the price panel had.
     """
     bar_df = pl.DataFrame({"timestamp": bar_timestamps}).unique().sort("timestamp")
     sessions = preds.select(
@@ -1037,7 +1037,7 @@ def run_cadence_cost_backtest(
         label=LABEL,
         # `MAX_SYMBOLS` reduced `cadence_prices` and, until the run said so in its own
         # specification, that reduction did not reach `backtest_hash`: a reduced run and the
-        # full run over the same predictions hashed alike (ml4t/agent-workspace#911). Built
+        # full run over the same predictions hashed alike. Built
         # from the panel this spec is being built against, which is the one `run_backtest`
         # is handed below. A full run declares nothing and hashes as it did before.
         traded_universe=(traded_universe_declaration(cadence_prices) if MAX_SYMBOLS else None),

@@ -1549,7 +1549,7 @@ def test_linear_runner_replays_valid_models_after_registration_interrupt(
     assert attempted_predictions is not None
     # The replay writes exactly what the interrupted attempt computed. Compared without the
     # `label` column, which the publication path stamps onto every frame and the runner's own
-    # frame therefore does not carry (ml4t/agent-workspace#887); it is asserted separately
+    # frame therefore does not carry; it is asserted separately
     # rather than dropped from the comparison silently.
     republished = recovered.predictions[0].load()
     assert republished.get_column("label").unique().to_list() == ["fwd_ret_1d"]

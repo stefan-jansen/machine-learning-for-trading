@@ -475,7 +475,7 @@ def test_a_full_mode_synthesis_refuses_a_registry_set_it_cannot_see() -> None:
 
     On 2026-08-28 a synthesis run from a worktree carrying three of the nine registries
     stamped itself production and published a holdout Sharpe under prose describing nine
-    case studies (ml4t/agent-workspace#964). The notebook printed a ``[MISSING]`` line per
+    case studies. The notebook printed a ``[MISSING]`` line per
     absent registry and carried on; the push gate caught it, several hours later.
 
     The refusal is lifted out of the notebook rather than reimplemented, because a test that
@@ -527,7 +527,7 @@ def test_a_subset_synthesis_run_leaves_the_chapter_artifacts_alone(tmp_path: Pat
     The refusal above tells a reader that a subset run repopulates one case study. The
     export block wrote every chapter-wide table unconditionally, so taking that route
     replaced nine case studies' worth of tables with one's - the same reader-facing artifact
-    the check exists to protect (ml4t/agent-workspace#964). Asserted on the files, because
+    the check exists to protect. Asserted on the files, because
     the defect was that the files changed.
     """
     import ast

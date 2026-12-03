@@ -248,7 +248,7 @@ def require_comparable_key_digests(digests, *, what: str, expected_keys=None) ->
     exist and tells a reader that two checkpoints scored on identical rows are not
     comparable.
 
-    Measured when #1065 was filed: grouping each registry by the stored digest against one
+    Measured when the rendering gap was found: grouping each registry by the stored digest against one
     uniform rendering split one set in sp500_options, one in us_firm_characteristics and two
     in cme_futures, and nothing raised - the guard at the consumer only rejects a group whose
     members disagree on `n_expected`, `n_actual` or `n_folds`, and the split halves agree on

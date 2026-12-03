@@ -471,7 +471,7 @@ class TestAnAllocationThatProducedNoTargetIsRefused:
     `register_backtest_run`, so the row never reaches the registry. It matters because nothing
     downstream filters it out of the trial count: `cohort_metrics` lists cohort members straight
     from `backtest_runs` with no zero-trade clause, so an absence is counted as a trial against
-    every real candidate beside it (ml4t/agent-workspace#1004).
+    every real candidate beside it.
     """
 
     @staticmethod

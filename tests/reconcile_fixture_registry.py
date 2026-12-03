@@ -10,12 +10,12 @@ consequences are repairable in place, without regenerating the fixture:
   ``f6bd7cd2d208`` registers 2104 IC days against a parquet holding 66, and
   ``08_signal_method_comparison::validate_prediction_set`` rejects the pair - correctly.
   Recomputing the row from the shipped parquet makes the fixture internally consistent
-  at whatever scale it ships (ml4t/agent-workspace#286).
+  at whatever scale it ships.
 
 * **Artifact directories nothing can reach.** A ``run_log/predictions/<hash>/`` with no
   ``prediction_sets`` row is addressable by nothing: every reader resolves a hash out of
   the registry. These are what a re-sample leaves behind when it rewrites the registry
-  after a generation wrote artifacts (ml4t/agent-workspace#1081).
+  after a generation wrote artifacts.
 
 What it deliberately does not do is invent rows for the 97.7% of registered predictions
 whose artifact the fixture has never held. Those rows are the replay surface the

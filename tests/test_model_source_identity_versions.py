@@ -16,7 +16,7 @@ from case_studies.utils.registry import training_hash_from_spec
 
 PINNED_SEQUENCE_RUNNER = 1
 # 2 since #767 (174154ad) corrected where the sequence path fills a missing feature. 3 since
-# #1090: sequence windows are laid out on the panel's expected periods instead of on a symbol's
+# #857: sequence windows are laid out on the panel's expected periods instead of on a symbol's
 # own row order, an absent period keeps its cell and is described by two declared features, and
 # eligibility became two measured bounds where it had been an undeclared zero tolerance. Both the
 # contents of a window and the set of windows changed. The pin moves with the version
@@ -33,7 +33,7 @@ PINNED_TABM_RUNNER = 2
 PINNED_TABM_STATE = 2
 PINNED_LATENT_ADAPTER = 1
 # 1 -> 2 on 2026-09-10: the block-permutation refutation compares HAC t-statistics rather
-# than raw effects (ml4t/agent-workspace#1120). Permuting the treatment frees it from the
+# than raw effects. Permuting the treatment frees it from the
 # controls, so var(T_res) inflates and every placebo effect is shrunk toward zero by
 # arithmetic - the permutation distribution was narrower than the null it stood for, and
 # the bias ran one way, toward "Passes". refutation_p is a registered value, so the change

@@ -41,4 +41,3 @@ latent_factors:
 # path to honour it, so a reader comparing the declared menu against the production count sees a
 # missing causal result and extends the notebook to produce it. The return labels keep their
 # `causal_dml` - a continuous target is what DML as implemented estimates. See
-# ml4t/agent-workspace#396.

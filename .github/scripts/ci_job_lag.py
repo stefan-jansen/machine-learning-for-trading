@@ -199,7 +199,7 @@ def report(verdicts: dict[str, tuple[str, str, int]], max_lag: int) -> int:
         print(f"{len(over)} job(s) more than {max_lag} merges behind main's tip:")
         for name, lag in sorted(over, key=lambda pair: -pair[1]):
             print(f"  {name} at {lag}")
-        print("Nothing has run these on the trees merged since. See ml4t/agent-workspace#1166.")
+        print("Nothing has run these on the trees merged since.")
         return 1
     print(f"every job has reported within {max_lag} merges of main's tip")
     return 0

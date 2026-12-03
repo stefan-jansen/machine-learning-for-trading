@@ -208,7 +208,7 @@ print(f"Prices: {len(prices):,} rows, {n_assets} assets")
 # `MAX_SYMBOLS` reduces the price panel, and until the run says so in its own specification
 # that reduction did not reach `backtest_hash`: a reduced run and the full run over the same
 # predictions hashed alike, so the second was served the first's result and the reduction
-# bought nothing (ml4t/agent-workspace#911). Declaring it here, before anything is hashed,
+# bought nothing. Declaring it here, before anything is hashed,
 # gives a reduced run an identity of its own; `run_backtest` checks the panel against the
 # declaration and narrows the predictions to it, so the sweep ranks the cross-section this
 # says it ranks and `n_assets` above describes that same set. A full run declares nothing and
@@ -225,7 +225,7 @@ if EXECUTION_TIER == "canonical" and MAX_SYMBOLS:
     raise ValueError(
         "MAX_SYMBOLS narrows the universe this run trades, which makes it a different "
         "portfolio from the declared one and gives it its own backtest identity "
-        "(ml4t/agent-workspace#911). A canonical run trades the declared universe: set "
+        ". A canonical run trades the declared universe: set "
         "MAX_SYMBOLS=0, or run under EXECUTION_TIER='preview' with a WORKSPACE."
     )
 TRADED_UNIVERSE = traded_universe_declaration(prices) if MAX_SYMBOLS else None

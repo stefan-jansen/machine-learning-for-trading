@@ -14,7 +14,6 @@ disagrees with the label it was asked to check against since that was found, and
 cross-check where the column is absent - which was everywhere. These tests pin that the column
 is now written, and that writing it costs nothing already registered.
 
-ml4t/agent-workspace#887.
 """
 
 from __future__ import annotations
@@ -125,7 +124,7 @@ def test_a_frame_whose_label_disagrees_with_the_publication_is_refused(tmp_path:
 
 
 # ---------------------------------------------------------------------------
-# ...and it strands nothing, which is why #887 was deferred
+# ...and it strands nothing, which is why the label column was deferred
 # ---------------------------------------------------------------------------
 
 

@@ -81,7 +81,7 @@ def test_fold_resolution_yields_unique_join_keys(artifact: Path) -> None:
 
     # `buffer_unit` as well as the buffer. `generate_cv_splits` defaults it to `sessions`,
     # so omitting it derives the folds under the session reading whatever the case study
-    # declares - which is the exact defect ml4t/agent-workspace#1022 was about, and this test
+    # declares - which is the exact defect the calendar-anchored horizon had, and this test
     # would have compared a calendar-buffered artifact against session-derived windows and
     # called the difference an alignment failure.
     splits = generate_cv_splits(

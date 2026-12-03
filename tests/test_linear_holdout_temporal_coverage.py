@@ -90,7 +90,7 @@ def test_an_artifact_that_stops_before_the_holdout_window_is_refused() -> None:
 def test_the_refusal_does_not_tell_a_reader_to_regenerate_stage_04() -> None:
     """The old message said to generate the holdout fold in stage 04 before locking.
 
-    That is the one action ml4t/agent-workspace#994 concludes is wrong: it moves a digest the
+    That is the one action that is wrong here: it moves a digest the
     selection was made under, and buys a declaration this check does not read. A refusal whose
     suggested remedy is a defect is worse than a bare refusal.
     """

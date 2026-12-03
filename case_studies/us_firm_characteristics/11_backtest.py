@@ -161,7 +161,7 @@ prices = load_backtest_prices_for(CASE_STUDY_ID, LABEL, split="validation", max_
 # `MAX_SYMBOLS` reduces the price panel, and until the run says so in its own specification
 # that reduction did not reach `backtest_hash`: a reduced run and the full run over the same
 # predictions hashed alike, so the second was served the first's result and the reduction
-# bought nothing (ml4t/agent-workspace#911). Declaring it here, before anything is hashed,
+# bought nothing. Declaring it here, before anything is hashed,
 # gives a reduced run an identity of its own; `run_backtest` checks the panel against the
 # declaration and narrows the predictions to it, so the sweep ranks the cross-section this
 # says it ranks and `n_assets` above describes that same set. A full run declares nothing and
@@ -178,7 +178,7 @@ if EXECUTION_TIER == "canonical" and MAX_SYMBOLS:
     raise ValueError(
         "MAX_SYMBOLS narrows the universe this run trades, which makes it a different "
         "portfolio from the declared one and gives it its own backtest identity "
-        "(ml4t/agent-workspace#911). A canonical run trades the declared universe: set "
+        ". A canonical run trades the declared universe: set "
         "MAX_SYMBOLS=0, or run under EXECUTION_TIER='preview' with a WORKSPACE."
     )
 TRADED_UNIVERSE = traded_universe_declaration(prices) if MAX_SYMBOLS else None
@@ -288,8 +288,7 @@ print(
 # cannot realize and returns the empty list, so the sweep below completes in zero seconds
 # reporting zero failures, and every section after it reads a registry this run never wrote
 # to. Refuse here, where the numbers that explain it are still in hand, rather than several
-# cells later on whatever the first empty read happens to raise
-# (ml4t/agent-workspace#1075).
+# cells later on whatever the first empty read happens to raise.
 if n_schemes == 0:
     raise RuntimeError(
         f"No entry scheme in backtest.sweep.top_k_grid[{LABEL!r}] is feasible on "
@@ -334,7 +333,7 @@ for pred_row in pred_index.iter_rows(named=True):
             # The step this label declares is part of the backtest identity, and it reaches
             # the spec only through `label=`. Without it the hash below is one no run
             # registers, so every one of the registry's baseline rows reads as missing and
-            # the sweep recomputes all of them (ml4t/agent-workspace#1028).
+            # the sweep recomputes all of them.
             label=LABEL,
             signal=signal,
         )
@@ -640,7 +639,7 @@ if not all_signal.is_empty():
 
 # No tight_layout(): matplotlibrc sets `figure.constrained_layout.use: True` repo-wide,
 # and calling tight_layout() over it makes matplotlib switch layout engines and say so in
-# a stderr block under the figure. See ml4t/agent-workspace#1106.
+# a stderr block under the figure.
 show_with_alt(
     fig,
     "Two panels over the solvent baseline backtests: on the left a histogram of validation Sharpe "

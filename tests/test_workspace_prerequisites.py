@@ -16,8 +16,6 @@ So the dependency is declared instead. A full in-order run satisfies it and is u
 a focused run, or one distributed across xdist workers with separate workspaces, skips with
 the prerequisite named rather than failing several cells in on a refusal that reads like a
 broken pipeline.
-
-Tracked as ml4t/agent-workspace#1036.
 """
 
 from __future__ import annotations
@@ -78,7 +76,7 @@ def test_a_stage_that_reads_the_registry_under_preview_declares_its_producer() -
     execution tier, and `tests/conftest.py` records that the preview root is deliberately left
     unseeded because seeding it starves the coverage group the real predictions land in. So
     they read only what an earlier notebook registered in the same workspace, and the
-    dependency has to be declared (ml4t/agent-workspace#1036).
+    dependency has to be declared.
 
     Which notebooks have that shape is read off the source rather than kept as a list, because
     a list is what went stale: this issue recorded one such notebook and a reproduction on

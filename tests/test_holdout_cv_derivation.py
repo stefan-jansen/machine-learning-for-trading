@@ -563,8 +563,7 @@ def test_a_date_only_val_end_covers_the_whole_final_session_on_an_intraday_panel
 # `declared_folds=[]` throughout: these artifacts declare no fold geometry, which is the state
 # every fold-scoped artifact on disk is in and the state the coverage check exists for. The
 # assertion a declaration buys - that the estimator's `train_end` falls before the evaluation
-# window opens - is pinned in tests/test_temporal_fold_declaration.py
-# (ml4t/agent-workspace#994).
+# window opens - is pinned in tests/test_temporal_fold_declaration.py.
 
 
 def _coverage_split(**overrides: Any) -> dict[str, Any]:
@@ -711,7 +710,6 @@ def test_coverage_refuses_both_cases_the_fold_id_check_refuses() -> None:
 # final fit gets the most history. For a configuration whose model-based features are fold-scoped
 # there is no feature history before the producer's fold, and training the difference fits null
 # columns - a different estimator from any that was ranked. The floor bounds the window below.
-# ml4t/agent-workspace#977 carries the measurement that produced these tests.
 
 
 def test_a_floor_later_than_the_earliest_fold_moves_the_training_start() -> None:

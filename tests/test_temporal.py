@@ -246,7 +246,7 @@ def test_fit_hmm_kmeans_init_is_the_same_model_at_every_thread_count() -> None:
     order the threads finish. Unpinned, this function returned five different
     log-likelihoods and five different transition matrices across five thread counts, and
     EM carried the fifteenth-digit difference into the fitted model. Three stage-04
-    artifacts hashed differently run to run because of it (ml4t/agent-workspace#328).
+    artifacts hashed differently run to run because of it.
 
     Varying the *outer* pool is what makes this a regression test: the limiter inside
     ``fit_hmm_kmeans_init`` has to override it, so removing that limiter makes the two
@@ -305,7 +305,7 @@ WRITE_KW = dict(
 
 
 def _geometry(folds: tuple[int, ...] = (0, 1)) -> list[dict]:
-    """The declaration a fold-scoped write must carry (ml4t/agent-workspace#994).
+    """The declaration a fold-scoped write must carry.
 
     The frame states which fold ids exist and never states what bounded them, so
     `write_model_based` refuses a fold-scoped artifact that does not declare its geometry.

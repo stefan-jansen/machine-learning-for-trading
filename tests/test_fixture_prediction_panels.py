@@ -4,8 +4,7 @@
 four `gbm` over 8 symbols storing the target as `Float32`, three `linear` over 56
 storing it as `Float64`. Over the 5,212 keys they share they disagree on the realized
 target by 2.6e-08 - 260 times the 1e-10 at which
-`14_latent_factors/09_case_study_insights::paired_daily_ic` rejects a pair
-(ml4t/agent-workspace#288).
+`14_latent_factors/09_case_study_insights::paired_daily_ic` rejects a pair.
 
 Two things have to hold for that to be harmless, and only one of them was ever written
 down. Within a cluster the artifacts must agree exactly, or two streams on the same keys
@@ -15,7 +14,7 @@ artifact a notebook selects by metric rank has to sit on the cluster
 and the latent side are comparing different cross-sections.
 
 The second currently holds by four gbm artifacts outranking three linear ones, which is
-a property of the metrics rather than of anything declared - #288's own point. It is
+a property of the metrics rather than of anything declared. It is
 checked here so that the day it stops holding arrives as this test rather than as
 `ch14-15` red with a message about neither.
 """

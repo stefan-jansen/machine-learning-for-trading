@@ -15,8 +15,6 @@ reading file modification times off the fold artifacts.
 `started_at` is a table column and not part of the spec, so recording it moves no training
 hash. That is the property this file pins, because an observability change that reprices the
 corpus is not an observability change.
-
-Refs ml4t/agent-workspace#990, #1026.
 """
 
 from __future__ import annotations
@@ -111,8 +109,6 @@ def test_the_direct_registration_path_also_records_a_start(tmp_path: Path) -> No
     Measured on `nasdaq100_microstructure`'s live registry, 2026-09-05: 13 of 13 `linear`
     rows carry NULL for both, registered across 3.1 seconds of wall clock. That corpus is
     what `reference/case-study-runtimes.md` prices the next run from.
-
-    Refs ml4t/agent-workspace#1026.
     """
     from case_studies.utils.registry.registration import register_training_run
 

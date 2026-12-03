@@ -1,6 +1,6 @@
 """A fold that opens after the account is gone reports the ruin, not zeros.
 
-Second half of ml4t/agent-workspace#920. The engine stops a bankrupt path at
+Second half of the ruin stop. The engine stops a bankrupt path at
 -100% and zeroes every later period, so a fold sliced out of the tail is all
 zeros - and a slice of zeros is indistinguishable from a fold in which the
 strategy simply did not trade. `compute_portfolio_metrics` on it reported

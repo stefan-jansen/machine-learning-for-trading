@@ -1,7 +1,7 @@
 """The us_firm_characteristics sweep must have something to sweep, and its reader must
 survive finding nothing.
 
-`cs-us_firm_characteristics` was red on `main` from #828 until #1075. Four notebooks
+`cs-us_firm_characteristics` was red on `main` from #828 until #847. Four notebooks
 failed, and the reported errors named a polars dtype and two missing upstream results,
 none of which was the defect. The sweep in `11_backtest` had been running a
 `19 predictions x 0 schemes` grid: `get_entry_schemes_for` drops every declared `k` that

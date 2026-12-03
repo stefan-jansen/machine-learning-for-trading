@@ -4,7 +4,7 @@ The line told the reader to declare the generation "in the freezing notebook's
 SUPERSEDES_* mapping, in the worktree you are about to launch". That is a source edit,
 every freezing notebook that has already run is stamped, so it returns STALE and owes a
 full re-render - 44.15 h across the five ``us_equities_panel`` notebooks that freeze the
-twelve live generations (ml4t/agent-workspace#1175).
+twelve live generations.
 
 The launch-time route it now names has one trap, which is why this is a test rather than
 a reading. ``papermill -p`` is scalar-only: ``_resolve_type`` returns True/False/None/int/

@@ -1,6 +1,6 @@
 """A bound on prediction age changes the result, so it has to change the identity.
 
-ml4t/agent-workspace#1135. `17_costs.py` aligns minute predictions onto coarser bars with a
+`17_costs.py` aligns minute predictions onto coarser bars with a
 backward as-of join. That join produces a null only *before* a symbol's series begins, so
 dropping nulls trims the leading edge and nothing else: every bar after a symbol's series
 *ends* reuses its last score for as long as the panel runs. Measured on this registry's
@@ -10,7 +10,7 @@ join produced was 252 sessions - the whole panel.
 Bounding that age fixes what the backtest is computed from and touches neither
 `prediction_hash` nor the strategy spec, so without a declaration a bounded run and an
 unbounded one hash alike and the second is served the first's result. That is
-ml4t/agent-workspace#911 exactly, one level over: there the reduction was the price panel,
+the MAX_SYMBOLS defect exactly, one level over: there the reduction was the price panel,
 here it is the aligned predictions, and in both the caller has to declare what it did before
 it hashes.
 

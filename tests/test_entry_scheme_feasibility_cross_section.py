@@ -1,11 +1,11 @@
 """The entry-scheme guard measures against the set the signal ranks.
 
-ml4t/agent-workspace#1003. ``get_entry_schemes_for`` drops any declared ``top_k``
+``get_entry_schemes_for`` drops any declared ``top_k``
 at or above the traded universe, because holding k of k is the equal-weight
 benchmark rather than a ranked selection. That rule is right; it was applied to
 the price panel, which is not the set the ranking runs over. When the two differ
 the check passes and every backtest in the sweep records ``num_trades = 0`` -
-measured in ml4t/agent-workspace#989 as twelve backtests with a Sharpe and no
+measured on the etfs fixture as twelve backtests with a Sharpe and no
 trades, and four notebooks failing several stages downstream of the cause.
 """
 
@@ -79,7 +79,7 @@ def test_a_concentration_wider_than_the_cross_section_is_dropped(tmp_path, monke
 
 
 def test_the_guard_fires_when_the_cross_section_leaves_no_scheme(tmp_path, monkeypatch) -> None:
-    """The failure #989 recorded: every backtest runs, none of them trades."""
+    """The failure the etfs fixture recorded: every backtest runs, none of them trades."""
     case_study = _case_study(tmp_path, monkeypatch, n_prediction_symbols=3)
     with pytest.raises(ValueError) as excinfo:
         get_entry_schemes_for(case_study, "fwd_ret_5d", n_assets=24, long_short=False)

@@ -265,7 +265,7 @@ def test_etf_checkpoint_contract_parameters_come_from_notebook_overrides() -> No
         # the notebook itself declares rather than against a copy of it written down here.
         # Transcribing the value is what this test used to do and what the docstring above
         # describes going wrong: the two notebooks no longer reduce identically - 10_dl_tsmixer
-        # dropped its max_symbols under ml4t/agent-workspace#988 - and a hardcoded mapping
+        # dropped its max_symbols to fix its prediction dispersion - and a hardcoded mapping
         # fails on the fixture rather than on the behaviour.
         declared = overrides["PREVIEW_REDUCTIONS"]
         assert parameters["PREVIEW_REDUCTIONS"] == declared

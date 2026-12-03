@@ -16,8 +16,6 @@ unfinished.
 `OneVsRestClassifier(liblinear)` is the fix this test is written to refuse. It silences the
 deprecation while preserving the objective exactly, because liblinear multiclass already is
 one-vs-rest - so it keeps the eight hours.
-
-Refs ml4t/agent-workspace#1040.
 """
 
 from __future__ import annotations

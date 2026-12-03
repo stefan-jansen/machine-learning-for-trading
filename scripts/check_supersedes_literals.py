@@ -968,8 +968,7 @@ def undeclared_fix(finding: Finding) -> str:
     The launch-time form, not the source edit. Editing the notebook's SUPERSEDES_* mapping
     declares the same thing, but every freezing notebook that has run is stamped, so the
     edit returns STALE and owes a full re-render - costed at 44.15 h across the five
-    `us_equities_panel` notebooks that freeze the twelve live generations
-    (ml4t/agent-workspace#1175).
+    `us_equities_panel` notebooks that freeze the twelve live generations.
 
     `:json=` and not `-p`. Papermill's `-p` is scalar-only: `_resolve_type` returns
     True/False/None/int/float and otherwise the bare string, so `-p SUPERSEDES_SETS

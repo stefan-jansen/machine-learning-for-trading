@@ -3,8 +3,7 @@
 `git_commit` on a registry row, and `source_commit` inside `runtime_provenance`,
 were both HEAD at write time with nothing consulting the worktree. A run started
 from a checkout carrying uncommitted edits attested a source that could not have
-produced it, and the row read exactly like one whose source is addressable
-(ml4t/agent-workspace#1162).
+produced it, and the row read exactly like one whose source is addressable.
 
 Marking is only possible going forward: an unmarked historical row is not a clean
 one, because the tree it would have been compared against is gone.

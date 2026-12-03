@@ -352,8 +352,8 @@ def test_real_prediction_subset_is_identity_covered_and_preview_only(tmp_path: P
     assert prediction.complete
     assert replayed.hash == prediction.hash
     assert prediction.execution_tier == "preview"
-    # Six columns, not five: a published frame now states the label it was produced under
-    # (ml4t/agent-workspace#887), which is data about the frame and is excluded from the
+    # Six columns, not five: a published frame now states the label it was produced under,
+    # which is data about the frame and is excluded from the
     # digest that pins its content.
     frame = prediction.load()
     assert frame.shape == (10, 6)

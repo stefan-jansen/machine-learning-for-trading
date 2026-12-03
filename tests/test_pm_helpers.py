@@ -492,7 +492,7 @@ def test_every_declared_reduction_key_is_one_some_family_accepts(overrides: dict
 
     Each family resolver rejects a key outside its own set, but it does so inside the run,
     after the fit has been planned. In CI that surfaces as a papermill per-cell timeout and
-    reads as flakiness - which is the confusion #942 was filed about, and it is not
+    reads as flakiness - which is the confusion it caused, and it is not
     distinguishable from contention by timing. The name is knowable without running
     anything, so it is checked without running anything.
     """
@@ -1997,7 +1997,7 @@ def test_a_model_mapping_without_a_fold_count_still_gets_one(tmp_path: Path) -> 
 # machine can have one without the other: this repo's lockfile resolves the PyPI LightGBM wheel,
 # which is built without `-DUSE_CUDA=1`, so a box with an NVIDIA card satisfies `torch` and not
 # `lightgbm_cuda`. Checking torch for a LightGBM notebook let four Ch19 notebooks run and fail at
-# `fit()` instead of skipping - ml4t/agent-workspace#862.
+# `fit()` instead of skipping.
 
 
 def _capabilities(monkeypatch, *, torch_cuda: bool, lightgbm_cuda: bool) -> None:
@@ -2033,7 +2033,7 @@ def test_gpu_true_still_means_torch(monkeypatch) -> None:
 
 
 def test_a_lightgbm_notebook_skips_where_only_torch_has_a_card(monkeypatch) -> None:
-    """The #862 machine: an NVIDIA card, and a LightGBM that cannot use it."""
+    """An NVIDIA card, and a LightGBM that cannot use it."""
     _capabilities(monkeypatch, torch_cuda=True, lightgbm_cuda=False)
     reason = pm_helpers.gpu_skip_reason({"gpu": "lightgbm_cuda"})
     assert reason is not None and "no CUDA build" in reason
@@ -2100,7 +2100,7 @@ def test_a_busy_card_is_not_reported_as_a_missing_build(monkeypatch) -> None:
     One 3090 carries several lanes here, so a CUDA allocation can fail while the build is
     perfectly capable. Both cases skip - a notebook that cannot get a card cannot run - but the
     reason has to say which, or a contention blip is indistinguishable in the log from a wheel
-    built without -DUSE_CUDA=1, and someone re-derives ml4t/agent-workspace#862 from scratch.
+    built without -DUSE_CUDA=1, and someone re-derives the LightGBM CUDA check from scratch.
     """
     monkeypatch.setitem(
         sys.modules,

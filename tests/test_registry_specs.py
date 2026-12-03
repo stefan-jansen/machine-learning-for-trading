@@ -254,7 +254,6 @@ def test_backtest_hash_normalizes_default_long_only_direction() -> None:
 
 # -----------------------------------------------------------------------------
 # A config key written at its engine default is the absence of the key
-# (ml4t/agent-workspace#1205)
 # -----------------------------------------------------------------------------
 
 _CORPUS_SPEC = Path(__file__).parent / "data" / "backtest_spec_post_0_1_6.json"
@@ -355,7 +354,7 @@ class TestAConfigKeyAtItsEngineDefaultDoesNotReKeyTheCorpus:
         Restoring the pre-change identity is what stops the next sweep from doubling a
         registry again, and the price is that 11,036 rows across seven registries carry a
         hash nothing recomputes. 4,410 of them have a twin under the restored identity;
-        the rest need a registry-side remap, which ml4t/agent-workspace#1205 carries.
+        the rest need a registry-side remap.
         """
         assert (
             backtest_hash_from_parts(_CORPUS_PREDICTION_HASH, _corpus_spec())

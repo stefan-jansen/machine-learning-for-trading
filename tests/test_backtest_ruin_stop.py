@@ -1,4 +1,4 @@
-"""An account that loses its capital stops there (ml4t/agent-workspace#920).
+"""An account that loses its capital stops there.
 
 Measured on the `us_firm_characteristics` registry, 2026-09-07: 46 registered
 backtests hold a period return below -100%, so their equity compounds through

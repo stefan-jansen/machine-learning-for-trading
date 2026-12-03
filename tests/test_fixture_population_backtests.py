@@ -4,8 +4,7 @@
 after its last green run, because a stage-08 regeneration of the fixture created two
 populations over 30 fresh prediction sets while every backtest in the fixture referenced
 predictions from two weeks earlier. `14_backtest` scopes its baseline ranking to the
-members in force, got an empty frame, and divided by its height
-(ml4t/agent-workspace#1086).
+members in force, got an empty frame, and divided by its height.
 
 Public #849 made the notebook refuse and say what is wrong. This is the other half:
 the generation that produces the state reports it, so the fixture is not committed with
@@ -82,7 +81,7 @@ def test_a_backtest_at_another_stage_does_not_count(case_dir):
 
 
 def test_a_backtest_against_a_prediction_outside_the_population_does_not_count(case_dir):
-    """The exact shape #1086 arrived in: 52 backtests, none of them on a member."""
+    """The exact shape the stage-08 regeneration arrived in: 52 backtests, none of them on a member."""
     db = _connect(case_dir)
     db.execute("INSERT INTO official_populations VALUES ('pop','seoa-gbm-preview')")
     db.execute("INSERT INTO official_population_members VALUES ('pop','p_new',0)")
@@ -108,10 +107,10 @@ def test_a_case_study_with_no_registry_reports_nothing(tmp_path):
 # identities that no backtest in the same registry references, so
 # `selectable_validation_candidates` removes the whole ranked field and
 # `resolve_canonical_rank1_lineage` refuses - which is what the sixteen
-# `no_canonical_selection` skip declarations in `tests/overrides.yaml` name
-# (ml4t/agent-workspace#907). Four of the sixteen are etfs' and cme_futures' holdout stages.
+# `no_canonical_selection` skip declarations in `tests/overrides.yaml` name.
+# Four of the sixteen are etfs' and cme_futures' holdout stages.
 #
-# Not their strategy-analysis stages, which is worth saying because #907's title implies it:
+# Not their strategy-analysis stages, which is worth saying because the defect was first described that way:
 # `cme_futures/19_strategy_analysis` is not skipped and passes, and `etfs/20_strategy_analysis`
 # is held by a `fixture_shortfall` blocker on the complete-run filter, which publication has
 # nothing to do with.

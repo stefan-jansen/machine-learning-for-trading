@@ -18,7 +18,6 @@ writes a fold column (all eight pass `fold_column=None`), so the producer-side r
 next time one does, which is exactly when the appended fold would otherwise arrive undeclared
 again; and the consumer-side assertion has something to check the moment a producer declares it.
 
-ml4t/agent-workspace#994.
 """
 
 from __future__ import annotations
@@ -173,7 +172,7 @@ def test_an_undeclared_holdout_fold_is_still_covered_on_trust() -> None:
     """Where the artifact declares no such fold, coverage is all that can be asked.
 
     Refusing here instead would refuse every holdout lock on the artifacts that exist today,
-    which is the trade #994 rules out: the property is enforced by the producer's own assertion
+    which is the trade ruled out here: the property is enforced by the producer's own assertion
     and that source is inside the sha256 the artifact is pinned by.
     """
     _coverage(ROLLING)

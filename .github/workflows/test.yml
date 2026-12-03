@@ -482,6 +482,12 @@ jobs:
       # anything is installed.
       - name: Every tracked path is checkout-able on Windows (#433 regression gate)
         run: python .github/scripts/check_windows_safe_paths.py
+      # Issue numbers from the private tracker mean nothing to a reader of this
+      # repository. Stdlib-only and instant, like the check above.
+      - name: No tracked file cites the private issue tracker
+        run: |
+          python .github/scripts/check_private_tracker_refs.py --selftest
+          python .github/scripts/check_private_tracker_refs.py
       - name: Install guard deps
         # jupytext only: check_notebook_pair_sync.py shells out to the `jupytext`
         # binary, so it must be on PATH. Deliberately not the project env — this
@@ -521,7 +527,7 @@ jobs:
       # `N_STATES = 2` reads it back. Edit either and the notebook raises
       # KeyError the next time it runs, while ruff, the formatter, py_compile and
       # tests/overrides.yaml all stay green. Four review rounds produced five
-      # execution failures of this shape (ml4t/agent-workspace#1128).
+      # execution failures of this shape.
       #
       # Stdlib-only AST, nothing imported or executed, so it belongs here rather
       # than in a built image. `--selftest` is run first: the rule is only worth
@@ -535,7 +541,7 @@ jobs:
       # alt text naming a chart the cell never draws tells that reader something false
       # rather than something less. Nothing else here can see it: a prose rewrite that
       # swaps "heatmap" for "grouped bars" changes no code, so ruff, the formatter and
-      # the notebook tests all stay green (ml4t/agent-workspace#1164).
+      # the notebook tests all stay green.
       #
       # This is the machine-decidable third of that clause, not the whole of it. The
       # wider prose sweep it comes from reports 1,237 violations over this repository,

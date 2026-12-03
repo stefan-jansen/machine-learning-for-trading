@@ -37,5 +37,5 @@ gbm:
 # (`fwd_ret_15m`) and never reads this file, so the key ran nothing; what it did was tell the
 # next reader, comparing the declared menu against the production count, that a causal result
 # for the direction label was missing and the notebook should be extended to produce it.
-# ml4t/agent-workspace#396. The three return labels keep theirs: a continuous target is what
+# The three return labels keep theirs: a continuous target is what
 # DML as implemented estimates.

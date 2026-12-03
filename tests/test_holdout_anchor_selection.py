@@ -589,7 +589,7 @@ def test_the_pinned_carrier_rejects_a_stale_generation_sharing_its_name(
 # refit is correct - and comparing it made `is_refit_of` unsatisfiable for every
 # `latent_factors/sdf` holdout. cme_futures' `723a305604bb` was the first to reach the check
 # and was rejected on that field alone, with its feature artifacts, feature names and label
-# artifact identical to the validation run's (ml4t/agent-workspace#1147).
+# artifact identical to the validation run's.
 #
 # Both directions are asserted here. A one-sided test passes just as well against an exemption
 # written one level too wide, as `macro_context` rather than the subfield, which would stop

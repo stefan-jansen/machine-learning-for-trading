@@ -252,7 +252,7 @@ def test_the_crypto_bars_stop_where_the_builder_bounds_them(fixture_root: Path) 
     """The bound exists so the bars do not outrun the intermediates built on them.
 
     Removing it would add rows at the end that no label, feature or fold covers -
-    which is what ml4t/agent-workspace#970 was, in the cme_futures fixture.
+    which is what the cme_futures fixture's Saturday-dated rows were.
     """
     path = fixture_root / CRYPTO_PERPS
     if not path.exists():
@@ -328,7 +328,7 @@ def test_the_news_fixture_lands_inside_the_price_panel(fixture_root: Path) -> No
     FNSPID fixture and it joins each headline to a us_equities forward return, so
     a news sample outside the price panel's window produces no rows at all. Both
     files can pass every count, dtype and range check here and still not intersect:
-    ml4t/agent-workspace#1116 was 209 synthetic headlines over 2020-2023 against a
+    the news fixture was 209 synthetic headlines over 2020-2023 against a
     panel ending 2018-03-27, and the notebook wrote an empty panel and exited 0.
 
     The ticker axis is half of it. Two of that fixture's five news tickers had no

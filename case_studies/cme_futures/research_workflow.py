@@ -1143,7 +1143,7 @@ def rank_by_validation_sharpe(
     Sorting last rather than dropping is what `strategy_analysis.rank_returns_on_common_support`
     already does for the same condition, so a reader comparing the two sees one rule.
 
-    A registry written before #920 has no `ruin` column at all, which is not the same as no
+    A registry written before the ruin stop has no `ruin` column at all, which is not the same as no
     bankrupt member; there the check falls back to the null test that was the whole rule then.
     """
     members = {result.hash: result for result in results}

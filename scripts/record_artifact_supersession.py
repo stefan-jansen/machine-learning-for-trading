@@ -23,7 +23,7 @@ here; this script only makes the answer recordable while it is still knowable.
 
 It also records the supersession in the case study's registry, via
 ``declare_artifact_supersession``, which is what admits the first training run fitted on
-the new file (ml4t/agent-workspace#987). The two records answer different questions - the
+the new file. The two records answer different questions - the
 sidecar whether a lock survives the replacement, the registry whether a new run may join a
 population fitted on the old vintage - and an author who has established the first should
 not have to know a second command to state the second.

@@ -839,7 +839,7 @@ def build_etfs(source: Path, output: Path) -> list[Path]:
 # drops a top-k whose two disjoint legs do not fit (`2k > tradeable`) or that holds
 # the whole cross-section (`k >= tradeable`), and drops a quantile axis below
 # `2 * n_quantiles` names. At five names every scheme fell to one of those and the
-# sweep had nothing to run - ml4t/agent-workspace#1077, which presented as
+# sweep had nothing to run, which presented as
 # `13_backtest` refusing and four notebooks failing downstream of it. At ten, k=3 and
 # k=5 both seat and the quintile axis clears its floor exactly, so the fixture
 # exercises the concentrated end, the diversified end and the quantile axis. Six
@@ -854,7 +854,7 @@ def build_etfs(source: Path, output: Path) -> list[Path]:
 # where the fixture was cut, and the bound is declared rather than removed because
 # `intermediates/crypto_perps_funding` was generated against these bars: extending
 # them without regenerating it puts rows in the input that no label, feature or
-# fold covers, which is the shape of ml4t/agent-workspace#970. The premium index and
+# fold covers, as cme_futures' Saturday-dated rows once did. The premium index and
 # the funding rate run to production's own last row, and the tail past the last bar
 # joins to nothing.
 
@@ -1060,7 +1060,7 @@ def build_us_equities(source: Path, output: Path) -> list[Path]:
 #
 # The fixture this replaced was 209 synthetic headlines over 2020-2023, entirely
 # past that wall: 07 joined 109 feature rows against zero overlapping trading
-# dates, wrote an empty `news_features.parquet` and exited 0 - ml4t/agent-workspace#1116.
+# dates, wrote an empty `news_features.parquet` and exited 0.
 #
 # Production's column names are kept verbatim. The notebook detects its text, date
 # and ticker columns by name and its priority order exists to skip

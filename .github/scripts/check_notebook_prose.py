@@ -5,7 +5,7 @@ A reader who cannot see a figure is handed its alt text instead. When that text 
 chart the cell never draws, that reader is not told less than a sighted one, they are
 told something false, and nothing in the repository could see it: ruff, the formatter and
 the notebook tests all read code, and a prose rewrite that swaps "heatmap" for "grouped
-bars" changes no code at all (ml4t/agent-workspace#1164).
+bars" changes no code at all.
 
 Four shapes are reported:
 
@@ -977,7 +977,7 @@ def check_layout_claims(path: Path, src: str) -> list[str]:
 
 # The violating halves below are `20_strategy_synthesis/05_portfolio_allocation.py` at
 # `7567504a~1`, and the conforming halves the same cells at `7567504a`, where the instances
-# ml4t/agent-workspace#1164 measured were corrected by hand. That two-sided pair is what the
+# an audit measured were corrected by hand. That two-sided pair is what the
 # rule was calibrated against: five successive narrowings were tried to kill the false
 # positives below, and two of them silently killed detection as well. The cases that must
 # report ZERO are therefore the valuable half of this list. Each is a real sentence from this
@@ -1027,7 +1027,7 @@ DESCRIPTIVE_PROSE = (
 # The phrases matter as much as the count: a case expecting two findings is satisfied by two
 # grouping hits unless the height message is named, and the two rules fire on the same cell.
 # A9 selftest material. The four below are drawn from the corrections
-# ml4t/agent-workspace#239 made: an interpolated Sharpe in a title
+# the A9 title-mechanism sweep made: an interpolated Sharpe in a title
 # (`sp500_equity_option_analytics/19_holdout_backtest`), a 106-character title that wrapped
 # across the plot (`etfs/09_dl_lstm`), and the two shapes that must stay silent - N4's
 # carve-out for a value the configuration declares, and a date, which reads as an integer

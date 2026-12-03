@@ -1,6 +1,6 @@
 """The top table names the concentration each row was run at.
 
-ml4t/agent-workspace#910. Every entry scheme in a baseline sweep uses the same
+Every entry scheme in a baseline sweep uses the same
 method, `equal_weight_top_k`, and varies only `top_k`. `best()` returned
 `signal_method` and not `top_k`, so the ten-row table every case study's backtest
 notebook prints read as one strategy repeated at different Sharpes - it hid
