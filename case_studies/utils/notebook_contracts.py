@@ -31,7 +31,8 @@ def require_bool_parameter(name: str, value: object) -> bool:
     if not isinstance(value, bool):
         raise TypeError(
             f"{name} must be True or False, got {value!r} ({type(value).__name__}). "
-            f"Pass it typed: nb-run {name}:=True, or papermill -p {name} True."
+            f"Leave it out to keep the notebook's default, or pass it typed and spelled exactly "
+            f"True or False: nb-run {name}:=False, papermill -p {name} False."
         )
     return value
 
