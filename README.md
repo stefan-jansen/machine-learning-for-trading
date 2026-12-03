@@ -1,6 +1,6 @@
 # Machine Learning for Trading, 3rd Edition
 
-[![Reader install](https://github.com/stefan-jansen/machine-learning-for-trading/actions/workflows/reader-install.yml/badge.svg?branch=main)](https://github.com/stefan-jansen/machine-learning-for-trading/actions/workflows/reader-install.yml)
+[![Reader install](https://github.com/stefan-jansen/machine-learning-for-trading/actions/workflows/reader-install.yml/badge.svg?branch=main)](https://github.com/stefan-jansen/machine-learning-for-trading/actions/workflows/reader-install.yml) [![Discord](https://img.shields.io/badge/Discord-join%20the%20readers-5865F2?logo=discord&logoColor=white)](https://discord.gg/Jdh9EANngc)
 
 **Build, test, and deploy ML-driven trading strategies, from data sourcing to live execution.**
 
@@ -17,7 +17,8 @@ run, and keep running, in a live market.
   <a href="https://amzn.to/4eigy2F">Get the book</a> ·
   <a href="https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_home">ml4trading.io</a> ·
   <a href="#courses-and-workshops">Courses and free live sessions</a> ·
-  <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">112 background primers</a>
+  <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">112 background primers</a> ·
+  <a href="https://discord.gg/Jdh9EANngc">Discord</a>
 </p>
 
 **Looking for the second edition?** It is complete and stable on the `second-edition` branch:
@@ -45,6 +46,7 @@ cover the surrounding statistics one page per concept.
 - [Quick start](#quick-start): install, download the data, run your first notebook
 - [Companion resources](#companion-resources): primers, agent skills, and the six libraries
 - [Repository layout](#repository-layout)
+- [Community](#community): the reader Discord
 
 ---
 
@@ -405,6 +407,16 @@ machine-learning-for-trading/
 ├── pyproject.toml · uv.lock    pinned dependencies (uv)
 └── matplotlibrc      figure styling, auto-applied from the repo root
 ```
+
+---
+
+## Community
+
+The ML4T Discord is where readers work through the material together: questions about a chapter or
+a case study, data and install problems, and what people are building with the six libraries.
+Live-course students get their cohort channels in the same server.
+
+[Join the Discord](https://discord.gg/Jdh9EANngc).
 
 ---
 
