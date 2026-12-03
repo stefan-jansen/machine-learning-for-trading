@@ -4,7 +4,7 @@
 These files are the buy-and-hold equal-weight return of the declared universe, and every
 strategy in a case study is measured against them through
 ``case_studies.utils.benchmark.load_benchmark_metrics``. They were committed with no
-generator anywhere in the repository (agent-workspace #362), which is how the defects
+generator anywhere in the repository, which is how the defects
 below survived.
 
 **The benchmark must live on the same grid as the strategy.** The backtester aggregates to

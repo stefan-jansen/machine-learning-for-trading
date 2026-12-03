@@ -176,7 +176,7 @@ n_assets = prices["symbol"].n_unique()
 # `MAX_SYMBOLS` reduces the price panel, and until the run says so in its own specification
 # that reduction did not reach `backtest_hash`: a reduced run and the full run over the same
 # predictions hashed alike, so the second was served the first's result and the reduction
-# bought nothing (ml4t/agent-workspace#911). Declaring it here, before anything is hashed,
+# bought nothing. Declaring it here, before anything is hashed,
 # gives a reduced run an identity of its own; `run_backtest` checks the panel against the
 # declaration and narrows the predictions to it, so the sweep ranks the cross-section this
 # says it ranks and `n_assets` above describes that same set. A full run declares nothing and
@@ -193,7 +193,7 @@ if EXECUTION_TIER == "canonical" and MAX_SYMBOLS:
     raise ValueError(
         "MAX_SYMBOLS narrows the universe this run trades, which makes it a different "
         "portfolio from the declared one and gives it its own backtest identity "
-        "(ml4t/agent-workspace#911). A canonical run trades the declared universe: set "
+        ". A canonical run trades the declared universe: set "
         "MAX_SYMBOLS=0, or run under EXECUTION_TIER='preview' with a WORKSPACE."
     )
 TRADED_UNIVERSE = traded_universe_declaration(prices) if MAX_SYMBOLS else None
@@ -202,8 +202,7 @@ TRADED_UNIVERSE = traded_universe_declaration(prices) if MAX_SYMBOLS else None
 # declared k fits `n_assets`. It used to sit in the `else` of `if TOP_K:`, so a papermill
 # TOP_K skipped the check as well as the default it was there to supply. At MAX_SYMBOLS: 3
 # with TOP_K: 1 that is what let this notebook run a `6 predictions x 0 schemes` sweep,
-# register nothing, and report an analysis of rows the fixture already held
-# (ml4t/agent-workspace#1084).
+# register nothing, and report an analysis of rows the fixture already held.
 _feasible_top_k = get_top_k_values_for(CASE_STUDY_ID, BACKTEST_LABEL, n_assets)
 PLUMBING_TOP_K = TOP_K if TOP_K else _feasible_top_k[0]
 print(
@@ -621,7 +620,7 @@ all_baselines = explorer.best(
 # An empty read here is a statement about the registry, not a result to summarise. The
 # division below is the first thing to touch it, so without this the failure arrives as
 # `ZeroDivisionError: division by zero` and reads like a defect in the analysis - which is
-# how ml4t/agent-workspace#1086 presented. The population is in force and its members are
+# how it presented after a fixture regeneration. The population is in force and its members are
 # registered; what none of them has is a backtest, and only the counts say so.
 if CURRENT_MEMBERS is not None and all_baselines.is_empty():
     _signal_rows = explorer.specs("signal").height
@@ -634,7 +633,7 @@ if CURRENT_MEMBERS is not None and all_baselines.is_empty():
         f"describing different generations rather than an empty registry. A fixture "
         f"generated through a stage earlier than the backtest stage produces exactly this: "
         f"the model notebooks declare the population and nothing goes on to backtest its "
-        f"members (ml4t/agent-workspace#1086)."
+        f"members."
     )
 
 search_context = {

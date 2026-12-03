@@ -8,7 +8,7 @@ printed one advisory `Passed unknown parameter` line among a few hundred, and **
 the registry gained rows, every identity and isolation check passed, and nothing said the
 width had not moved. On 2026-09-18 that cost a full canonical-tier `sp500_options` sweep
 launched at 999 against 46 advancing prediction sets, caught only because a private pin
-recorded a number the sweep never reached (`ml4t/agent-workspace#1200`).
+recorded a number the sweep never reached.
 
 Three assertions, because each passes on a notebook the other two catch:
 

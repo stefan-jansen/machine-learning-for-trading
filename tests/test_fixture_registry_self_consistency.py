@@ -6,10 +6,9 @@ cannot tell apart from a pipeline failure:
 
 * a ``prediction_metrics`` row measuring a file 32x larger than the ``predictions.parquet``
   it sits beside, so ``16_strategy_simulation/08_signal_method_comparison`` rejects the
-  pair it is given (ml4t/agent-workspace#286), and
+  pair it is given, and
 * a ``run_log/predictions/<hash>/`` no registry row names, left behind when a re-sample
-  rewrote the registry after a generation had written the artifact
-  (ml4t/agent-workspace#1081).
+  rewrote the registry after a generation had written the artifact.
 
 Both are properties of the committed fixture rather than of any code path, so this module
 reads the fixture itself. ``tests/reconcile_fixture_registry.py`` is what repairs a

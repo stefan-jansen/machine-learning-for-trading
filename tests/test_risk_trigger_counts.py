@@ -1,6 +1,6 @@
 """A risk overlay that never fired is distinguishable from one never installed.
 
-ml4t/agent-workspace#1051. The registry carried `num_trades` and the performance
+The registry carried `num_trades` and the performance
 metrics and nothing else, so a reader comparing an overlay against the strategy
 it was laid on could conclude "the control acted" from a difference and nothing
 at all from a match. `rules/notebook-standards.md` C17 records the failure that

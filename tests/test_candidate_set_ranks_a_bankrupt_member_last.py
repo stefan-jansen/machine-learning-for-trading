@@ -1,6 +1,6 @@
 """The canonical validation ranking demotes a bankrupt member instead of refusing.
 
-ml4t/agent-workspace#1079, canonical half. The preview half is
+This is the canonical half. The preview half is
 `rank_by_validation_sharpe` in `cme_futures/research_workflow.py`, fixed in
 f84b0ec0; the two apply one rule and have to keep agreeing.
 
@@ -109,7 +109,7 @@ def test_a_set_whose_members_all_went_bankrupt_has_nothing_to_select(monkeypatch
     """Ordering last protects the selection only while something solvent is ahead.
 
     `best_validation_sharpe` takes the head unconditionally, so an all-bankrupt set
-    would hand back a bankrupt selection - the outcome #920 exists to prevent,
+    would hand back a bankrupt selection - the outcome the ruin stop exists to prevent,
     reached through the fix for it.
     """
     rows = [("a", None, 1.0), ("b", None, 1.0)]

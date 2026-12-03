@@ -1,6 +1,6 @@
 """A price panel narrower than the predictions is reported, not acted on.
 
-ml4t/agent-workspace#911. The vectorized path computes `gross_ret = weight *
+The vectorized path computes `gross_ret = weight *
 y_true` from the predictions frame and reads `prices` only for the rebalance
 calendar - the same set of decision dates whichever symbols are in the panel. So
 a preview taken at a reduced `MAX_SYMBOLS` was the production sweep at the
@@ -595,8 +595,8 @@ def test_the_refusal_runs_after_papermill_injects_its_overrides() -> None:
 # `ensure_backtest_spec` normalizes a spec carried forward from an earlier stage rather than
 # building one, and it had no `traded_universe` parameter, so the 21 call sites that reduce a
 # panel on that path - every `*_holdout_backtest`, plus `16_risk_management` and `17_costs`
-# across several case studies - had a reduction that reached `backtest_hash` through nothing
-# (ml4t/agent-workspace#1119). The four tests below hold the same two halves the
+# across several case studies - had a reduction that reached `backtest_hash` through nothing.
+# The four tests below hold the same two halves the
 # `build_backtest_spec` group above holds: a declaration gets its own identity, and no
 # declaration is byte-identical to before the parameter existed.
 

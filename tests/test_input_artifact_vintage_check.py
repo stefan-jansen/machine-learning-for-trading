@@ -1,7 +1,7 @@
 """The vintage pre-flight reports the state registration would refuse, and only that.
 
 Both outcomes matter and for different reasons. A checker that never reports a conflict is
-the state ml4t/agent-workspace#1123 describes - the run stopping is the only warning. One
+the state before this check existed - the run stopping is the only warning. One
 that reports every second vintage is worse than useless on a repository where regenerating an
 artifact is a normal, declared operation: it would be red on `us_equities_panel` today, where
 `model_based` carries two vintages and a declaration retires the older.
@@ -200,7 +200,7 @@ def test_two_pinned_vintages_are_only_superseded_when_a_declaration_retires_the_
 
 
 def test_the_two_shapes_that_used_to_be_unchecked_are_now_checked(artifacts_root):
-    """What ml4t/agent-workspace#1137 changed, from this end.
+    """What reading the two other recorded shapes changed, from this end.
 
     These two specs used to come back `unchecked`, one per family, because
     `_input_artifact_shas` read `computation.input_data_spec.artifacts` and nothing else -

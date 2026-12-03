@@ -153,7 +153,7 @@ class TestBuildSpecRefusesAnUnlabelledCall:
         """Declaring no per-label cadence still resolves to the case-study cadence.
 
         The label is passed because `labels.rebalance_step` makes it mandatory for every
-        case study that declares one - etfs does (ml4t/agent-workspace#1028) - not because
+        case study that declares one - etfs does - not because
         this case study overrides a cadence. What is asserted here is the cadence.
         """
         from case_studies.utils.backtest_presets import build_backtest_spec

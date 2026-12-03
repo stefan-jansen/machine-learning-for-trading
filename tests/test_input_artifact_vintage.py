@@ -11,7 +11,6 @@ Measured across the nine production registries on 2026-09-07, before the guard e
 the file on disk. That state is safe only for as long as nobody runs a modelling notebook in
 that worktree, and nothing enforced it.
 
-ml4t/agent-workspace#987.
 """
 
 from __future__ import annotations
@@ -221,7 +220,7 @@ def test_another_label_is_compared_against_its_own_runs(tmp_path: Path) -> None:
 
 
 def _latent_spec(*, model_based: str, config_name: str = "pca_5", prefix: str = "sha256:"):
-    """The shape the latent adapter records: a `files` list of {role, sha256} (#891).
+    """The shape the latent adapter records: a `files` list of {role, sha256}.
 
     The `sha256:` prefix is the adapter's own, and it is what made these look like a
     different contract rather than the same one written differently.
@@ -264,7 +263,7 @@ def test_a_latent_run_on_the_registered_vintage_registers(tmp_path: Path) -> Non
 
 
 def test_a_latent_run_on_a_regenerated_artifact_is_refused(tmp_path: Path) -> None:
-    """What #1137 changes. This registered silently before: `_input_artifact_shas` read
+    """What reading the `files` shape changes. This registered silently before: `_input_artifact_shas` read
     `artifacts` only, returned an empty mapping for a `files` spec, and the guard returns
     early on an empty mapping - so 42 latent runs were vintage-checked by nothing."""
     register_training_run("etfs", _spec(model_based=SHA_A), case_dir=tmp_path)
@@ -288,7 +287,7 @@ def test_a_sequence_run_on_the_registered_vintage_registers(tmp_path: Path) -> N
 
 
 def test_a_sequence_run_on_a_regenerated_artifact_is_refused(tmp_path: Path) -> None:
-    """The other half of #1137, and the larger one: 77 deep_learning runs."""
+    """The other unread shape, and the larger one: 77 deep_learning runs."""
     register_training_run("etfs", _spec(model_based=SHA_A), case_dir=tmp_path)
     with pytest.raises(ValueError, match="model_based"):
         register_training_run("etfs", _sequence_spec(model_based=SHA_B), case_dir=tmp_path)

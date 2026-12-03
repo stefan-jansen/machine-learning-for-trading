@@ -9,8 +9,7 @@ to touch it is
 so the run failed as `ZeroDivisionError: division by zero`, which reads like a defect in
 the analysis. It was not: the populations were in force with 30 registered members, none
 of which carried a signal backtest, because the fixture had been generated through stage
-08 and nothing backtests a population the model notebooks declare at stage 06 and 07
-(ml4t/agent-workspace#1086).
+08 and nothing backtests a population the model notebooks declare at stage 06 and 07.
 
 The refusal is lifted out of the notebook and executed here, rather than restated, so this
 cannot pass against a notebook that no longer carries it.

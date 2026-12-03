@@ -4,8 +4,8 @@
 writes through the generated-artifact symlinks to the released case directory. A notebook that
 reads `WORKSPACE` only on its preview branch therefore accepts the parameter, reports the
 workspace it was asked for, and registers its rows in the published store - with no exception
-and no warning. On 2026-09-15 that left 60 allocation rows and 201 files in `sp500_options`
-(ml4t/agent-workspace#1100), and the run's exit status said it had refused at the freeze.
+and no warning. On 2026-09-15 that left 60 allocation rows and 201 files in `sp500_options`,
+and the run's exit status said it had refused at the freeze.
 
 The shape that does it is an `open_study` call taking a workspace under a hardcoded
 `execution_tier="preview"`. The whole fleet passes the `EXECUTION_TIER` parameter instead, so

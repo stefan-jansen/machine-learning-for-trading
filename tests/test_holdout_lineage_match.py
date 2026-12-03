@@ -155,7 +155,7 @@ def test_the_match_says_which_generation_it_returned(case_dir: Path) -> None:
     while that configuration was rank-1". Those separate whenever the field kept growing
     after the window was spent. Reporting the identity lets a caller derive the refit it
     would perform and compare, which is what `18_holdout_predictions` already does and what
-    the resolver could not express (ml4t/agent-workspace#1171).
+    the resolver could not express.
     """
     _registry(case_dir / "run_log" / "registry.db", [VALIDATION_ROW, REFITTED_ROW])
 

@@ -1,6 +1,6 @@
 """The reported winner is a function of the data, not of how the frame arrived.
 
-`ml4t/agent-workspace#333` is the class where a visible precaution - a seed, a sort - pins one
+This is the class where a visible precaution - a seed, a sort - pins one
 dimension of randomness and leaves another free. Here the precaution is `sort(by,
 descending=True)`, and what it leaves free is the tie: `head(1)` then returns whichever tied
 row happened to come first, so the allocator or overlay a case study reports moves between

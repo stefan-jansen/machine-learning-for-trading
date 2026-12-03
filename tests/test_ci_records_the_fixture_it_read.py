@@ -9,7 +9,7 @@ job before it and fail for a reason no commit in this repository explains.
 Nothing recorded which one. A red check was then indistinguishable from a red check
 caused by a fixture that moved underneath it, and the cost was paid repeatedly and
 separately: on 2026-09-04, on 2026-09-11, and again on 2026-09-13, sessions each spent
-time establishing that a failure was not theirs (ml4t/agent-workspace#1168).
+time establishing that a failure was not theirs.
 
 One line per job answers it, and it is worth asserting rather than trusting, because a
 new checkout site added without one puts that job back where all ten were.

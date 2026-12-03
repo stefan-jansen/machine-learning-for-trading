@@ -1,7 +1,7 @@
 # Notebooks still carrying the blanket `warnings.filterwarnings("ignore")`.
 #
 # The standard used to prescribe it. `rules/notebook-standards.md` clause M2 was narrowed on
-# 2026-09-08 (ml4t/agent-workspace#1096): suppress the noisy messages by name, filtered by
+# 2026-09-08: suppress the noisy messages by name, filtered by
 # category and module, and leave visible anything that may report a real problem -
 # ConvergenceWarning and other optimization failures, RuntimeWarning for overflow,
 # divide-by-zero and invalid value, and anything the notebook's own result depends on.
@@ -35,7 +35,7 @@
 #     policy helper is the wrong dependency for them and they need a chapter-side
 #     equivalent.
 #
-# The four stage-04 notebooks in ml4t/agent-workspace#1095 are the sharpest case: they fork a
+# Four stage-04 notebooks are the sharpest case: they fork a
 # worker pool from a process holding a BLAS thread pool and filter the 3.14 warning that says
 # the child may deadlock. Two of the four are already fixed on this branch; cme_futures and
 # fx_pairs are stamped and wait for a re-execution, and theirs must not regenerate

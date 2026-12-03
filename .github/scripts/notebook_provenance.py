@@ -215,7 +215,7 @@ PRODUCTION_SAFE_PARAMETERS: dict[str, object] = {
     # reader to declare an undeclared generation before launching, every freezing notebook
     # that has already run is stamped, and a source edit therefore returns STALE and owes a
     # full re-render - costed at 44.15 h across the five `us_equities_panel` notebooks that
-    # freeze the twelve live generations (ml4t/agent-workspace#1175). Without this entry the
+    # freeze the twelve live generations. Without this entry the
     # launch-time route was not an escape from that: the run would take the scratch-copy
     # path and the reader-facing notebook would still show the run this one replaced, which
     # is the failure the `SUPERSEDES_POPULATION` comment in `nb-run.sh` describes.
@@ -1376,7 +1376,7 @@ def check_all(
     printed rather than assumed.
 
     ``library_drift`` is deliberately not a failure yet. On the measurement in
-    ml4t/agent-workspace#917 it would immediately block at least five notebooks
+    the change that added it, it would immediately block at least five notebooks
     across three case studies, and turning it into a hard failure is a separate
     decision from being able to see it at all.
 

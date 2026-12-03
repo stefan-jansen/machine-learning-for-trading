@@ -160,8 +160,7 @@ CANONICAL_RUN = EXECUTION_TIER == "canonical"
 # validation Sharpe, keep the best row per `(family, config_name)`, take the declared width -
 # and differ in the pool they rank and in what they do when the pool is short of that width.
 # Nothing compares the four, so anything reasoning about which configurations advance without
-# running the notebook has to pick one and is wrong about the others
-# (ml4t/agent-workspace#1204).
+# running the notebook has to pick one and is wrong about the others.
 #
 # **It is asked about one population, not about the registry.** `13_backtest` froze the baselines
 # each label hands on as `crypto-signal-{label}`, and that set is the whole of what may advance.

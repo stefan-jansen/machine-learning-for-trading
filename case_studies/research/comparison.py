@@ -440,7 +440,7 @@ class CandidateSet:
           bankrupt member and eleven solvent ones has a good ranking of the eleven.
         * null Sharpe, no ruin flag - not measured. Refused, as before.
 
-        A registry written before #920 has no `ruin` column at all, which is not the
+        A registry written before the ruin stop has no `ruin` column at all, which is not the
         same as having no bankrupt member; there the null test stands as the whole
         rule, which is what it was when those rows were written.
 
@@ -476,7 +476,7 @@ class CandidateSet:
             # Ordering a bankrupt member last protects the selection only while something
             # solvent is ahead of it. `best_validation_sharpe` takes the head
             # unconditionally, so a set whose members all went bankrupt would hand back a
-            # bankrupt selection - the outcome #920 exists to prevent, reached through the
+            # bankrupt selection - the outcome the ruin stop exists to prevent, reached through the
             # fix for it. There is nothing here to select.
             raise ValueError("candidate set has no solvent member to select")
         if any(not Result.open(self.study, member_hash).complete for member_hash in self.members):

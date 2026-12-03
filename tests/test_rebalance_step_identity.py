@@ -6,7 +6,6 @@ configuration at different steps hashed identically and the second was skipped a
 registered - the registry kept the first run's numbers under a spec that never named the
 parameter that produced them.
 
-ml4t/agent-workspace#1005.
 """
 
 from __future__ import annotations
@@ -18,7 +17,7 @@ import polars as pl
 import pytest
 
 # ---------------------------------------------------------------------------
-# The step is part of the identity it decides (ml4t/agent-workspace#1005)
+# The step is part of the identity it decides
 # ---------------------------------------------------------------------------
 
 
@@ -95,7 +94,7 @@ def test_execution_reads_the_recorded_step_not_the_editable_file() -> None:
 
 
 # ---------------------------------------------------------------------------
-# A unit step is the absence of a step (ml4t/agent-workspace#1028)
+# A unit step is the absence of a step
 # ---------------------------------------------------------------------------
 
 
@@ -126,7 +125,7 @@ class TestAUnitStepIsNotNormalizedAway:
     Public `83141459` made `strategy.rebalance.step` a hash input after 21,995 backtests had
     been registered without it, so every one of those rows resolves to a different hash than
     the next run computes and a sweep re-run in any completed case study stops on `a changed
-    population named '<name>' must explicitly supersedes <hash>` (ml4t/agent-workspace#1028).
+    population named '<name>' must explicitly supersedes <hash>`.
 
     The obvious repair is to drop `step: 1` before hashing, the way `signal.direction ==
     "long_only"` is dropped just above: `gather_every(1)` returns the schedule unchanged, so
@@ -138,14 +137,14 @@ class TestAUnitStepIsNotNormalizedAway:
     declared when it ran, which for `cme_futures/fwd_ret_21d` is 3, for `sp500_options` 5 and
     for `fx_pairs/fwd_ret_21d` 21. Drop the explicit default and a *future* spec at step 1
     hashes to those rows, is served from the registry as already registered, and reports
-    step-3 numbers under a step-1 request. That is ml4t/agent-workspace#1005 exactly, arrived
+    step-3 numbers under a step-1 request. That is the rebalance-step defect exactly, arrived
     at from the other side, and it is silent.
 
     5,572 rows across `cme_futures`, `crypto_perps_funding`, `fx_pairs` and `sp500_options`
     are in that ambiguous state. The sound repair is to record each legacy row's executed step
     in its spec and rehash - which is what `preset_path` did - but 5,570 of those rows are
     members of 848 official populations whose own identity is the hash of their member list,
-    so it cannot be done without rewriting that lineage. #1028 carries the disposition.
+    so it cannot be done without rewriting that lineage.
     """
 
     def test_a_unit_step_is_part_of_the_identity(self) -> None:
@@ -164,7 +163,7 @@ class TestAUnitStepIsNotNormalizedAway:
         )
 
     def test_two_non_unit_steps_stay_distinct(self) -> None:
-        """The half of #1005 that any repair here has to preserve.
+        """The half of the rebalance-step fix that any repair here has to preserve.
 
         A corrected step must move the identity, or the corrected run hashes to the rows it
         was written to replace and is skipped as already registered.
@@ -180,7 +179,7 @@ class TestAUnitStepIsNotNormalizedAway:
 
 
 # ---------------------------------------------------------------------------
-# The step reaches the identity only through `label=` (ml4t/agent-workspace#1028)
+# The step reaches the identity only through `label=`
 # ---------------------------------------------------------------------------
 
 
@@ -199,7 +198,7 @@ class TestAnUnlabelledSpecCannotBeBuiltWhereAStepIsDeclared:
     something the notebook's own skip check never computes, so a re-run recomputes every one
     of them.
 
-    The fleet's 21,117 pre-key rows that #1028 was filed on are gone - every registry was
+    The fleet's 21,117 pre-key rows are gone - every registry was
     re-swept 2026-09-06/07 and all 15,152 rows now carry the key - so the step stays in the
     identity exactly as `83141459` put it. What is fixed here is the half that survives the
     re-sweep: the key is emitted conditionally, and the condition is an argument.

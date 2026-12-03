@@ -13,7 +13,6 @@ the other with a size and no prefix. A candidate set spanning both families none
 on `feature_artifacts`, and the only way past it was to declare that field comparable, which
 silences the check for every member it could legitimately compare.
 
-ml4t/agent-workspace#891.
 """
 
 from __future__ import annotations
@@ -97,7 +96,7 @@ class TestOnlyFeatureArtifactsIsNormalized:
 
 
 def test_a_mixed_set_is_created_without_declaring_the_field_comparable(tmp_path) -> None:
-    """The consequence #891 names, and the workaround it forced.
+    """The consequence of the latent adapter's shape, and the workaround it forced.
 
     Before this, the only way to build a set spanning both families was to declare
     `feature_artifacts` comparable - which silences the check for every member in the set,

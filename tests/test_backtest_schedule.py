@@ -303,7 +303,7 @@ class TestGetRebalanceStep:
         varies per label rather than being a single fifteen-minute default. What changed is
         not the arithmetic but what a slot is: `resolve_rebalance_timestamps` builds the
         schedule from the declared cadence instead of returning the panel unchanged, and
-        this panel carries every minute (ml4t/agent-workspace#187).
+        this panel carries every minute.
         """
         from case_studies.utils.backtest_loaders import get_backtest_config, get_rebalance_step
 

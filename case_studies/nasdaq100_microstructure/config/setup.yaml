@@ -792,7 +792,7 @@ labels:
   # from the declared cadence. It used to return the panel's own timestamps unchanged for
   # every intraday cadence, and this panel carries every minute, so these values thinned
   # minutes rather than fifteen-minute slots and three of the four labels traded every
-  # minute (ml4t/agent-workspace#187). The values did not change; what they count did.
+  # minute. The values did not change; what they count did.
   # Every label now trades on a cadence equal to its own horizon (decision.cadence_by_label
   # above), so one slot is one holding period and no label needs a multi-slot step. The
   # `fwd_ret_60m: 4` this replaces was `ceil(60 / 15)` against a single fifteen-minute
@@ -841,8 +841,7 @@ modeling:
     # the 15-minute horizon, so neighbouring training windows carried overlapping labels and
     # the extra 2.8x of them were re-presentations of examples already in the batch. That is
     # not wrong - correlated examples are not invalid ones - but it was a number with no
-    # argument behind it, and the number is part of the training identity
-    # (ml4t/agent-workspace#1015).
+    # argument behind it, and the number is part of the training identity.
     #
     # `max_train_sequences` is still available and is what a case study declares when it
     # wants the overlap: it fixes the count and lets the spacing follow. The two are

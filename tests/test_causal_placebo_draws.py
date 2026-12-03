@@ -29,7 +29,7 @@ DRAWS = [0.011, -0.004, 0.002, -0.017, 0.009]
 # separate columns rather than one because they are different quantities on different
 # scales: `placebo_effects` is what a reader interprets against the estimate, and
 # `placebo_t_stats` is what `refutation_p` is computed on since
-# ml4t/agent-workspace#1120. A row can carry the first and not the second - that is
+# A row can carry the first and not the second - that is
 # exactly what every row written before the correction looks like - so the t-statistic
 # column needs its own round trip, its own pre-column NULL read, and its own fill-once,
 # not the effect column's by association.
@@ -189,7 +189,7 @@ class TestBothDrawColumnsSurviveTheRegistry:
 
 
 def test_a_row_can_carry_effects_without_t_stats(tmp_path) -> None:
-    """Every row written before ml4t/agent-workspace#1120 has this shape, and a reader has
+    """Every row written before t-statistics were stored has this shape, and a reader has
     to be able to tell it apart from a row with no draws at all: the effects are there, the
     t-statistics are not, and `refutation_p` on that row was computed the old way."""
     case_dir = tmp_path / "test_case"

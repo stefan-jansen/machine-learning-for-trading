@@ -3,7 +3,7 @@
 `intermediates/nasdaq100_microstructure/features/financial.parquet` reached 98.8 MB
 against a hard 100 MiB, and the way that surfaced was a rejected push in an unrelated
 lane: the fixture repo uses no Git LFS, so the limit is enforced by the remote at the
-moment someone tries to publish a regeneration (ml4t/agent-workspace#1019). Nothing in
+moment someone tries to publish a regeneration. Nothing in
 either repo measured it.
 
 The immediate cause there is fixed - `tests/overrides.yaml` set `MAX_SYMBOLS: 5` for
@@ -60,7 +60,7 @@ def test_no_fixture_file_is_within_the_margin_of_the_push_limit(intermediates_di
         "CI checkout, both workstations - then needs LFS); narrow this case study's fixture "
         "window (cheapest, and `evaluation.n_splits` has to still resolve to the same fold "
         "count); or cut its symbol count (cheapest of all, and it starves every reader the "
-        "fixture feeds). ml4t/agent-workspace#1019."
+        "fixture feeds)."
     )
 
 

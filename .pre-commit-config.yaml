@@ -118,3 +118,10 @@ repos:
         entry: python3 .github/scripts/check_openmp_import_order.py
         pass_filenames: false
         always_run: true
+      # Private tracker issue numbers mean nothing to a reader of this repository.
+      - id: private-tracker-refs
+        name: no tracked file cites the private issue tracker
+        language: system
+        entry: python3 .github/scripts/check_private_tracker_refs.py
+        pass_filenames: false
+        always_run: true

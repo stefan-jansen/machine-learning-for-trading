@@ -5,7 +5,7 @@ held a market, and the dates that fail are dropped. A session the exchange held 
 never printed leaves no row to ask about, so that check passes over it in silence - nothing
 raises, every query succeeds, and one day's rows are gone. `us_equities_panel`'s single missing
 session, 2017-11-08, was found only because two counts of an unrelated quantity came out one
-apart (agent-workspace #1050).
+apart.
 
 The dates here are written down rather than read from the archive, so each test states the shape
 it is about - a complete week, a hole in one, a holiday, a stray print - and does not depend on

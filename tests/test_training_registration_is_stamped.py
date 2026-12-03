@@ -22,8 +22,6 @@ traded, and the two calls look equally ordinary at the call site.
 Measured on 2026-09-05: one caller remains, in a parked case study. The point of pinning it
 now is that the count can only go up by someone adding a call that looks like every other
 one, and no test, gate or notebook output would say so.
-
-Tracked as ml4t/agent-workspace#919.
 """
 
 from __future__ import annotations
@@ -110,5 +108,5 @@ def test_the_unstamped_builder_still_stamps_nothing() -> None:
     assert "identity_version" not in spec, (
         "build_training_spec now stamps identity_version, so run_dl_cv is no longer the "
         "unstamped path and this whole file has nothing left to protect. Delete it, and "
-        "close ml4t/agent-workspace#919 citing the commit that changed the builder."
+        "cite the commit that changed the builder."
     )

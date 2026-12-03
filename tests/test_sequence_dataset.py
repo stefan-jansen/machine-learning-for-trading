@@ -767,7 +767,7 @@ class TestTheDeclaredWindowStride:
     `max_train_sequences` is the other form: it fixes the total and derives the spacing,
     so two folds of different length get different spacing. On nasdaq's minute panel the
     750,000-window budget drew one window every 5.4 minutes against a 15-minute label, so
-    consecutive windows carried overlapping labels (ml4t/agent-workspace#1015).
+    consecutive windows carried overlapping labels.
     """
 
     @staticmethod

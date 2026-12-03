@@ -2,8 +2,8 @@
 
 `holdout_generations_to_retire` has been in the tree since 2026-09-12 and five of the
 nine `*_holdout_predictions` notebooks call it. The four that do not are
-`cme_futures`, `crypto_perps_funding`, `fx_pairs` and `sp500_equity_option_analytics`
-(ml4t/agent-workspace#1174), and `fx_pairs` is where the absence cost something: it
+`cme_futures`, `crypto_perps_funding`, `fx_pairs` and `sp500_equity_option_analytics`,
+and `fx_pairs` is where the absence cost something: it
 registered a second holdout generation on 2026-09-13 against a window spent on
 2026-09-09, and public #1038's audit recorded that "neither guard fires, because both
 are scoped per training identity". The conclusion was right and the reason was not -

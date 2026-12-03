@@ -6,8 +6,7 @@ identity until that integer is raised by hand. When it is raised, every resolver
 gets a new identity at once. A notebook that declares no
 predecessor then misses the cache, pays the full DML fit and every placebo refit, and is
 refused at the write for leaving two current identities. On a panel of this size that is
-an hour spent to be told a hash the registry could have named before the first fold
-(ml4t/agent-workspace#953).
+an hour spent to be told a hash the registry could have named before the first fold.
 
 `check_causal_supersedes` calls the write-time rule itself rather than restating it, so
 what these tests pin is that the two answer identically. A second copy of the condition

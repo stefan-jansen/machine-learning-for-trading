@@ -3,7 +3,7 @@
 `case_studies/utils/model_viz.py` renders the model-analysis figures for seven case
 studies. It called ``fig.show()`` for every one of them, which emits an ``<img>`` with
 no alternative text, so all seven notebooks published figures a screen reader cannot
-describe (ml4t/agent-workspace#899).
+describe.
 
 These tests assert two separate things, and the second is the one that matters:
 

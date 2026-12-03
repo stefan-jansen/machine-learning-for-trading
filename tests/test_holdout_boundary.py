@@ -281,7 +281,7 @@ def test_holdout_purge_is_on_the_label_endpoint(rel_path: str) -> None:
     # session inside the window; looking the row up at the session numbered `horizon` higher
     # is correct whether it does or not, and returns nothing rather than a later date where
     # the entity missed that session. ``us_equities_panel/02_labels`` uses the second after
-    # agent-workspace #218, so the pattern accepts either -- what it still refuses is a bare
+    # the session-count fix, so the pattern accepts either -- what it still refuses is a bare
     # integer, which can drift from the horizon declared in setup.yaml.
     assert re.search(
         r"\.shift\(-\s*[A-Za-z_]*horizon|pl\.col\(\"session\"\)\s*-\s*[A-Za-z_]*horizon",

@@ -4,7 +4,7 @@ The nine CI fixture registries were copied whole from production while the artif
 beside them were subsampled, so every copied training run pins a file the fixture has
 never held. `register_training_run` refuses to add a run fitted on a different vintage
 of the same artifact, which is correct and which stopped the 2026-09-07 regeneration at
-`06_linear` for two case studies (ml4t/agent-workspace#1082). These tests pin the
+`06_linear` for two case studies. These tests pin the
 pruning that clears the stale rows before the generator registers anything.
 """
 
@@ -233,7 +233,7 @@ def test_a_resample_keeps_the_rows_that_name_a_shipped_artifact(case_dir):
     `sample_registry_for_tests.py` unlinks the registry and rebuilds it from production
     while leaving `run_log/predictions/` in place, so without this every artifact the
     generator produced loses the only row that names it - 39 such directories on
-    `sp500_equity_option_analytics` (ml4t/agent-workspace#1081).
+    `sp500_equity_option_analytics`.
     """
     (case_dir / "run_log" / "predictions" / "p_local").mkdir(parents=True)
     (case_dir / "run_log" / "predictions" / "p_local" / "predictions.parquet").write_bytes(b"")
@@ -274,7 +274,7 @@ def test_a_restored_row_replaces_the_production_row_for_the_same_hash(case_dir):
 
     Production's metrics describe the production artifact; the fixture ships a subsample.
     Keeping production's row would leave the fixture claiming 2104 IC days for a parquet
-    holding 66 (ml4t/agent-workspace#286).
+    holding 66.
     """
     (case_dir / "run_log" / "predictions" / "p").mkdir(parents=True)
     db_path = case_dir / "run_log" / "registry.db"

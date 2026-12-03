@@ -1,6 +1,6 @@
 """The notebook warning policy keeps `case_studies.*` diagnostics audible.
 
-The defect pinned here is ml4t/agent-workspace#1078: `warnings.filterwarnings("ignore")`
+The defect pinned here: `warnings.filterwarnings("ignore")`
 at notebook import silences every warning, so a diagnostic raised with
 `warnings.warn` reaches nobody reading the executed notebook.
 

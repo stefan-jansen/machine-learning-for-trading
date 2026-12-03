@@ -9,8 +9,8 @@ One stage later the same number meant the opposite. `resolve_best_predictions` b
 straight into a SQL `LIMIT`, where 0 returns no rows; `us_equities_panel` and `sp500_options`
 passed it to `.head`, which is empty at 0; and `shortlist_signal_configurations` compared the
 count it selected against the number asked for, so the only way to ask for every configuration
-was to already know how many there were - the one thing the shortlist exists to compute
-(`ml4t/agent-workspace#1201`). Measured 2026-09-18 on cme_futures: a run at 999, meaning "all",
+was to already know how many there were - the one thing the shortlist exists to compute.
+Measured 2026-09-18 on cme_futures: a run at 999, meaning "all",
 raised `signal population has 50 distinct configurations, expected 999`.
 
 What each test holds:

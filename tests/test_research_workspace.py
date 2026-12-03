@@ -828,7 +828,7 @@ def test_provenance_fills_the_entry_point_column_when_the_study_was_not_told(
     in two places, and declaring one and not the other is the common state: measured 2026-09-12
     over the 53 notebooks calling `run_model_population`, 13 declare only the provenance half.
     Those registered a NULL column while carrying the answer in the row they were writing, and a
-    NULL is what ml4t/agent-workspace#901 reports as the column having no meaning at all.
+    NULL reads as the column having no meaning at all.
     """
     release = _seed_release(tmp_path)
     study = open_study(
@@ -888,7 +888,7 @@ def test_open_study_says_it_read_inputs_in_place(tmp_path: Path, capsys) -> None
     A maintainer worktree symlinks its generated directories to shared artifacts, so it reads
     inputs in place; a CI checkout has real directories and adopts the workspace. Which branch
     ran is decided by the checkout, not by the caller, so the same notebook reports different
-    inputs on the two with nothing in the log telling them apart (ml4t/agent-workspace#974).
+    inputs on the two with nothing in the log telling them apart.
     """
     release, _ = _seed_regeneration_release(tmp_path)
     generated = release / "case_studies" / "etfs"
@@ -1099,7 +1099,7 @@ def test_the_release_root_defaults_to_the_repository(monkeypatch) -> None:
 
 
 def test_the_environment_names_the_release_root_a_study_reads(tmp_path: Path, monkeypatch) -> None:
-    """The half of #912 that makes a harness run hermetic.
+    """The half of the isolation fix that makes a harness run hermetic.
 
     `open_study` resolved canonical reads through REPO_ROOT, whose
     `case_studies/<cs>/run_log` is a symlink into the published registry in every
@@ -1205,8 +1205,8 @@ def test_relative_preview_workspace_lands_outside_the_repository(
     """A bare workspace name used to resolve against the caller's cwd, which is the repo root.
 
     Notebooks run from the repo root, so `WORKSPACE=smoke-1045` put a `config` symlink, a
-    `.preview/` tree and a 268K registry there, and `git status` offered all of it
-    (ml4t/agent-workspace#1053). A relative name now resolves against a declared preview root
+    `.preview/` tree and a 268K registry there, and `git status` offered all of it.
+    A relative name now resolves against a declared preview root
     instead, so nothing in `.gitignore` is load-bearing for it.
     """
     from utils.paths import REPO_ROOT as repo_root

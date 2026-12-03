@@ -412,7 +412,6 @@
   # that measured it. The ch10 job's budget is 60 minutes and it currently finishes in 4-7, so
   # the headroom is in the job.
   #
-  # ml4t/agent-workspace#1097.
   parameters:
     MAX_TRAIN_STEPS: 20
     MAX_EVAL_SAMPLES: 100
@@ -428,12 +427,12 @@
   # under load 9.5. The notebook picks its device with a plain `0 if torch.cuda.is_available()
   # else -1` fallback and has no CUDA guard, so what it needed was a reduction, not a card. At
   # 1,500 it passes in 160s and the majority-class rate it benchmarks against moves
-  # 43.1% -> 42.9%. ml4t/agent-workspace#1097.
+  # 43.1% -> 42.9%.
   parameters:
     SAMPLE_SIZE: 1500
   timeout: 300
 10_text_feature_engineering/07_news_return_signals:
-  # Runs on CPU: the embedding pass is the cost, not the card. ml4t/agent-workspace#1116 was a
+  # Runs on CPU: the embedding pass is the cost, not the card. The news fixture was once a
   # fixture with no builder - hand-placed synthetic headlines for tickers and years the price
   # panel does not carry, so every feature row dropped at the join and the notebook wrote an
   # empty panel that 08 then failed on. `tests/create_test_data.py`'s `fnspid_news` dataset now
@@ -467,9 +466,9 @@
   # MAX_SYMBOLS 5 (75 filings), and again with MAX_FILINGS 40. Reducing further is blocked,
   # not merely slow: the IC loop skips any signal-horizon pair with `valid.height < 20`, and at
   # 12 filings that is every pair. The NameError that used to follow is fixed - the else branch
-  # binds `ic_summary` now (ml4t/agent-workspace#1115) - so a smaller size runs to completion,
+  # binds `ic_summary` now - so a smaller size runs to completion,
   # but it draws no IC figure and writes no ic_summary.parquet, which is a weaker thing for CI
-  # to execute than it looks. Sizing this down is ml4t/agent-workspace#1097 and still open.
+  # to execute than it looks.
   gpu: true
   parameters:
     MAX_SYMBOLS: 5
@@ -563,7 +562,7 @@
     N_TRIALS: 2
   timeout: 600
 12_gradient_boosting/07_hpo_comparison:
-  # Per-commit as of ml4t/agent-workspace#1101, which gave the searches a knob the notebook
+  # Per-commit since a change gave the searches a knob the notebook
   # reads. It has none before that: the parameters cell declared `N_GRID_POINTS` and
   # `N_OPTUNA_TRIALS`, the notebook read neither, and the cost came from `N_GRID = len(grid)`,
   # derived rather than declared. `PARAM_GRID` is now the declared space and sets what both
@@ -990,7 +989,7 @@
   # with -DUSE_CUDA=1; the PyPI wheel this lockfile resolves is not one, so the notebook ran
   # nowhere - not in CI, not on the workstation, and its last render came from a container
   # whose kaleido had no Chrome, so its figures carried no text. `LGB_DEVICE` now defaults to
-  # "cpu" and the fit asserts the booster honoured it. ml4t/agent-workspace#862.
+  # "cpu" and the fit asserts the booster honoured it.
   # Measured 12s end to end on the workstation, so 300 is ample.
   timeout: 300
 19_risk_management/06_stress_testing:
@@ -1028,7 +1027,7 @@
     ALLOW_MISSING_SPINE: true
     # The notebook refuses a full-mode run unless all nine registries are present and
     # hold backtests, so a partial aggregation cannot overwrite the nine-case-study
-    # artifacts as if it were complete (ml4t/agent-workspace#964). The seeded test
+    # artifacts as if it were complete. The seeded test
     # registry is not the production store and is not expected to satisfy that, so the
     # precondition is relaxed here and nowhere else.
     REQUIRE_ALL_REGISTRIES: false
@@ -1107,7 +1106,6 @@
   # Stays weekly for the one external thing that is real: it pulls
   # BAAI/bge-large-en-v1.5 (~1.3 GB) and all-MiniLM-L6-v2 from HuggingFace at run
   # time. The local pass was against a warm HF cache, so it is not a CI cost.
-  # ml4t/agent-workspace#1118.
   parameters:
     MAX_DOCUMENTS: 50
     MAX_QUERIES: 10
@@ -1128,7 +1126,6 @@
   # Same false reason as 02, same cause: `REQUIRE_GPU` defaulted True and nothing
   # set it. Passes on CPU in 63s (warm HF cache, so not a CI cost). Stays weekly
   # because it downloads all-MiniLM-L6-v2 and cross-encoder/ms-marco-MiniLM-L-6-v2.
-  # ml4t/agent-workspace#1118.
   parameters:
     MAX_DOCUMENTS: 50
     MAX_QUERIES: 10
@@ -1142,7 +1139,7 @@
   # which is the weakness 08_rag_security's prose says this notebook measures. It
   # also carried tier: weekly, a second gate that would have kept it out of the
   # per-commit run even with the skip gone. Both removed; 04 and 08 together pass in
-  # 38s against the CI fixture. ml4t/agent-workspace#1118.
+  # 38s against the CI fixture.
   parameters:
     MAX_SAMPLES: 10
   timeout: 300
@@ -1151,7 +1148,7 @@
   # dependency, so "not provisioned in CI" was wrong about the one package it names.
   # `REQUIRE_GPU` defaulted True and nothing set it. RUN_LIVE_LLM defaults False, so
   # no OpenAI call is reached. Passes on CPU in 81s (warm HF cache). Stays weekly for
-  # the HuggingFaceEmbedding download. ml4t/agent-workspace#1118.
+  # the HuggingFaceEmbedding download.
   parameters:
     REQUIRE_GPU: false
   tier: weekly
@@ -1160,7 +1157,7 @@
   # `REQUIRE_GPU = True` is a module constant, not a papermill parameter, and the guard on
   # `torch.cuda.is_available()` raises. The later `parameter_device.type != "cuda"` check raises
   # again if the loaded FinBERT weights are not on the card. There is no CPU path. Measured: fails
-  # in 28s with the card hidden. ml4t/agent-workspace#1097.
+  # in 28s with the card hidden.
   gpu: true
   parameters:
     MAX_HEADLINES: 50
@@ -1174,7 +1171,7 @@
 22_rag_financial_research/08_rag_security:
   # Was skipped as "Requires RAG infrastructure (chromadb + embedding models) not
   # provisioned in CI". It imports neither, and carried tier: weekly as well. Both
-  # removed. ml4t/agent-workspace#1118.
+  # removed.
   # MAX_ATTACK_CASES is a cap that must not bind: the notebook raises on any
   # value between one and the fixture count, because dropping a fixture drops
   # an attack class and the two policies would then be compared on different
@@ -1205,7 +1202,7 @@
 23_knowledge_graphs/06_gnn_feature_engineering:
   # It raises unless `torch.cuda.is_available()`, then pins `DEVICE = torch.device("cuda")` for
   # every tensor the fold loop builds. There is no CPU path. Measured: fails in 28s with the card
-  # hidden. ml4t/agent-workspace#1097.
+  # hidden.
   gpu: true
   timeout: 600
 23_knowledge_graphs/03_graph_rag_qa:
@@ -1554,7 +1551,7 @@ case_studies/cme_futures/08_tabular_dl:
   # BATCH_SIZE, MAX_FOLDS, MAX_SYMBOLS, N_EPOCHS and LOOKBACK were the pre-migration knobs.
   # This notebook plans through the shared catalog and reads none of them, so setting them
   # reduced nothing while the override file said it had. The CI fixture is the reduction here.
-  # Runs on the CPU in CI (ml4t/agent-workspace#1064). `gpu: true` skipped it on every runner
+  # Runs on the CPU in CI. `gpu: true` skipped it on every runner
   # without a card, which is every CI runner, so this stage had no coverage at all.
   #
   # 29.6 s, measured 2026-09-07 on four cores (`taskset -c 0-3`) with CUDA hidden, against
@@ -1617,7 +1614,7 @@ case_studies/cme_futures/09_dl_lstm:
     # Enabling CPU coverage needs a DEVICE parameter and nothing else, and that is queued
     # behind the pending 09 refit rather than done here.
     #
-    # The DEVICE parameter now exists (ml4t/agent-workspace#1064) and this runs on the CPU.
+    # The DEVICE parameter now exists and this runs on the CPU.
     # 90.1 s, measured 2026-09-07 on four cores (`taskset -c 0-3`) with CUDA hidden, against
     # test-data 2c068b5a and the same `max_symbols: 5` the 542 s figure above was taken at.
     # The two are the same work: 542/90 is 6.0, which is the contention factor the workstation
@@ -1635,7 +1632,7 @@ case_studies/cme_futures/09_dl_lstm:
 case_studies/cme_futures/10_latent_factors:
   timeout: 180
 case_studies/cme_futures/10a_pca:
-  # No PREVIEW_REDUCTIONS, and that is a measurement rather than an omission. #942 listed this
+  # No PREVIEW_REDUCTIONS, and that is a measurement rather than an omission. An audit listed this
   # entry among ten declaring a reduction their overrides never set. True, and not the same as
   # failing without one: run focused on its own seeded workspace against the regenerated
   # fixture, 2026-09-06, it passed three times at 57s, 59s and 62s, peak 1.49 GB.
@@ -1691,7 +1688,7 @@ case_studies/cme_futures/12_model_analysis:
   # Its inputs are registered by cme_futures::06_linear into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 8 (RuntimeError): preview execution registered no complete validation predictions
@@ -1701,7 +1698,7 @@ case_studies/cme_futures/13_backtest:
   # Its inputs are registered by cme_futures::06_linear into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 9 (RuntimeError): preview execution found no complete validation predictions for ['fwd_ret_21d']
@@ -1755,7 +1752,7 @@ case_studies/cme_futures/19_strategy_analysis:
   # Its inputs are registered by cme_futures::13_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 9 (NoSelectableCandidates): No validation rank-1 candidate for cme_futures
@@ -1783,7 +1780,7 @@ case_studies/crypto_perps_funding/03_financial_features:
 # helped: the whole crypto fixture was five names, so this case study's long-short
 # `top_k_grid [3, 5, 10]` had no member whose two disjoint legs fit, and
 # `cs-crypto_perps_funding` failed at 13_backtest with "no concentration declared ... can be
-# realized". That was ml4t/agent-workspace#1077, fixed by widening
+# realized". That was fixed by widening
 # `tests/create_test_data.py:CRYPTO_SYMBOLS` and regenerating
 # `intermediates/crypto_perps_funding` against it - the coupling create_test_data.py's crypto
 # header records, and the reason a cap here is set to the fixture's width and not below it.
@@ -1830,7 +1827,7 @@ case_studies/crypto_perps_funding/07_gbm:
 case_studies/crypto_perps_funding/08_tabular_dl:
 # Runs on CPU in CI. This notebook and the two below pin `device: cuda` in their own parameters
 # cell and the runners have no card, so until now all three carried `gpu: true` and skipped -
-# which is why ml4t/agent-workspace#1064 counts them among the notebooks a green
+# which is why they counted among the notebooks a green
 # `cs-crypto_perps_funding` never covered.
 #
 # `OVERRIDES` replaces the notebook's dict wholesale rather than merging into it
@@ -1903,7 +1900,7 @@ case_studies/crypto_perps_funding/11_causal_dml:
     #
     # max_symbols stays 5 while the fixture is 10, and unlike the caps on 01, 04 and 05 that is
     # correct rather than stale. Those three cap a loader that feeds a ranked selection, so a cap
-    # under the fixture's width re-creates the concentration refusal ml4t/agent-workspace#1077
+    # under the fixture's width re-creates the concentration refusal that widening the fixture
     # fixed. This is a pooled DML fit and nothing downstream ranks it into a concentration, so
     # halving the panel is a cost reduction that changes no feasibility question.
     LABEL: fwd_ret_8h
@@ -1945,7 +1942,7 @@ case_studies/crypto_perps_funding/15_risk_management:
   # Its inputs are registered by crypto_perps_funding::13_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 6 (RuntimeError): no preview baseline or allocation backtest for fwd_ret_8h traded in this workspace
@@ -1960,7 +1957,7 @@ case_studies/crypto_perps_funding/16_costs:
   # Its inputs are registered by crypto_perps_funding::15_risk_management into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 6 (RuntimeError): no preview baseline, allocation or overlay backtest for fwd_ret_8h traded in this workspace
@@ -1971,7 +1968,7 @@ case_studies/crypto_perps_funding/16_costs:
   timeout: 600
 case_studies/crypto_perps_funding/17_holdout_predictions:
   skip: true
-  skip_reason: "Refits the funnel winner on the holdout fold, so it needs a registry carrying the validation sweep - resolve_solvent_carrier has no candidate to resolve against the CI fixture. Compounding it, the seeded grid strides weekdays, so an 8-hourly holdout window is unrepresentable in the fixture at all (ml4t/agent-workspace#960). No parameter reduces either: there is nothing to refit until the sweep has run."
+  skip_reason: "Refits the funnel winner on the holdout fold, so it needs a registry carrying the validation sweep - resolve_solvent_carrier has no candidate to resolve against the CI fixture. Compounding it, the seeded grid strides weekdays, so an 8-hourly holdout window is unrepresentable in the fixture at all. No parameter reduces either: there is nothing to refit until the sweep has run."
   skip_blocker:
     no_canonical_selection:
       of: crypto_perps_funding
@@ -2015,7 +2012,7 @@ case_studies/etfs/04_model_based_features:
   # predictions they rank covered 5 symbols, so top-5, top-10 and top-20 each held the
   # whole cross-section, the basket never changed, and 12 of 12 backtests recorded
   # num_trades=0. Four notebooks (14, 15, 17, 18) were blocked on that as
-  # ml4t/agent-workspace#989. The selection has to have something to reject.
+  # The selection has to have something to reject.
   #
   # The estimation schedule is NOT reduced. The fixture carries the full 2006-2025 session
   # history, so every declared burn-in is payable and every refit boundary falls where it
@@ -2035,7 +2032,7 @@ case_studies/etfs/05_evaluation:
 # than a selection. etfs declares top_k_grid [5, 10, 20] and is long-only, so 6 is the
 # smallest cross-section at which the smallest declared concentration is realizable - at 5
 # every scheme is dropped and the sweep registers nothing, which is the zero-trade state
-# ml4t/agent-workspace#989 recorded and #1003 makes loud. Six rather than something rounder
+# the cross-section feasibility guard makes loud. Six rather than something rounder
 # because cs-etfs is already the longest case-study job on main at 43m and the model cost
 # scales with the cross-section. Six is reachable: the fixture carries 56 funds
 # (`intermediates/etfs/features/financial.parquet`, measured 2026-09-07 on
@@ -2124,12 +2121,12 @@ case_studies/etfs/10_dl_tsmixer:
   # the 21-day label horizon, and the preset's 60 clears it.
   # DEVICE and POPULATION_NAME travel together for the reason 08_tabular_dl states.
   #
-  # No max_symbols, and that is the fix for ml4t/agent-workspace#988. This block carried
+  # No max_symbols, and that is the fix for the divergence below. This block carried
   # `max_symbols: 5` "to match 04_model_based_features" - a justification that stopped holding
   # when 04's own cap was removed, so the reduction went on cutting the cross-section to five
   # while the temporal artifact it fits against covered the whole fixture. Darts TSMixer
   # diverged on the mismatch: the registration guard refused predictions at a per-fold dispersion
-  # ratio of 286 (score std 10.588 against a target std of 0.037), and #988 measured that
+  # ratio of 286 (score std 10.588 against a target std of 0.037), and a measurement showed that
   # restoring the pre-conversion LOOKBACK of 22 made it four times worse at 1285. Neither the
   # window nor the shared levers the issue named - the tsmixer epoch count in
   # tests/preset_patches.py, the darts training path - were the cause. Removing this line alone
@@ -2158,7 +2155,7 @@ case_studies/etfs/10a_dl_nlinear:
   # slow one.
   # The reductions match 10_dl_tsmixer rather than 09_dl_lstm: no max_symbols, for the reason
   # that block states - a cap on the cross-section that the temporal artifact does not share is
-  # what #988 measured diverging.
+  # what was measured diverging.
   # DEVICE and POPULATION_NAME travel together, as in 09_dl_lstm: the device is inside the
   # training identity, so a CPU run declares a different member set and must name its own
   # population rather than publish into the canonical one.
@@ -2224,25 +2221,25 @@ case_studies/etfs/11_latent_factors:
   # model menu and prints who publishes what, and its own header says so - "What it writes:
   # nothing. This notebook fits no model, registers no run and opens no holdout." It imports
   # ast, re, yaml and polars, and no torch. The flag was costing coverage for a card the
-  # notebook never asks for (ml4t/agent-workspace#1064).
+  # notebook never asks for.
   #
   # 5.7 s with CUDA hidden, measured 2026-09-07 against test-data 2c068b5a. The 900 s it carried
   # was sized for a fit this notebook does not do; 180 is thirty times the measurement and still
   # leaves the number somewhere to move. Re-base on the first green `cs-etfs` runs.
   timeout: 180
 case_studies/etfs/11c_conditional_autoencoder:
-  # Un-skipped when 11e moved onto the research boundary (ml4t/agent-workspace#991).
+  # Un-skipped when 11e moved onto the research boundary.
   # The skip_reason these three carried - "TEMPORARY: DL training 300s timeout under
   # trimmed test-data" - was never what failed them, and a TEMPORARY skip whose stated
   # cost is runtime never gets revisited because the notebook getting faster cannot help.
-  # What fails them is ml4t/agent-workspace#926: features/model_based.parquet carries ONE
+  # What fails them is that features/model_based.parquet carries ONE
   # fold geometry, the primary label's, and a variant label's fold-0 validation window
   # runs 16 sessions past the artifact's last fold-0 date. validate_temporal_alignment
   # then measures 231/247 = 93.5% against a 0.95 floor and raises.
   #
   # LABELS pins each run to the primary label, whose geometry IS the artifact's, so the
   # notebook is exercised here instead of not at all. It is a scheduling restriction and
-  # not a fix: when #926 lands and the artifact carries per-label geometry, delete the
+  # not a fix: once the artifact carries per-label geometry, delete the
   # LABELS line and these fit both declared labels in CI. POPULATION_NAME travels with it
   # because a narrowed run declares a different member set and cannot publish the
   # canonical population. DEVICE is cpu because config/setup.yaml declares this family on
@@ -2285,8 +2282,8 @@ case_studies/etfs/11d_stochastic_discount_factor:
   # alfred_initial_release), and that fixture did not exist - data/macro/ shipped
   # fred_macro{,_raw,_dictionary,_raw_dictionary,_metadata}.parquet and no
   # fred_macro_initial_release.parquet, never built rather than gitignored. Built by
-  # `data/macro/download_alfred.py` and committed to the test-data repo
-  # (ml4t/agent-workspace#1035). The panel starts 2010-11-22, which is where ALFRED's
+  # `data/macro/download_alfred.py` and committed to the test-data repo.
+  # The panel starts 2010-11-22, which is where ALFRED's
   # VIXCLS vintages start; the etfs fixture reaches back to 2007, so the macro context
   # covers the later part of that window and not the whole of it.
   #
@@ -2294,7 +2291,7 @@ case_studies/etfs/11d_stochastic_discount_factor:
   # revised series, and this member is declared against the point-in-time vintage.
   #
   # LABELS, POPULATION_NAME and DEVICE for the same reasons as 11c and 11e above:
-  # ml4t/agent-workspace#926 leaves features/model_based.parquet carrying one fold
+  # features/model_based.parquet still carries one fold
   # geometry, a narrowed run cannot publish the canonical population, and the family is
   # declared on cuda where the library refuses to substitute a device. The three epoch
   # budgets are stated because preset_patches.py patches `n_epochs`, which this model does
@@ -2371,7 +2368,7 @@ case_studies/etfs/13_model_analysis:
 # run that loaded a different number of funds would be reading a price panel the registered
 # specifications were not built against.
 #
-# The five #989 skips are gone with the cap that caused them. They are not replaced with a
+# The five zero-trade skips are gone with the cap that caused them. They are not replaced with a
 # narrower skip: the whole point of removing them is that this job now exercises the chain it
 # was reporting green while stepping over.
 #
@@ -2617,7 +2614,7 @@ case_studies/fx_pairs/14_portfolio_management:
   # Its inputs are registered by fx_pairs::13_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 5 (ValueError): official population name 'fx_pairs:preflight:equal-weight-baselines' resolved to 0 current identities among 0 snapshots
@@ -2632,7 +2629,7 @@ case_studies/fx_pairs/15_risk_management:
   # Its inputs are registered by fx_pairs::13_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 5 (ValueError): official population name 'fx_pairs:preflight:equal-weight-baselines' resolved to 0 current identities among 0 snapshots
@@ -2646,7 +2643,7 @@ case_studies/fx_pairs/16_costs:
   # Its inputs are registered by fx_pairs::13_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 5 (ValueError): official population name 'fx_pairs:preflight:equal-weight-baselines' resolved to 0 current identities among 0 snapshots
@@ -2694,15 +2691,15 @@ case_studies/fx_pairs/19_strategy_analysis:
 # model stage selects from the fold universe and cannot widen past it, so a cap of 10 over
 # 5-symbol folds still registers 5-symbol predictions - which is what CI measured on
 # 34157373964, where every stage ran and 14_backtest still refused at a ranked cross-section
-# of 5. Raising 01-05 without the folds also re-creates the ml4t/agent-workspace#988
+# of 5. Raising 01-05 without the folds also re-creates the dispersion
 # divergence the 04 entry below warns about: features over 10 names, folds over 5.
 #
 # etfs and cme_futures are raised in this same file because their seeded folds are already
 # wide - 55-56 and 30 - so a model-stage cap selects from them. nasdaq and
 # crypto_perps_funding were the two whose folds were generated at 5, and both needed the
-# fixture regenerated rather than an override (ml4t/agent-workspace#1077). crypto is done:
+# fixture regenerated rather than an override. crypto is done:
 # CRYPTO_SYMBOLS carries ten and `intermediates/crypto_perps_funding` was regenerated against
-# them. nasdaq is not, and its widening is blocked on ml4t/agent-workspace#1019 - its feature
+# them. nasdaq is not, and its widening is blocked on the file-size limit - its feature
 # panel is already 98.8 MB against GitHub's 100 MB per-file limit, so widening the panel has
 # to answer that first.
 case_studies/nasdaq100_microstructure/01_feasibility_analysis:
@@ -3010,7 +3007,7 @@ case_studies/sp500_equity_option_analytics/06_linear:
   # than any width above five: get_top_k_for reads the narrower of the price panel and the ranked
   # cross-section, so a model stage fitting a narrower universe than the chain caps the sweep at
   # its own width whatever the chain declares. At 21 all three concentrations are realizable,
-  # which is what setup.yaml declares; at ten only k=5 is. ml4t/agent-workspace#1077.
+  # which is what setup.yaml declares; at ten only k=5 is.
   parameters:
     PREVIEW_REDUCTIONS:
       max_symbols: 21
@@ -3024,7 +3021,7 @@ case_studies/sp500_equity_option_analytics/07_gbm:
   # than any width above five: get_top_k_for reads the narrower of the price panel and the ranked
   # cross-section, so a model stage fitting a narrower universe than the chain caps the sweep at
   # its own width whatever the chain declares. At 21 all three concentrations are realizable,
-  # which is what setup.yaml declares; at ten only k=5 is. ml4t/agent-workspace#1077.
+  # which is what setup.yaml declares; at ten only k=5 is.
   parameters:
     PREVIEW_REDUCTIONS:
       max_symbols: 21
@@ -3257,8 +3254,7 @@ case_studies/sp500_equity_option_analytics/14_backtest:
   # scheme survives when k < n_assets. Three symbols realized none of them and the
   # sweep ran a `6 predictions x 0 schemes` grid; six realizes only ew_top5.
   # Twenty-one realizes all three, which is what the fixture declares, and the seeded
-  # predictions carry 27 symbols so the panel has the names
-  # (ml4t/agent-workspace#1084).
+  # predictions carry 27 symbols so the panel has the names.
   invocations:
     - id: fwd_ret_5d
       parameters:
@@ -3315,7 +3311,7 @@ case_studies/sp500_equity_option_analytics/15_portfolio_management:
   # 11d_stochastic_discount_factor measured 673.0s at 5 symbols on this branch's run
   # (649.8s on main at the same commit range), which is 43% of the whole job, so four
   # times the universe is a job of its own. The finding belongs with
-  # ml4t/agent-workspace#1084 and is not chased with a wider number here.
+  # the sweep's empty-grid defect and is not chased with a wider number here.
   # The same five labels as 14_backtest above, because this stage takes LABEL
   # too and reads what the previous one registered for that label.
   invocations:
@@ -3661,7 +3657,7 @@ case_studies/sp500_options/12_backtest:
   # Its inputs are registered by sp500_options::06_linear into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 5 (RuntimeError): preview execution found no complete validation predictions for ['ret_to_expiry']
@@ -3693,7 +3689,7 @@ case_studies/sp500_options/13_portfolio_management:
   # Its inputs are registered by sp500_options::12_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 5 (RuntimeError): preview execution found no complete baseline backtests for 'ret_to_expiry'
@@ -3728,7 +3724,7 @@ case_studies/sp500_options/15_costs:
   # Its inputs are registered by sp500_options::12_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 5 (RuntimeError): preview execution found no complete baseline backtests for 'ret_to_expiry'
@@ -4034,7 +4030,7 @@ case_studies/us_equities_panel/15_model_analysis:
   # Its inputs are registered by us_equities_panel::06_linear into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 12 (ValueError): Preview analysis selection is empty
@@ -4054,7 +4050,7 @@ case_studies/us_equities_panel/16_backtest:
   # Its inputs are registered by us_equities_panel::06_linear into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 8 (ValueError): The baseline requires complete validation predictions from one execution tier
@@ -4077,7 +4073,7 @@ case_studies/us_equities_panel/17_portfolio_management:
   # Its inputs are registered by us_equities_panel::16_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 7 (ValueError): Allocation requires complete finite equal-weight validation rows
@@ -4096,7 +4092,7 @@ case_studies/us_equities_panel/19_costs:
   # Its inputs are registered by us_equities_panel::16_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 7 (ValueError): Cost analysis requires complete finite selection-eligible validation rows
@@ -4114,7 +4110,7 @@ case_studies/us_equities_panel/18_risk_management:
   # Its inputs are registered by us_equities_panel::16_backtest into this same workspace,
   # and the seeded registry holds none of them: tests/conftest.py records that seeding
   # the preview root was measured to starve the coverage group the real predictions land
-  # in, so the dependency is declared rather than removed (ml4t/agent-workspace#1036).
+  # in, so the dependency is declared rather than removed.
   # A full in-order run satisfies it. Reproduced 2026-09-09 by running this stage alone,
   # which failed on:
   #   Cell 7 (ValueError): Risk overlays require complete finite selection-eligible validation rows
@@ -4198,7 +4194,7 @@ case_studies/us_firm_characteristics/05_linear:
   # **us_firm_characteristics therefore realizes three of the four concentrations it
   # declares.** The fourth needs a 101-symbol universe, which the fixture could supply:
   # its fold validation artifacts carry 200 entities, measured on test-data 1ea74a26,
-  # which is what CI checks out. The ladder is on ml4t/agent-workspace#1075.
+  # which is what CI checks out.
   #
   # 41 was estimated at +5.5 minutes, from 08a_ipca at 114.9s on 20 symbols scaling with
   # rows. **Measured, it costs nothing: the job went 359.32s to 344.23s.** Per stage,
@@ -4222,7 +4218,7 @@ case_studies/us_firm_characteristics/05_linear:
   # predictions a sweep ranks, so leaving these at 5 while raising 11-14 would repair the
   # chain against a universe its inputs never produce, and the sweep would still register
   # nothing. That is the state this case study was in, and the proximate polars error it
-  # produced is what #1075 fixed.
+  # produced is what was fixed.
   #
   # 04_evaluation and 09_causal_dml stay at 5: neither feeds the prediction population
   # 11_backtest ranks. 05_linear reads its configs from the shared catalog rather than
@@ -4237,7 +4233,7 @@ case_studies/us_firm_characteristics/05_linear:
   parameters:
     # Restored after #560 removed MAX_FOLDS/MAX_SYMBOLS and left the timeout that had
     # been measured against them, so this preview had been fitting the full declared
-    # catalog on a budget priced for a fifteenth of it (ml4t/agent-workspace#942). One
+    # catalog on a budget priced for a fifteenth of it. One
     # fold and five firms is the smoke test: every configuration is exercised, none at
     # scale. `max_symbols` is stated rather than left to the empty-dict fallback in
     # tests/pm_helpers.py, which only fires when the whole mapping is empty.
@@ -4264,7 +4260,7 @@ case_studies/us_firm_characteristics/07_tabular_dl:
   # setup.yaml pins modeling.tabular_dl.device: cuda, and resolve_torch_device still refuses to
   # silently downgrade an explicit device. What changed is that the notebook now takes a DEVICE
   # parameter, so the downgrade is requested rather than substituted, and a run that requests one
-  # must name its own population (ml4t/agent-workspace#1064). 18.3 s at the `max_symbols: 20`
+  # must name its own population. 18.3 s at the `max_symbols: 20`
   # below, measured 2026-09-08 on four cores (`taskset -c 0-3`) with CUDA hidden, against
   # test-data 2c068b5a. Widening it from 5 cost 0.6 s, because the price panel is 12 and the
   # fit is dominated by fixed cost at either width. Four dedicated cores here approximate a
@@ -4307,7 +4303,7 @@ case_studies/us_firm_characteristics/07_tabular_dl:
     # sweep: a long-short k of 5 needs 10 tradeable names.
     #
     # #855 set this to 20 on the reasoning that 20 is what 08a-08d declare and that the
-    # price panel caps it at 12 (ml4t/agent-workspace#1064). Both halves move on this
+    # price panel caps it at 12. Both halves move on this
     # branch: 08a-08d are raised to 41 here, and 11_backtest's panel goes to 41 with them,
     # so 20 would now be the one model stage narrower than the chain that ranks it - the
     # defect this branch exists to remove, reintroduced at a single entry.
@@ -4361,7 +4357,7 @@ case_studies/us_firm_characteristics/08a_ipca:
       max_symbols: 41
   timeout: 300
 case_studies/us_firm_characteristics/08b_conditional_autoencoder:
-  # Runs on the CPU in CI (ml4t/agent-workspace#1064): the notebook takes a DEVICE parameter and
+  # Runs on the CPU in CI: the notebook takes a DEVICE parameter and
   # a run on any device other than the declared one must name its own population. Measured
   # 2026-09-07 on four cores (`taskset -c 0-3`) with CUDA hidden, against test-data 2c068b5a.
   # Four dedicated cores on this workstation approximate a four-core runner rather than equal
@@ -4377,7 +4373,7 @@ case_studies/us_firm_characteristics/08b_conditional_autoencoder:
       max_symbols: 41
   timeout: 300
 case_studies/us_firm_characteristics/08c_stochastic_discount_factor:
-  # Runs on the CPU in CI (ml4t/agent-workspace#1064): the notebook takes a DEVICE parameter and
+  # Runs on the CPU in CI: the notebook takes a DEVICE parameter and
   # a run on any device other than the declared one must name its own population. Measured
   # 2026-09-07 on four cores (`taskset -c 0-3`) with CUDA hidden, against test-data 2c068b5a.
   # Four dedicated cores on this workstation approximate a four-core runner rather than equal
@@ -4402,7 +4398,7 @@ case_studies/us_firm_characteristics/08c_stochastic_discount_factor:
       n_epochs_unc: 2
   timeout: 600
 case_studies/us_firm_characteristics/08d_supervised_autoencoder:
-  # Runs on the CPU in CI (ml4t/agent-workspace#1064): the notebook takes a DEVICE parameter and
+  # Runs on the CPU in CI: the notebook takes a DEVICE parameter and
   # a run on any device other than the declared one must name its own population. Measured
   # 2026-09-07 on four cores (`taskset -c 0-3`) with CUDA hidden, against test-data 2c068b5a.
   # Four dedicated cores on this workstation approximate a four-core runner rather than equal
@@ -4456,7 +4452,7 @@ case_studies/us_firm_characteristics/11_backtest:
         # benchmark) and, long-short, when 2k > n_assets, because the two legs must be
         # disjoint. So the smallest declared scheme needs ten symbols, and at MAX_SYMBOLS: 5
         # every member of the grid was filtered out: the sweep ran a 19 x 0 grid, registered
-        # nothing, and section 3 read an empty registry (ml4t/agent-workspace#1075). Twelve
+        # nothing, and section 3 read an empty registry. Twelve
         # admits ew_top5 and matches 12_portfolio_management, so the two notebooks sweep the
         # same universe.
         MAX_SYMBOLS: 41
@@ -4470,7 +4466,7 @@ case_studies/us_firm_characteristics/11_backtest:
         # benchmark) and, long-short, when 2k > n_assets, because the two legs must be
         # disjoint. So the smallest declared scheme needs ten symbols, and at MAX_SYMBOLS: 5
         # every member of the grid was filtered out: the sweep ran a 19 x 0 grid, registered
-        # nothing, and section 3 read an empty registry (ml4t/agent-workspace#1075). Twelve
+        # nothing, and section 3 read an empty registry. Twelve
         # admits ew_top5 and matches 12_portfolio_management, so the two notebooks sweep the
         # same universe.
         MAX_SYMBOLS: 41
@@ -4484,7 +4480,7 @@ case_studies/us_firm_characteristics/11_backtest:
         # benchmark) and, long-short, when 2k > n_assets, because the two legs must be
         # disjoint. So the smallest declared scheme needs ten symbols, and at MAX_SYMBOLS: 5
         # every member of the grid was filtered out: the sweep ran a 19 x 0 grid, registered
-        # nothing, and section 3 read an empty registry (ml4t/agent-workspace#1075). Twelve
+        # nothing, and section 3 read an empty registry. Twelve
         # admits ew_top5 and matches 12_portfolio_management, so the two notebooks sweep the
         # same universe.
         MAX_SYMBOLS: 41

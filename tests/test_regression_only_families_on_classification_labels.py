@@ -14,7 +14,7 @@ config declares against what the registry holds, sees members missing, and exten
 to produce them - which for ``causal_dml`` means fitting a regressor to a class target and
 registering the result as a canonical causal estimate, and for ``deep_learning`` means a run
 that either narrows to the regression labels silently or stops at planning after the earlier
-families have already been fitted. That is ml4t/agent-workspace#396, generalized once the same
+families have already been fitted. That is the causal_dml defect, generalized once the same
 shape turned up in the sequence family.
 
 ``linear`` and ``gbm`` are not the target: both have real classification branches, and the
@@ -86,7 +86,7 @@ def test_no_regression_only_family_on_a_classification_label(
     case_study: str, label: str, family: str
 ):
     if (case_study, label, family) in KNOWN_UNFIXED:
-        pytest.skip(f"{case_study}/{label} declares {family}: known unfixed instance of #396")
+        pytest.skip(f"{case_study}/{label} declares {family}: known unfixed instance")
     assert not _declares(case_study, label, family), (
         f"{case_study}/config/training/{label}.yaml declares `{family}` on a classification "
         f"label, and {REGRESSION_ONLY_FAMILIES[family]}"

@@ -1,6 +1,6 @@
 """The interval the label predicts is the interval the strategy holds, and both are VWAP.
 
-ml4t/agent-workspace#187: the labels were built as `mid_close[t+15] / mid_close[t+1]` on the
+The labels were built as `mid_close[t+15] / mid_close[t+1]` on the
 minute grid while the backtest filled on a fifteen-minute clock and held `[t+15, t+30]`. The two
 intervals shared a single instant. What hid it for months is that both were fifteen minutes long
 and nothing printed distinguished them, so this pins the arithmetic rather than the description.

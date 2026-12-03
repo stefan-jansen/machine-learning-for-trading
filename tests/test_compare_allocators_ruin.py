@@ -1,6 +1,6 @@
 """``compare_allocators`` counts the bankrupt runs instead of dropping them.
 
-ml4t/agent-workspace#920, item 2. Measured on `us_firm_characteristics`: five of
+Measured on `us_firm_characteristics`: five of
 twenty-four allocation runs had crossed zero equity, and the table averaged them in
 with the rest, reporting `avg_max_dd` of -5.74 and -8.15 where every solvent member
 was between -0.10 and -0.41. The engine now stops those paths and registers no

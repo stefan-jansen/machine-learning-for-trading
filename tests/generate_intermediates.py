@@ -326,8 +326,7 @@ def main():
             # `features/` and `labels/`, so any training run in the registry pinning an
             # older vintage describes a population this fixture no longer holds - and the
             # vintage guard refuses to let the stage about to run join it, which is what
-            # stopped `06_linear` for sp500_options and us_equities_panel on 2026-09-07
-            # (ml4t/agent-workspace#1082).
+            # stopped `06_linear` for sp500_options and us_equities_panel on 2026-09-07.
             if not pruned and registers_training_runs(notebook):
                 pruned = True
                 summary = prune_stale_training_runs(output_dir / cs)
@@ -417,7 +416,7 @@ def main():
     # model stages declare the population and the backtest stages are numbers 14 and up,
     # so `--through-stage 8` cannot avoid leaving one; what it can do is say so, rather
     # than let the next CI run be the thing that reports it fifteen minutes after the
-    # fixture was committed (ml4t/agent-workspace#1086).
+    # fixture was committed.
     # Only the ones this run added. Eight of the nine committed fixtures already ship a
     # population in that state, so listing all of them on every run would be noise; a
     # run creating one is the event that landed test-data 4db8572f.

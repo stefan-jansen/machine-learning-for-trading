@@ -8,18 +8,17 @@ digests two ways - and the two are simply unequal, with nothing saying why.
 
 That reaches a consumer. `sp500_options/11_model_analysis` groups predictions by
 `expected_key_digest` to decide which checkpoints were scored on identical rows and are
-therefore comparable. When #1065 was filed, grouping each registry by the stored digest against
+therefore comparable. When the gap was found, grouping each registry by the stored digest against
 one uniform rendering split one set in sp500_options, one in us_firm_characteristics and two in
 cme_futures, and nothing raised: the guard on each group only rejects members that disagree on
 `n_expected`, `n_actual` or `n_folds`, and the split halves agree on all three.
 
-Measured again 2026-09-07, after the re-run sweep #1065 anticipated: 4,303 of 4,469 coverage
+Measured again 2026-09-07, after the anticipated re-run sweep: 4,303 of 4,469 coverage
 rows now reproduce under the current rendering and 166 under the legacy one - and the 166 are
-all `us_equities_panel`'s, exactly the residue #1065 named. **No registry carries a mix any
+all `us_equities_panel`'s, exactly the predicted residue. **No registry carries a mix any
 more**, so the splits are gone and nothing here refuses a fleet that exists today. What is
 fixed is the mechanism: the next rendering change arrives as an error naming its cause.
 
-ml4t/agent-workspace#1065.
 """
 
 from __future__ import annotations

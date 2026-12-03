@@ -9,7 +9,7 @@ reproducible one.
 **The scope this walks is printed, and that is not decoration.** An earlier run of an
 uncommitted version of this audit reported ``crypto_perps_funding/financial`` as missing
 for 144 fits while the file sat at the canonical path under its registered hash, untouched
-for two months (ml4t/agent-workspace#1176). A case study's ``features/`` is a symlink into
+for two months. A case study's ``features/`` is a symlink into
 the artifacts root in every checkout that has one, so an audit run from a throwaway
 worktree - or one that does not resolve the link - hashes a different tree than the fits
 read and reports absence with full confidence. Every path below is resolved and printed,
