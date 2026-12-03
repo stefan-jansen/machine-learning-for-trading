@@ -92,6 +92,30 @@ MPLBACKEND=Agg PLOTLY_RENDERER=json uv run python 15_causal_estimation/<notebook
 
 **Key libraries**: `econml`, `dowhy`, `tfcausalimpact`, `tigramite`, `causal-learn`, `lightgbm`, and `ml4t-diagnostic` for HAC inference and refutation utilities.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Causality, Confounding, and Why Good Signals Can Be Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+
+**Intermediate**
+
+- [Backdoor Adjustment and Control Selection in Causal DAGs](https://ml4trading.io/primer/backdoor-adjustment-and-control-selection-in-causal-dags/)
+- [Interference, Spillovers, and SUTVA Violations in Financial Markets](https://ml4trading.io/primer/interference-spillovers-and-sutva-violations-in-financial-markets/)
+- [Potential Outcomes and the Rubin Causal Model](https://ml4trading.io/primer/potential-outcomes-and-the-rubin-causal-model/)
+- [What the BSTS Counterfactual Actually Learns](https://ml4trading.io/primer/what-the-bsts-counterfactual-actually-learns/)
+
+**Advanced**
+
+- [Bayesian Inference and MCMC for Time Series](https://ml4trading.io/primer/bayesian-inference-and-mcmc-for-time-series/)
+- [Sensitivity Analysis, Placebos, and Negative Controls in Observational Finance](https://ml4trading.io/primer/sensitivity-analysis-placebos-and-negative-controls-in-observational-finance/)
+- [Why Orthogonalization Works: The Mechanism Behind Double Machine Learning](https://ml4trading.io/primer/why-orthogonalization-works-the-mechanism-behind-double-machine-learning/)
+
+<!-- primers end -->
+
 ## References
 
 - **Aapo Hyvärinen et al.** (2010). [Estimation of a Structural Vector Autoregression Model Using Non-Gaussianity](https://www.jmlr.org/papers/v11/hyvarinen10a.html). *Journal of Machine Learning Research*.

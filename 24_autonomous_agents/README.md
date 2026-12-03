@@ -103,6 +103,18 @@ uv run python 24_autonomous_agents/<notebook>.py
 uv run python scripts/verify_ch24_notebooks.py
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Intermediate**
+
+- [Proper Scoring Rules](https://ml4trading.io/primer/proper-scoring-rules/)
+- [Proper Scoring Rules for Financial Event Forecasts](https://ml4trading.io/primer/proper-scoring-rules-for-financial-event-forecasts/)
+
+<!-- primers end -->
+
 ## References
 
 - **Irene Aldridge et al.** (2025). [Agentic Artificial Intelligence in Finance: A Comprehensive Survey](https://doi.org/10.2139/ssrn.5803628).

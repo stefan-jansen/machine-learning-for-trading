@@ -87,6 +87,23 @@ Do not set `MPLBACKEND=Agg` or `PLOTLY_RENDERER=json` when executing these noteb
 
 **Key external libraries**: Feast (>= 0.40) for the §26.6 live integration, MLflow (3.x) for experiment tracking, SciPy for the Kolmogorov-Smirnov test, and the `ml4t-data` and `ml4t-diagnostic` libraries for loaders, metrics and the case-study registry interface.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Hypothesis Testing and P-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/)
+
+**Intermediate**
+
+- [Champion-Challenger Evaluation and Shadow Mode in Trading Systems](https://ml4trading.io/primer/champion-challenger-evaluation-and-shadow-mode-in-trading-systems/)
+- [Drift Detection and Trigger Design](https://ml4trading.io/primer/drift-detection-and-trigger-design/)
+- [Training-Serving Skew, Point-in-Time Joins, and Feature Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+
+<!-- primers end -->
+
 ## References
 
 - Bailey, David H., and Marcos López de Prado. 2014. ["The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality."](https://doi.org/10.2139/ssrn.2460551) SSRN.

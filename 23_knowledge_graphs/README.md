@@ -114,6 +114,21 @@ pipelines uses Qwen2.5-7B via a vLLM-compatible endpoint.
 - `edgartools` — SEC EDGAR filings ingestion
 - `sentence-transformers` — embedding baseline for the RAG comparison
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Intermediate**
+
+- [Graph Centrality as a Structural Risk Signal](https://ml4trading.io/primer/graph-centrality-as-a-structural-risk-signal/)
+
+**Advanced**
+
+- [Statistical Financial Networks and Filtered Correlation Graphs](https://ml4trading.io/primer/statistical-financial-networks-and-filtered-correlation-graphs/)
+
+<!-- primers end -->
+
 ## References
 
 - **Abhinav Arun et al.** (2025). [FinReflectKG -- MultiHop: Financial QA Benchmark for Reasoning with Knowledge Graph Evidence](https://doi.org/10.48550/arXiv.2510.02906).

@@ -119,6 +119,34 @@ uv run pytest tests/test_chapter_notebooks.py -v -k "13_dl_time_series"
 > `dl_nlinear.py`, `dl_tsmixer.py`, `dl_tcn.py`, `dl_patchtst.py`) to have populated it.
 > A case study without eligible runs shows up as a blank row rather than as a failure.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [ACF and PACF Interpretation](https://ml4trading.io/primer/acf-and-pacf-interpretation/)
+- [Stationarity and Unit Roots](https://ml4trading.io/primer/stationarity-and-unit-roots/)
+- [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/)
+- [Training Neural Networks](https://ml4trading.io/primer/training-neural-networks/)
+- [Walk-Forward Validation for Time Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/)
+
+**Intermediate**
+
+- [Bayesian Hyperparameter Optimization Under Temporal Dependence](https://ml4trading.io/primer/bayesian-hyperparameter-optimization-under-temporal-dependence/)
+- [Fourier Transform Foundations](https://ml4trading.io/primer/fourier-transform-foundations/)
+- [Loss Functions, Error Metrics, and What They Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/)
+- [State Space Models from Kalman Intuition to Mamba](https://ml4trading.io/primer/state-space-models-from-kalman-intuition-to-mamba/)
+- [Uncertainty Estimation and Calibration for Deep Time-Series Models](https://ml4trading.io/primer/uncertainty-estimation-and-calibration-for-deep-time-series-models/)
+
+**Advanced**
+
+- [Conformal Prediction in Finance: Coverage, Exchangeability, and Drift](https://ml4trading.io/primer/conformal-prediction-in-finance-coverage-exchangeability-and-drift/)
+- [Uncertainty as a Feature](https://ml4trading.io/primer/uncertainty-as-a-feature/)
+
+<!-- primers end -->
+
 ## References
 
 - **Abdul Fatir Ansari et al.** (2025). [Chronos-2: From Univariate to Universal Forecasting](https://arxiv.org/abs/2510.15821).

@@ -171,6 +171,39 @@ trade analytics; `ml4t-diagnostic` for portfolio statistics, Sharpe inference, t
 Ratio, the Rademacher bound and the reporting figures; `vectorbt` for the vectorized comparison; and
 `polars`, `numpy` and `plotly` throughout.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Hypothesis Testing and P-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/)
+- [Multiple Testing and the Researcher’s Trap](https://ml4trading.io/primer/multiple-testing-and-the-researchers-trap/)
+- [Sharpe Ratio: Definition, Annualization, and Estimation Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+- [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/)
+- [Trading Costs: Spread, Slippage, and Market Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/)
+
+**Intermediate**
+
+- [Block Bootstrap and Permutation Testing for Dependent Data](https://ml4trading.io/primer/block-bootstrap-and-permutation-testing-for-dependent-data/)
+- [From Information Coefficient to Information Ratio](https://ml4trading.io/primer/from-information-coefficient-to-information-ratio/)
+- [Holdout Decay and Failure-Mode Diagnosis](https://ml4trading.io/primer/holdout-decay-and-failure-mode-diagnosis/)
+- [Label Overlap: Why Your Sample Is Smaller Than You Think](https://ml4trading.io/primer/label-overlap-why-your-sample-is-smaller-than-you-think/)
+- [Multiple Testing in Factor Research: The Search Tax on Discovery](https://ml4trading.io/primer/multiple-testing-in-factor-research-the-search-tax-on-discovery/)
+- [Multiple Testing, Replication, and the Factor Zoo After the Replication Wars](https://ml4trading.io/primer/multiple-testing-replication-and-the-factor-zoo-after-the-replication-wars/)
+- [Selection Bias in Model Tuning: Why Your Best Validation Score Lies](https://ml4trading.io/primer/selection-bias-in-model-tuning-why-your-best-validation-score-lies/)
+- [Turnover as a Cost-Survival Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/)
+- [White's Reality Check and SPA Bootstrap Inference for Strategy Families](https://ml4trading.io/primer/whites-reality-check-and-spa-bootstrap-inference-for-strategy-families/)
+- [Why Identical Weights Can Mean Different Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+
+**Advanced**
+
+- [Deflated Sharpe Ratio and Search-Aware Backtest Inference](https://ml4trading.io/primer/deflated-sharpe-ratio-and-search-aware-backtest-inference/)
+- [Sharpe Ratio Under Autocorrelation and Non-Normal Returns](https://ml4trading.io/primer/sharpe-ratio-under-autocorrelation-and-non-normal-returns/)
+
+<!-- primers end -->
+
 ## References
 
 - **Andrew Ang and Geert Bekaert** (2002). [International Asset Allocation With Regime Shifts](https://doi.org/10.1093/rfs/15.4.1137). *Review of Financial Studies*.

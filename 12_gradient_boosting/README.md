@@ -70,6 +70,26 @@ uv run python 12_gradient_boosting/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "12_gradient_boosting"
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [The Bias-Variance Tradeoff](https://ml4trading.io/primer/the-bias-variance-tradeoff/)
+- [Walk-Forward Validation for Time Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/)
+
+**Intermediate**
+
+- [Bayesian Hyperparameter Optimization Under Temporal Dependence](https://ml4trading.io/primer/bayesian-hyperparameter-optimization-under-temporal-dependence/)
+- [Leakage-Safe Categorical Encoding for Financial ML](https://ml4trading.io/primer/leakage-safe-categorical-encoding-for-financial-ml/)
+- [Loss Functions, Error Metrics, and What They Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/)
+- [Regularization Geometry: How Ridge, LASSO, and Elastic Net Actually Work](https://ml4trading.io/primer/regularization-geometry-how-ridge-lasso-and-elastic-net-actually-work/)
+- [Selection Bias in Model Tuning: Why Your Best Validation Score Lies](https://ml4trading.io/primer/selection-bias-in-model-tuning-why-your-best-validation-score-lies/)
+
+<!-- primers end -->
+
 ## References
 
 - **David Holzmüller et al.** (2024). [Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data](https://doi.org/10.48550/arXiv.2407.04491).

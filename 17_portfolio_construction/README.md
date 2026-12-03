@@ -76,6 +76,43 @@ uv run python 17_portfolio_construction/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "17_portfolio_construction"
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Covariance Matrices, Estimation, and Why They Break](https://ml4trading.io/primer/covariance-matrices-estimation-and-why-they-break/)
+- [Eigenvalues, Eigenvectors, and the Geometry of Covariance](https://ml4trading.io/primer/eigenvalues-eigenvectors-and-the-geometry-of-covariance/)
+- [Sharpe Ratio: Definition, Annualization, and Estimation Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+- [The Bias-Variance Tradeoff](https://ml4trading.io/primer/the-bias-variance-tradeoff/)
+- [Trading Costs: Spread, Slippage, and Market Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/)
+- [Volatility: Realized, Implied, and Why It Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+
+**Intermediate**
+
+- [CAPM, APT, and Fama-French: From Beta to Multifactor Pricing](https://ml4trading.io/primer/capm-apt-and-fama-french-from-beta-to-multifactor-pricing/)
+- [Covariance Shrinkage for Portfolio Allocation](https://ml4trading.io/primer/covariance-shrinkage-for-portfolio-allocation/)
+- [Estimation Error and the Markowitz Curse](https://ml4trading.io/primer/estimation-error-and-the-markowitz-curse/)
+- [Interference, Spillovers, and SUTVA Violations in Financial Markets](https://ml4trading.io/primer/interference-spillovers-and-sutva-violations-in-financial-markets/)
+- [Kelly Criterion and Fractional Kelly for Multi-Asset Portfolios](https://ml4trading.io/primer/kelly-criterion-and-fractional-kelly-for-multi-asset-portfolios/)
+- [Portfolio Construction as the Translation Layer](https://ml4trading.io/primer/portfolio-construction-as-the-translation-layer/)
+- [Regularization Geometry: How Ridge, LASSO, and Elastic Net Actually Work](https://ml4trading.io/primer/regularization-geometry-how-ridge-lasso-and-elastic-net-actually-work/)
+
+**Advanced**
+
+- [Black-Litterman and Views-Based Allocation](https://ml4trading.io/primer/black-litterman-and-views-based-allocation/)
+- [Factor-Mimicking Portfolios](https://ml4trading.io/primer/factor-mimicking-portfolios/)
+- [Hedging Under Parameter Uncertainty](https://ml4trading.io/primer/hedging-under-parameter-uncertainty/)
+- [Hierarchical Risk Parity: Clustering, Quasi-Diagonalization, and Recursive Bisection](https://ml4trading.io/primer/hierarchical-risk-parity-clustering-quasi-diagonalization-and-recursive-bisection/)
+- [Random Matrix Theory for PCA in Finance](https://ml4trading.io/primer/random-matrix-theory-for-pca-in-finance/)
+- [Risk Contribution, Risk Parity, and Why Capital Weights Mislead](https://ml4trading.io/primer/risk-contribution-risk-parity-and-why-capital-weights-mislead/)
+- [Sharpe Ratio Under Autocorrelation and Non-Normal Returns](https://ml4trading.io/primer/sharpe-ratio-under-autocorrelation-and-non-normal-returns/)
+- [Statistical Financial Networks and Filtered Correlation Graphs](https://ml4trading.io/primer/statistical-financial-networks-and-filtered-correlation-graphs/)
+
+<!-- primers end -->
+
 ## References
 
 - **Adir Saly-Kaufmann et al.** (2026). [Deep Learning for Financial Time Series: A Large-Scale Benchmark of Risk-Adjusted Performance](https://doi.org/10.48550/arXiv.2603.01820).

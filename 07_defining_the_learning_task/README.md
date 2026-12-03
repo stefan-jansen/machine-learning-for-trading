@@ -72,6 +72,37 @@ uv run pytest tests/test_chapter_notebooks.py -v -k "07_defining_the_learning_ta
 > Memory: `02_preprocessing_pipeline` peaks at ~12 GB RSS; recommend ≥24 GB system RAM.
 > Runtime: `08_causal_sanity_checks` takes ~6 minutes (200-permutation null across multiple features and horizons).
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Causality, Confounding, and Why Good Signals Can Be Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+- [Hypothesis Testing and P-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/)
+- [Momentum and Mean Reversion](https://ml4trading.io/primer/momentum-and-mean-reversion/)
+- [Multiple Testing and the Researcher’s Trap](https://ml4trading.io/primer/multiple-testing-and-the-researchers-trap/)
+- [Point-in-Time Data and Decision-Time Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+- [Simple Returns vs Log Returns](https://ml4trading.io/primer/simple-returns-vs-log-returns/)
+- [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/)
+- [Trading Costs: Spread, Slippage, and Market Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/)
+- [Volatility: Realized, Implied, and Why It Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+- [Walk-Forward Validation for Time Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/)
+
+**Intermediate**
+
+- [Block Bootstrap and Permutation Testing for Dependent Data](https://ml4trading.io/primer/block-bootstrap-and-permutation-testing-for-dependent-data/)
+- [Coverage-Aware Evaluation and Event-Time Alignment for Text Signals](https://ml4trading.io/primer/coverage-aware-evaluation-and-event-time-alignment-for-text-signals/)
+- [From Information Coefficient to Information Ratio](https://ml4trading.io/primer/from-information-coefficient-to-information-ratio/)
+- [HAC Standard Errors and Robust Inference](https://ml4trading.io/primer/hac-standard-errors-and-robust-inference/)
+- [Label Overlap: Why Your Sample Is Smaller Than You Think](https://ml4trading.io/primer/label-overlap-why-your-sample-is-smaller-than-you-think/)
+- [Multiple Testing in Factor Research: The Search Tax on Discovery](https://ml4trading.io/primer/multiple-testing-in-factor-research-the-search-tax-on-discovery/)
+- [Multiple Testing, Replication, and the Factor Zoo After the Replication Wars](https://ml4trading.io/primer/multiple-testing-replication-and-the-factor-zoo-after-the-replication-wars/)
+- [Reading the Information Coefficient: Stability, ICIR, and Horizon Decay](https://ml4trading.io/primer/reading-the-information-coefficient-stability-icir-and-horizon-decay/)
+
+<!-- primers end -->
+
 ## References
 
 - [A Simple Sequentially Rejective Multiple Test Procedure on JSTOR](https://www.jstor.org/stable/4615733?seq=1).

@@ -60,6 +60,35 @@ Upstream: every case study under `case_studies/` must have a populated `run_log/
 
 Downstream: none. Ch20 is the synthesis end of the pipeline.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Multiple Testing and the Researcher’s Trap](https://ml4trading.io/primer/multiple-testing-and-the-researchers-trap/)
+- [Sharpe Ratio: Definition, Annualization, and Estimation Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+- [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/)
+
+**Intermediate**
+
+- [From Information Coefficient to Information Ratio](https://ml4trading.io/primer/from-information-coefficient-to-information-ratio/)
+- [Holdout Decay and Failure-Mode Diagnosis](https://ml4trading.io/primer/holdout-decay-and-failure-mode-diagnosis/)
+- [Implementation Shortfall and Transaction Cost Analysis](https://ml4trading.io/primer/implementation-shortfall-and-transaction-cost-analysis/)
+- [Instrument-Appropriate Transaction Cost Models](https://ml4trading.io/primer/instrument-appropriate-transaction-cost-models/)
+- [Loss Functions, Error Metrics, and What They Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/)
+- [Multiple Testing in Factor Research: The Search Tax on Discovery](https://ml4trading.io/primer/multiple-testing-in-factor-research-the-search-tax-on-discovery/)
+- [Portfolio Construction as the Translation Layer](https://ml4trading.io/primer/portfolio-construction-as-the-translation-layer/)
+- [Reading the Information Coefficient: Stability, ICIR, and Horizon Decay](https://ml4trading.io/primer/reading-the-information-coefficient-stability-icir-and-horizon-decay/)
+- [White's Reality Check and SPA Bootstrap Inference for Strategy Families](https://ml4trading.io/primer/whites-reality-check-and-spa-bootstrap-inference-for-strategy-families/)
+
+**Advanced**
+
+- [Square-Root Market Impact and Participation-Based Cost Models](https://ml4trading.io/primer/square-root-market-impact-and-participation-based-cost-models/)
+
+<!-- primers end -->
+
 ## References
 
 - **Avramov, Cheng, and Metzker** (2020). [Machine Learning vs. Economic Restrictions](https://doi.org/10.2139/ssrn.3450322).

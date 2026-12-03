@@ -90,6 +90,51 @@ uv run pytest tests/test_chapter_notebooks.py -v -k "09_model_based_features"
 >     python 09_model_based_features/06_path_signatures.py
 > ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [ACF and PACF Interpretation](https://ml4trading.io/primer/acf-and-pacf-interpretation/)
+- [Bayes' Theorem and Posterior Distributions](https://ml4trading.io/primer/bayes-theorem-and-posterior-distributions/)
+- [Hypothesis Testing and P-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/)
+- [Markov Chains and the Markov Property](https://ml4trading.io/primer/markov-chains-and-the-markov-property/)
+- [Point-in-Time Data and Decision-Time Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+- [Stationarity and Unit Roots](https://ml4trading.io/primer/stationarity-and-unit-roots/)
+- [Stylized Facts of Financial Time Series for Simulation and Validation](https://ml4trading.io/primer/stylized-facts-of-financial-time-series-for-simulation-and-validation/)
+- [Volatility: Realized, Implied, and Why It Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+- [Walk-Forward Validation for Time Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/)
+
+**Intermediate**
+
+- [Autoregressive, Moving-Average, and ARIMA Foundations for Feature Engineering](https://ml4trading.io/primer/autoregressive-moving-average-and-arima-foundations-for-feature-engineering/)
+- [Block Bootstrap and Permutation Testing for Dependent Data](https://ml4trading.io/primer/block-bootstrap-and-permutation-testing-for-dependent-data/)
+- [Bootstrap Methods for Dependent Financial Time Series](https://ml4trading.io/primer/bootstrap-methods-for-dependent-financial-time-series/)
+- [Cointegration](https://ml4trading.io/primer/cointegration/)
+- [Fourier Transform Foundations](https://ml4trading.io/primer/fourier-transform-foundations/)
+- [HAC Standard Errors and Robust Inference](https://ml4trading.io/primer/hac-standard-errors-and-robust-inference/)
+- [Microstructure Noise and Bid-Ask Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/)
+- [Range-Based Volatility Estimators from OHLC Data](https://ml4trading.io/primer/range-based-volatility-estimators-from-ohlc-data/)
+- [State Space Models from Kalman Intuition to Mamba](https://ml4trading.io/primer/state-space-models-from-kalman-intuition-to-mamba/)
+- [Stationarity Tests: ADF, KPSS, and Rolling Stability Signals](https://ml4trading.io/primer/stationarity-tests-adf-kpss-and-rolling-stability-signals/)
+- [Structural Break Diagnostics and Time-Since-Break Features](https://ml4trading.io/primer/structural-break-diagnostics-and-time-since-break-features/)
+- [Volatility Forecasting Mechanics for Risk Control](https://ml4trading.io/primer/volatility-forecasting-mechanics-for-risk-control/)
+- [Volatility Models as Feature Extractors: GARCH, EGARCH, and HAR](https://ml4trading.io/primer/volatility-models-as-feature-extractors-garch-egarch-and-har/)
+
+**Advanced**
+
+- [Bayesian Inference and MCMC for Time Series](https://ml4trading.io/primer/bayesian-inference-and-mcmc-for-time-series/)
+- [Fractional Differencing: Keeping Memory Without Keeping the Unit Root](https://ml4trading.io/primer/fractional-differencing-keeping-memory-without-keeping-the-unit-root/)
+- [Path Signatures and Log-Signatures for Financial Sequences](https://ml4trading.io/primer/path-signatures-and-log-signatures-for-financial-sequences/)
+- [Regime Models for Feature Engineering: HMMs, Markov Switching, and Distributional Clustering](https://ml4trading.io/primer/regime-models-for-feature-engineering-hmms-markov-switching-and-distributional-clustering/)
+- [State-Space Models and Kalman Filtering for Feature Engineering](https://ml4trading.io/primer/state-space-models-and-kalman-filtering-for-feature-engineering/)
+- [Uncertainty as a Feature](https://ml4trading.io/primer/uncertainty-as-a-feature/)
+- [Wavelets for Multi-Scale Diagnostics and Causal Feature Design](https://ml4trading.io/primer/wavelets-for-multi-scale-diagnostics-and-causal-feature-design/)
+
+<!-- primers end -->
+
 ## References
 
 - (2025). [rlabbe/Kalman-and-Bayesian-Filters-in-Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python).

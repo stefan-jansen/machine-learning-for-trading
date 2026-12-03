@@ -127,6 +127,18 @@ Key libraries:
 - `ib_async`: Interactive Brokers connection
 - `python-okx`: OKX exchange SDK (used by notebook 09)
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Intermediate**
+
+- [Champion-Challenger Evaluation and Shadow Mode in Trading Systems](https://ml4trading.io/primer/champion-challenger-evaluation-and-shadow-mode-in-trading-systems/)
+- [Training-Serving Skew, Point-in-Time Joins, and Feature Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+
+<!-- primers end -->
+
 ## References
 
 - **Robert Almgren and Neil Chriss** (2001). [Optimal execution of portfolio transactions](https://doi.org/10.21314/jor.2001.041). *The Journal of Risk*.
