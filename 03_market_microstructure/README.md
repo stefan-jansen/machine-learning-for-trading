@@ -86,6 +86,19 @@ Most notebooks complete in under a minute. The only long-running notebook is the
 
 - `01_itch_parser` — ~22 min wall-clock, ~8 GB peak RSS (single-pass parse of one 423 M-message trading day)
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Intermediate**
+
+- [Limit Order Book Mechanics and Queue Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/)
+- [Microstructure Noise and Bid-Ask Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/)
+- [Trade Signing and the Lee-Ready Algorithm](https://ml4trading.io/primer/trade-signing-and-the-lee-ready-algorithm/)
+
+<!-- primers end -->
+
 ## References
 
 - **Albert S. Kyle** (1985). [Continuous Auctions and Insider Trading](https://doi.org/10.2307/1913210). *Econometrica*.

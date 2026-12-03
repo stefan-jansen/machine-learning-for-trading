@@ -80,6 +80,25 @@ uv run pytest tests/test_chapter_notebooks.py -v -k "05_synthetic_data"
 > docker compose --profile py312 run --rm py312 python 05_synthetic_data/03_sigcwgan_signatures.py
 > ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [ACF and PACF Interpretation](https://ml4trading.io/primer/acf-and-pacf-interpretation/)
+- [Bayes' Theorem and Posterior Distributions](https://ml4trading.io/primer/bayes-theorem-and-posterior-distributions/)
+- [Causality, Confounding, and Why Good Signals Can Be Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+- [Stylized Facts of Financial Time Series for Simulation and Validation](https://ml4trading.io/primer/stylized-facts-of-financial-time-series-for-simulation-and-validation/)
+
+**Intermediate**
+
+- [Bootstrap Methods for Dependent Financial Time Series](https://ml4trading.io/primer/bootstrap-methods-for-dependent-financial-time-series/)
+- [Tail-Risk Estimation Under Finite Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/)
+
+<!-- primers end -->
+
 ## References
 
 - **Martín Abadi et al.** (2016). [Deep Learning with Differential Privacy](https://doi.org/10.1145/2976749.2978318).

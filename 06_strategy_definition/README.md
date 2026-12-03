@@ -59,6 +59,18 @@ uv run python 06_strategy_definition/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "06_strategy_definition"
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Point-in-Time Data and Decision-Time Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+- [Walk-Forward Validation for Time Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/)
+
+<!-- primers end -->
+
 ## References
 
 - **Brian Hurst et al.** A Century of Evidence on Trend-Following Investing.

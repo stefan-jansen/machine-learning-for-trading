@@ -85,6 +85,29 @@ uv run python 18_transaction_costs/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "18_transaction_costs"
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Trading Costs: Spread, Slippage, and Market Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/)
+
+**Intermediate**
+
+- [Implementation Shortfall and Transaction Cost Analysis](https://ml4trading.io/primer/implementation-shortfall-and-transaction-cost-analysis/)
+- [Instrument-Appropriate Transaction Cost Models](https://ml4trading.io/primer/instrument-appropriate-transaction-cost-models/)
+- [Turnover as a Cost-Survival Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/)
+
+**Advanced**
+
+- [Almgren-Chriss Optimal Execution](https://ml4trading.io/primer/almgren-chriss-optimal-execution/)
+- [Inelastic Markets and Flow-Driven Prices](https://ml4trading.io/primer/inelastic-markets-and-flow-driven-prices/)
+- [Square-Root Market Impact and Participation-Based Cost Models](https://ml4trading.io/primer/square-root-market-impact-and-participation-based-cost-models/)
+
+<!-- primers end -->
+
 ## References
 
 - **Albert S. Kyle** (1985). [Continuous Auctions and Insider Trading](https://doi.org/10.2307/1913210). *Econometrica*.

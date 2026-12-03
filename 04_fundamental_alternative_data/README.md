@@ -86,6 +86,24 @@ identification headers:
 Every Chapter 4 notebook completes in well under a minute with peak
 memory under 3 GB; none needs a long-running or high-memory callout.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Point-in-Time Data and Decision-Time Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+
+**Intermediate**
+
+- [Bitemporal Data Models and As-of Queries](https://ml4trading.io/primer/bitemporal-data-models-and-as-of-queries/)
+- [Point-in-Time Feature Construction and Data Vintages](https://ml4trading.io/primer/point-in-time-feature-construction-and-data-vintages/)
+- [Time-Valid Security Masters and Identifier Histories](https://ml4trading.io/primer/time-valid-security-masters-and-identifier-histories/)
+- [XBRL Fundamentals in Practice](https://ml4trading.io/primer/xbrl-fundamentals-in-practice/)
+
+<!-- primers end -->
+
 ## References
 
 - **Carol Alexander and Michael Dakos** (2019). [A Critical Investigation of Cryptocurrency Data and Analysis](https://doi.org/10.2139/ssrn.3382828).

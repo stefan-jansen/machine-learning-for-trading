@@ -111,6 +111,37 @@ uv run python 11_ml_pipeline/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "11_ml_pipeline"
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Hypothesis Testing and P-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/)
+- [The Bias-Variance Tradeoff](https://ml4trading.io/primer/the-bias-variance-tradeoff/)
+- [Walk-Forward Validation for Time Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/)
+
+**Intermediate**
+
+- [Bayesian Hyperparameter Optimization Under Temporal Dependence](https://ml4trading.io/primer/bayesian-hyperparameter-optimization-under-temporal-dependence/)
+- [Classical Statistical Tests as Linear Models](https://ml4trading.io/primer/classical-statistical-tests-as-linear-models/)
+- [Estimation Error and the Markowitz Curse](https://ml4trading.io/primer/estimation-error-and-the-markowitz-curse/)
+- [Label Overlap: Why Your Sample Is Smaller Than You Think](https://ml4trading.io/primer/label-overlap-why-your-sample-is-smaller-than-you-think/)
+- [Loss Functions, Error Metrics, and What They Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/)
+- [Proper Scoring Rules](https://ml4trading.io/primer/proper-scoring-rules/)
+- [Proper Scoring Rules for Financial Event Forecasts](https://ml4trading.io/primer/proper-scoring-rules-for-financial-event-forecasts/)
+- [Regularization Geometry: How Ridge, LASSO, and Elastic Net Actually Work](https://ml4trading.io/primer/regularization-geometry-how-ridge-lasso-and-elastic-net-actually-work/)
+- [Selection Bias in Model Tuning: Why Your Best Validation Score Lies](https://ml4trading.io/primer/selection-bias-in-model-tuning-why-your-best-validation-score-lies/)
+- [Uncertainty Estimation and Calibration for Deep Time-Series Models](https://ml4trading.io/primer/uncertainty-estimation-and-calibration-for-deep-time-series-models/)
+
+**Advanced**
+
+- [Conformal Prediction in Finance: Coverage, Exchangeability, and Drift](https://ml4trading.io/primer/conformal-prediction-in-finance-coverage-exchangeability-and-drift/)
+- [Uncertainty as a Feature](https://ml4trading.io/primer/uncertainty-as-a-feature/)
+
+<!-- primers end -->
+
 ## References
 
 - **Alexandru Niculescu-Mizil and Rich Caruana** (2005). [Predicting good probabilities with supervised learning](https://doi.org/10.1145/1102351.1102430). *Association for Computing Machinery*.

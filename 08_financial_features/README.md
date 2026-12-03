@@ -62,6 +62,30 @@ uv run pytest tests/test_chapter_notebooks.py -v -k "08_financial_features"
 
 > Memory: `03_structural_cross_instrument_features` peaks at ~7.4 GB RSS scanning the AlgoSeek S&P-500 options surface — recommend ≥8 GB system RAM for §8.3.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Causality, Confounding, and Why Good Signals Can Be Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+- [Momentum and Mean Reversion](https://ml4trading.io/primer/momentum-and-mean-reversion/)
+- [Point-in-Time Data and Decision-Time Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+- [Simple Returns vs Log Returns](https://ml4trading.io/primer/simple-returns-vs-log-returns/)
+- [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/)
+- [Volatility: Realized, Implied, and Why It Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+
+**Intermediate**
+
+- [Carry, Basis, and Roll Yield Across Futures and Perpetuals](https://ml4trading.io/primer/carry-basis-and-roll-yield-across-futures-and-perpetuals/)
+- [Leakage-Safe Categorical Encoding for Financial ML](https://ml4trading.io/primer/leakage-safe-categorical-encoding-for-financial-ml/)
+- [Microstructure Noise and Bid-Ask Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/)
+- [Point-in-Time Feature Construction and Data Vintages](https://ml4trading.io/primer/point-in-time-feature-construction-and-data-vintages/)
+- [Range-Based Volatility Estimators from OHLC Data](https://ml4trading.io/primer/range-based-volatility-estimators-from-ohlc-data/)
+
+<!-- primers end -->
+
 ## References
 
 - **Albert S. Kyle** (1985). [Continuous Auctions and Insider Trading](https://doi.org/10.2307/1913210). *Econometrica*.

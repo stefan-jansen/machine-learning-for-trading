@@ -84,6 +84,31 @@ uv run python 19_risk_management/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "19_risk_management"
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Volatility: Realized, Implied, and Why It Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+
+**Intermediate**
+
+- [Bootstrap Methods for Dependent Financial Time Series](https://ml4trading.io/primer/bootstrap-methods-for-dependent-financial-time-series/)
+- [Drift Detection and Trigger Design](https://ml4trading.io/primer/drift-detection-and-trigger-design/)
+- [Forecast Evaluation with Noisy Volatility Proxies](https://ml4trading.io/primer/forecast-evaluation-with-noisy-volatility-proxies/)
+- [Kelly Criterion and Fractional Kelly for Multi-Asset Portfolios](https://ml4trading.io/primer/kelly-criterion-and-fractional-kelly-for-multi-asset-portfolios/)
+- [Range-Based Volatility Estimators from OHLC Data](https://ml4trading.io/primer/range-based-volatility-estimators-from-ohlc-data/)
+- [Stress Testing and Reverse Stress Testing for Systematic Portfolios](https://ml4trading.io/primer/stress-testing-and-reverse-stress-testing-for-systematic-portfolios/)
+- [Structural Break Diagnostics and Time-Since-Break Features](https://ml4trading.io/primer/structural-break-diagnostics-and-time-since-break-features/)
+- [Tail-Risk Estimation Under Finite Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/)
+- [Value-at-Risk, CVaR, and Expected Shortfall for Systematic Strategies](https://ml4trading.io/primer/value-at-risk-cvar-and-expected-shortfall-for-systematic-strategies/)
+- [Volatility Forecasting Mechanics for Risk Control](https://ml4trading.io/primer/volatility-forecasting-mechanics-for-risk-control/)
+- [Volatility Models as Feature Extractors: GARCH, EGARCH, and HAR](https://ml4trading.io/primer/volatility-models-as-feature-extractors-garch-egarch-and-har/)
+
+<!-- primers end -->
+
 ## References
 
 - **Aaron Brixton et al.** (2022). [A Changing Stock-Bond Correlation](https://www.aqr.com/Insights/Research/Journal-Article/A-Changing-Stock-Bond-Correlation). *AQR Alternative Thinking*.

@@ -83,6 +83,24 @@ docker compose --profile py312 run --rm py312 \
 >
 > `09_filing_text_signals`: ~7 min on GPU (FinBERT sentence-level scoring across S&P-500 MD&A filings, GPU recommended).
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Training Neural Networks](https://ml4trading.io/primer/training-neural-networks/)
+
+**Intermediate**
+
+- [Coverage-Aware Evaluation and Event-Time Alignment for Text Signals](https://ml4trading.io/primer/coverage-aware-evaluation-and-event-time-alignment-for-text-signals/)
+- [Domain Adaptation vs. Task Fine-Tuning in Financial NLP](https://ml4trading.io/primer/domain-adaptation-vs-task-fine-tuning-in-financial-nlp/)
+- [Self-Attention and Contextual Embeddings](https://ml4trading.io/primer/self-attention-and-contextual-embeddings/)
+- [When Long-Context Encoders Earn Their Keep](https://ml4trading.io/primer/when-long-context-encoders-earn-their-keep/)
+
+<!-- primers end -->
+
 ## References
 
 - **Allen Huang et al.** (2020). [FinBERT—A Deep Learning Approach to Extracting Textual Information](https://doi.org/10.2139/ssrn.3910214). *SSRN Electronic Journal*.

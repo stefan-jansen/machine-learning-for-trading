@@ -75,6 +75,29 @@ uv run python 21_rl_execution_hedging/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "21_rl_execution_hedging"
 ```
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Markov Chains and the Markov Property](https://ml4trading.io/primer/markov-chains-and-the-markov-property/)
+
+**Intermediate**
+
+- [MDPs and Bellman Equations](https://ml4trading.io/primer/mdps-and-bellman-equations/)
+- [Markov Decision Processes and Partial Observability](https://ml4trading.io/primer/markov-decision-processes-and-partial-observability/)
+- [Reward Shaping and Expected Utility Theory](https://ml4trading.io/primer/reward-shaping-and-expected-utility-theory/)
+- [Temporal-Difference Learning and Bellman Equations](https://ml4trading.io/primer/temporal-difference-learning-and-bellman-equations/)
+
+**Advanced**
+
+- [Distributional RL and Tail-Aware Action Selection](https://ml4trading.io/primer/distributional-rl-and-tail-aware-action-selection/)
+- [Policy Gradient Theorem and Actor-Critic Architectures](https://ml4trading.io/primer/policy-gradient-theorem-and-actor-critic-architectures/)
+
+<!-- primers end -->
+
 ## References
 
 - **Aaron J. Snoswell et al.** (2020). [Revisiting Maximum Entropy Inverse Reinforcement Learning: New Perspectives and Algorithms](https://doi.org/10.1109/SSCI47803.2020.9308391).

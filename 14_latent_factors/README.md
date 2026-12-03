@@ -135,6 +135,41 @@ uv run pytest tests/test_chapter_notebooks.py -v -k "14_latent_factors"
 > study with no registered latent-factor row is absent from the coverage map rather
 > than a failure.
 
+<!-- primers start -->
+## Background Primers
+
+The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
+
+**Foundational**
+
+- [Covariance Matrices, Estimation, and Why They Break](https://ml4trading.io/primer/covariance-matrices-estimation-and-why-they-break/)
+- [Eigenvalues, Eigenvectors, and the Geometry of Covariance](https://ml4trading.io/primer/eigenvalues-eigenvectors-and-the-geometry-of-covariance/)
+- [Hypothesis Testing and P-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/)
+- [Momentum and Mean Reversion](https://ml4trading.io/primer/momentum-and-mean-reversion/)
+- [Multiple Testing and the Researcher’s Trap](https://ml4trading.io/primer/multiple-testing-and-the-researchers-trap/)
+- [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/)
+- [Training Neural Networks](https://ml4trading.io/primer/training-neural-networks/)
+
+**Intermediate**
+
+- [CAPM, APT, and Fama-French: From Beta to Multifactor Pricing](https://ml4trading.io/primer/capm-apt-and-fama-french-from-beta-to-multifactor-pricing/)
+- [Classical Statistical Tests as Linear Models](https://ml4trading.io/primer/classical-statistical-tests-as-linear-models/)
+- [Covariance Shrinkage for Portfolio Allocation](https://ml4trading.io/primer/covariance-shrinkage-for-portfolio-allocation/)
+- [HAC Standard Errors and Robust Inference](https://ml4trading.io/primer/hac-standard-errors-and-robust-inference/)
+- [Multiple Testing, Replication, and the Factor Zoo After the Replication Wars](https://ml4trading.io/primer/multiple-testing-replication-and-the-factor-zoo-after-the-replication-wars/)
+- [Reading the Information Coefficient: Stability, ICIR, and Horizon Decay](https://ml4trading.io/primer/reading-the-information-coefficient-stability-icir-and-horizon-decay/)
+- [Stochastic Discount Factors, No-Arbitrage Moments, and HJ Distance](https://ml4trading.io/primer/stochastic-discount-factors-no-arbitrage-moments-and-hj-distance/)
+
+**Advanced**
+
+- [Conditional Factor Structure: Why Characteristics Predict Loadings](https://ml4trading.io/primer/conditional-factor-structure-why-characteristics-predict-loadings/)
+- [Factor-Mimicking Portfolios](https://ml4trading.io/primer/factor-mimicking-portfolios/)
+- [Inelastic Markets and Flow-Driven Prices](https://ml4trading.io/primer/inelastic-markets-and-flow-driven-prices/)
+- [Random Matrix Theory for PCA in Finance](https://ml4trading.io/primer/random-matrix-theory-for-pca-in-finance/)
+- [Why Variance Rank Is Not Pricing Rank: The Math Behind RP-PCA](https://ml4trading.io/primer/why-variance-rank-is-not-pricing-rank-the-math-behind-rp-pca/)
+
+<!-- primers end -->
+
 ## References
 
 - **Alexander Swade et al.** (2023). [Factor Zoo (.zip)](https://doi.org/10.2139/ssrn.4605976).
