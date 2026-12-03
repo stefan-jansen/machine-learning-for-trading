@@ -422,3 +422,95 @@ def test_hand_written_placement_tag_survives_a_refresh():
     assert "utm_content=readme_resources_primer" in out, (
         "the untagged link should still receive the path-derived default"
     )
+
+
+def _free(slug: str, title: str, start: str) -> dict:
+    return {"slug": slug, "title": title, "start_datetime": start, "duration_minutes": 60}
+
+
+def _free_props(items: list[dict]) -> dict:
+    return {
+        "courses": [],
+        "paid_workshop_courses": [],
+        "course_cohorts": [],
+        "free_items": {"items": items},
+    }
+
+
+def test_a_session_that_already_ran_is_advertised_for_its_recording():
+    """`collect` drops every past free item, so the README advertised none of them.
+
+    A past lesson page keeps taking registrations and sends the recording, which is
+    the signup route the README was throwing away: on 2026-12-02 the live payload
+    held two sessions that had run in the previous fortnight and the generated block
+    named neither.
+    """
+    props = _free_props(
+        [
+            _free("bb56cd", "Open-Source Tools for ML Trading Research", "2026-11-25T16:00:00Z"),
+            _free("71e502", "ML for Trading: From Data to AI Agents", "2026-12-23T16:00:00Z"),
+        ]
+    )
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    recent = offerings.recent_lessons(props, now)
+    assert [r["slug"] if "slug" in r else r["url"] for r in recent] == [
+        "https://maven.com/p/bb56cd"
+    ]
+    assert [lesson["title"] for lesson in offerings.collect(props, now)[0]] == [
+        "ML for Trading: From Data to AI Agents"
+    ]
+
+
+def test_an_old_session_is_not_advertised_and_the_newest_come_first():
+    """A session whose page sells a cohort that has since run is worse than silence."""
+    props = _free_props(
+        [
+            _free("aaaaaa", "Trading Research Workflow", "2026-01-05T16:00:00Z"),
+            _free("bbbbbb", "ML Trading Costs", "2026-11-04T16:00:00Z"),
+            _free("cccccc", "ML Trading Labels", "2026-11-18T16:00:00Z"),
+            _free("dddddd", "ML Trading Backtests", "2026-11-25T16:00:00Z"),
+            _free("eeeeee", "ML Trading Features", "2026-10-28T16:00:00Z"),
+        ]
+    )
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    recent = offerings.recent_lessons(props, now)
+    assert [r["url"].rsplit("/", 1)[-1] for r in recent] == ["dddddd", "cccccc", "bbbbbb"]
+    assert all("aaaaaa" not in r["url"] for r in recent), "a January session is stale copy"
+
+
+def test_the_lesson_series_is_excluded_from_the_recordings_line():
+    """`RESEARCH_SERIES_ID` is the series landing page, not a session with a recording."""
+    props = _free_props(
+        [_free(offerings.RESEARCH_SERIES_ID, "Build a Research Agent", "2026-11-20T16:00:00Z")]
+    )
+    assert offerings.recent_lessons(props, datetime(2026, 12, 2, tzinfo=UTC)) == []
+
+
+def test_a_recording_renders_with_its_date_alone_and_its_own_placement_tag():
+    """A past session's clock time says nothing, and a recording click is not a signup.
+
+    The placement tag has to differ from the live-session one, or the two kinds of
+    click land in the same `utm_content` bucket and neither can be read.
+    """
+    props = _free_props([_free("bb56cd", "ML Trading Research Tools", "2026-11-25T16:00:00Z")])
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    rendered = offerings.render_all([], [], [], offerings.recent_lessons(props, now))
+
+    assert "**Recent sessions**" in rendered
+    assert "(Nov 25)" in rendered
+    assert "11:00 AM ET" not in rendered
+    assert "utm_content=readme_recording_bb56cd" in rendered
+
+
+def test_a_theme_with_only_a_recording_still_renders_its_heading():
+    """The group filter dropped a theme whose only entry was a past session."""
+    props = _free_props([_free("bb56cd", "ML Trading Research Tools", "2026-11-25T16:00:00Z")])
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    rendered = offerings.render_all([], [], [], offerings.recent_lessons(props, now))
+
+    assert "### Machine Learning for Trading" in rendered
+    assert "Nothing is on the calendar" not in rendered
