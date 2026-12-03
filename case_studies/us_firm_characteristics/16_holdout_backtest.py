@@ -77,7 +77,9 @@ from case_studies.utils.conformal import (
     ensure_conformal_calibration_identity,
     holdout_conformal_embargo_steps,
 )
+from case_studies.utils.notebook_contracts import require_bool_parameter
 from case_studies.utils.registry import backtest_run_status, read_predictions
+from case_studies.utils.registry.maintenance import delete_backtest
 from case_studies.utils.strategy_analysis import resolve_solvent_carrier
 from utils.paths import get_case_study_dir
 
@@ -113,14 +115,13 @@ def _delete_holdout_backtest(case_dir, backtest_hash):
     Same rule as `15_holdout_predictions`' replacement of a superseded generation: a
     holdout result that has been observed and then left readable beside its replacement is
     still a number someone can quote.
+
+    The cascade is `delete_backtest`, which derives the referencing tables from the schema and
+    removes the backtest's artifact directory.
     """
-    with sqlite3.connect(str(case_dir / "run_log" / "registry.db")) as conn:
-        conn.execute(
-            "DELETE FROM backtest_paired_metrics WHERE challenger_hash = ? OR benchmark_hash = ?",
-            (backtest_hash, backtest_hash),
-        )
-        conn.execute("DELETE FROM backtest_metrics WHERE backtest_hash = ?", (backtest_hash,))
-        conn.execute("DELETE FROM backtest_runs WHERE backtest_hash = ?", (backtest_hash,))
+    deleted = delete_backtest(case_dir / "run_log" / "registry.db", backtest_hash)
+    for table, n in sorted(deleted.items()):
+        print(f"  deleted {n:>3} from {table}")
 
 
 # %% [markdown]
@@ -346,6 +347,7 @@ superseded_backtests = sorted(
     }
     - {prospective_hash}
 )
+require_bool_parameter("REPLACE_HOLDOUT", REPLACE_HOLDOUT)
 if superseded_backtests and not REPLACE_HOLDOUT:
     raise RuntimeError(
         "the holdout window already carries a backtest of a different configuration: "

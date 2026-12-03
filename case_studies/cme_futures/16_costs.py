@@ -102,7 +102,7 @@ from case_studies.cme_futures.research_workflow import (
     run_official_backtest_requests,
     strategy_request_frame,
 )
-from case_studies.research.population import supersedes_for_run
+from case_studies.research.population import SUPERSEDES_LIVE, supersedes_for_run
 from case_studies.utils.strategy_analysis import resolve_solvent_carrier
 from case_studies.utils.sweep_config import get_cost_grid_bps
 
@@ -115,10 +115,11 @@ PREVIEW_LABELS: list[str] = []
 # which generation it retires. Anything upstream that changes a backtest identity moves them - a
 # corrected label, a changed accounting field, a re-run after a registry reset - and
 # `OfficialPopulation.create` refuses to write a different member list under a name that already
-# exists. Declared as a literal so that running the committed notebook as it stands recomputes
-# the population on record. Empty for a first snapshot.
+# exists. `"live"` names the generation in force when the run starts, so the committed value
+# does not go stale when a run publishes; on a fresh checkout there is no generation, nothing
+# is offered, and the run writes the first snapshot.
 COST_POPULATION = "cme_futures-cost-validation-v1"
-SUPERSEDES_COST_POPULATION: str = ""
+SUPERSEDES_COST_POPULATION: str = SUPERSEDES_LIVE
 
 # %% [markdown]
 # ## Fixed inputs

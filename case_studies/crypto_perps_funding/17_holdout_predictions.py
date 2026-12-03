@@ -53,6 +53,7 @@ import polars as pl
 from case_studies.research import open_study
 from case_studies.research.holdout import build_holdout_training_spec
 from case_studies.research.models import reconstruct_locked_model_request
+from case_studies.utils.notebook_contracts import require_bool_parameter
 from case_studies.utils.registry import training_hash_from_spec
 from case_studies.utils.registry.maintenance import delete_prediction_generation
 from case_studies.utils.strategy_analysis import (
@@ -257,6 +258,7 @@ superseded = [
     for row in _registered_holdout_generations(CASE_DIR)
     if row["refitted"] and (row["training_hash"], row["checkpoint"]) != this_generation
 ]
+require_bool_parameter("REPLACE_HOLDOUT", REPLACE_HOLDOUT)
 if superseded and not REPLACE_HOLDOUT:
     raise RuntimeError(
         "the holdout window already carries a refit of a different configuration: "

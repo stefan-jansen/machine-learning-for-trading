@@ -71,7 +71,7 @@ from case_studies.cme_futures.research_workflow import (
     run_official_backtest_requests,
     strategy_request_frame,
 )
-from case_studies.research.population import supersedes_for_run
+from case_studies.research.population import SUPERSEDES_LIVE, supersedes_for_run
 from case_studies.utils.sweep_config import get_top_k_values_for
 
 # %% tags=["parameters"]
@@ -84,10 +84,11 @@ PREVIEW_MAX_PREDICTIONS = 0
 # say which generation it retires. Anything upstream that changes a backtest identity moves them:
 # a corrected label, a changed accounting field, or a re-run after a registry reset all produce a
 # different member list under the same name, and `OfficialPopulation.create` refuses to write it
-# without being told what it replaces. Declared here as a literal so that running the committed
-# notebook as it stands recomputes the population on record. Empty for a first snapshot.
+# without being told what it replaces. `"live"` names the generation in force when the run
+# starts, so the committed value does not go stale when a run publishes; on a fresh checkout
+# there is no generation, nothing is offered, and the run writes the first snapshot.
 BASELINE_POPULATION = "cme_futures-signal-validation-v1"
-SUPERSEDES_BASELINE_POPULATION: str = ""
+SUPERSEDES_BASELINE_POPULATION: str = SUPERSEDES_LIVE
 
 # The per-label candidate sets this notebook freezes are immutable under their names too, and
 # for the same reason as the population above: `CandidateSet.create` refuses a changed member
