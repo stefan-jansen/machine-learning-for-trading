@@ -13,20 +13,26 @@ run, and keep running, in a live market.
   <a href="https://amzn.to/4eigy2F"><img src="assets/cover.png" width="45%" alt="Machine Learning for Trading, 3rd Edition"></a>
 </p>
 
+<p align="center">
+  <a href="https://amzn.to/4eigy2F">Get the book</a> ·
+  <a href="https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_home">ml4trading.io</a> ·
+  <a href="#courses-and-workshops">Courses and free live sessions</a> ·
+  <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">112 background primers</a>
+</p>
+
 **Looking for the second edition?** It is complete and stable on the `second-edition` branch:
 `git checkout second-edition`, and everything is exactly where that book describes it.
 
 **Which edition you want depends on what you are after, and many readers use both.** The second
-edition teaches the machine learning algorithms themselves, one family per chapter: what the model
-assumes, how it is fitted, and what the fitting procedure does step by step, with some coded from
-scratch. [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.com/stefan-jansen/machine-learning-for-trading/tree/second-edition/13_unsupervised_learning/03_clustering_algorithms)
-is a fair sample: `06_gaussian_mixture_models.ipynb` walks through the expectation-maximization
-algorithm before fitting one, and `02_kmeans_implementation.ipynb` codes k-means by hand. This third
-edition is about the process that turns a model into a strategy you can run and keep running, so a
-notebook here configures a method, explains why it is configured that way, and moves on. For the
-classical families the two editions overlap on, among them linear models, trees and gradient
-boosting, clustering, dimensionality reduction and the basic network architectures, the second
-edition is where they are taught; the methods this edition adds are only here. The
+edition teaches the machine learning algorithms themselves, one family per chapter, some of them
+coded from scratch: in [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.com/stefan-jansen/machine-learning-for-trading/tree/second-edition/13_unsupervised_learning/03_clustering_algorithms),
+`06_gaussian_mixture_models.ipynb` walks through the expectation-maximization algorithm before
+fitting a mixture and `02_kmeans_implementation.ipynb` codes k-means by hand. This third edition is
+about the process that turns a model into a strategy you can run and keep running, so a notebook
+here configures a method, explains why it is configured that way, and moves on. For the families
+both editions cover, among them linear models, trees and gradient boosting, clustering,
+dimensionality reduction and the basic network architectures, the second edition is where they are
+taught; the methods this edition adds are only here. The
 [primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_reading_path)
 cover the surrounding statistics one page per concept.
 
@@ -122,6 +128,8 @@ The workflow this repository implements, taught end to end.
 | Dec 12, 2026 · Jan 23, 2027 | [ML for Trading in the Age of AI Agents](https://maven.com/stefan-jansen/ml4t-ai-agents?utm_source=github&utm_medium=readme&utm_campaign=trading_workshop&utm_content=readme_offering_ml4t_ai_agents) | Work through an ETF strategy from idea to a realistic trading simulation. |
 
 **Free live sessions**, with the recording sent to everyone who registers: [ML for Trading, 3rd Edition: From Data to AI Agents](https://maven.com/p/71e502?utm_source=github&utm_medium=readme&utm_campaign=lesson_71e502&utm_content=readme_lesson_71e502) (Wed, Dec 23, 11:00 AM ET / 16:00 UTC) · [Build ML for Trading Strategies with AI Agents](https://maven.com/p/f4e7f5?utm_source=github&utm_medium=readme&utm_campaign=lesson_f4e7f5&utm_content=readme_lesson_f4e7f5) (Thu, Jan 21, 11:00 AM ET / 16:00 UTC)
+
+**Recent sessions**, recording free on registration: [Open-Source Tools for ML Trading Research](https://maven.com/p/bb56cd?utm_source=github&utm_medium=readme&utm_campaign=trading_ll_20261125&utm_content=readme_recording_bb56cd) (Nov 25) · [Build an ML for Trading Research Workflow with AI Agents](https://maven.com/p/b7d06f?utm_source=github&utm_medium=readme&utm_campaign=trading_ll_20261118&utm_content=readme_recording_b7d06f) (Nov 18)
 
 ### Agentic systems
 
@@ -402,7 +410,8 @@ machine-learning-for-trading/
 
 ## Contributing and Feedback
 
-Found an error, a broken link, or have a suggestion? Early feedback is especially valuable before the book launches.
+Found an error, a broken link, or have a suggestion? Reader corrections and questions are
+welcome, and they are what keeps this code current.
 
 - **Issues**: [open a GitHub issue](https://github.com/stefan-jansen/machine-learning-for-trading/issues)
 - **Website and contact**: [ml4trading.io](https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_home)
