@@ -17,9 +17,14 @@ The chapter establishes the baseline methods that made large-scale financial tex
 
 This section establishes the baseline methods that made large-scale financial text analysis possible: lexicons, bag-of-words, and TF-IDF. It matters because it shows both why these methods remain useful and why they are not enough for modern trading use cases: they are fast, interpretable, and domain-adaptable, but they cannot represent context, synonymy, negation, or changing meaning across uses.
 
+- [`03_sentiment_evolution`](03_sentiment_evolution.ipynb) — The three generations of text features on one sentiment task: a counting lexicon, static embeddings, and a fine-tuned encoder, with the checkpoint's own training data as the reason the comparison is not a controlled one. Needs the `ml4t-py312` image. Uses the Financial PhraseBank.
+
 ### 10.2 Static Embeddings
 
 This section explains the first major leap beyond counting words: learning dense semantic representations from co-occurrence. It matters because it introduces the core intuition behind modern representation learning and shows that the same logic can extend beyond text, as in asset embeddings learned from portfolio holdings. At the same time, it makes clear why static embeddings are still only an intermediate step: one vector per word is not enough for finance, where context changes meaning constantly.
+
+- [`01_word2vec_training`](01_word2vec_training.ipynb) — Word2Vec trained from scratch on financial sentences, and what defining a word by its neighbors does and does not capture. Needs the `ml4t-py312` image. Uses the Financial PhraseBank.
+- [`02_asset_embeddings`](02_asset_embeddings.ipynb) — The same skip-gram objective applied to portfolios rather than sentences, with a 13F holding list as the document and a ticker as the word. Needs the `ml4t-py312` image; about six minutes on CPU. Uses 13F institutional holdings.
 
 ### 10.3 Sequential Models
 
@@ -29,9 +34,17 @@ This section gives readers the missing bridge between static embeddings and Tran
 
 This section is the chapter's conceptual center of gravity on model architecture. It explains self-attention, multi-head attention, positional encoding, BERT-style encoders, finance-specific checkpoints, and the practical consequences of domain adaptation, fine-tuning, and model choice. Readers should care because this is where the chapter moves from general NLP history to the modern tools that actually power financial text classification, embedding generation, and representation-based feature engineering.
 
+- [`04_bert_finetuning`](04_bert_finetuning.ipynb) — Fine-tuning a pre-trained encoder for sentence classification, with the check on what its checkpoint had already seen before fine-tuning began. Uses the Financial PhraseBank.
+- [`05_financial_ner_finetuning`](05_financial_ner_finetuning.ipynb) — Entity recognition as span labeling, where what gets scored is a boundary rather than a sentence. Uses a templated entity corpus.
+- [`06_finbert_cross_dataset`](06_finbert_cross_dataset.ipynb) — A model scored against labels built on a different definition than its own, and the column in the second dataset that accounts for the drop. Uses the FinMarBa dataset.
+
 ### 10.5 The Modern Feature Extraction Workflow
 
 This is the chapter's real practical core. It explains that a strong text model is not yet a tradable signal unless timestamps, entity resolution, revisions, aggregation rules, model training cutoffs, and evaluation protocols are all made point-in-time safe. It also connects representation models to real feature families such as sentiment, narrative surprise, topic exposure, structured event extraction, and interpretable diagnostics. Readers should care because this section is what turns NLP from a benchmark exercise into a research and production workflow suitable for systematic trading.
+
+- [`07_news_return_signals`](07_news_return_signals.ipynb) — News text turned into dated factors: sentiment, a narrative surprise measure following Bhargava et al. (2023), and the aggregation rules that put each on a decision timestamp. Uses FNSPID news.
+- [`08_text_feature_evaluation`](08_text_feature_evaluation.ipynb) — Whether those signals predict returns, kept separate from whether their construction is sound: the daily information coefficient, a long-short series, and coverage. Reads notebook 07's output.
+- [`09_filing_text_signals`](09_filing_text_signals.ipynb) — Dense filing text in place of headlines: sentence-level scoring of 10-Q MD&A sections for S&P 500 filers, anchored on the filing date. About seven minutes on GPU. Uses the SEC 10-Q MD&A panel.
 
 ## Running the Notebooks
 
