@@ -75,19 +75,6 @@ uv run python 22_rag_financial_research/<notebook>.py
 uv run pytest tests/test_chapter_notebooks.py -v -k "22_rag_financial_research"
 ```
 
-<!-- primers start -->
-## Background Primers
-
-The methods this chapter uses, explained from scratch at [ml4trading.io/primer](https://ml4trading.io/primer/). Each primer is self-contained; the full text is free with an account.
-
-**Intermediate**
-
-- [Markov Decision Processes and Partial Observability](https://ml4trading.io/primer/markov-decision-processes-and-partial-observability/)
-- [Reward Shaping and Expected Utility Theory](https://ml4trading.io/primer/reward-shaping-and-expected-utility-theory/)
-- [Temporal-Difference Learning and Bellman Equations](https://ml4trading.io/primer/temporal-difference-learning-and-bellman-equations/)
-
-<!-- primers end -->
-
 ## References
 
 - **Aditya Kusupati et al.** (2024). [Matryoshka Representation Learning](https://doi.org/10.48550/arXiv.2205.13147).
