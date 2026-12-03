@@ -97,7 +97,7 @@ from case_studies.cme_futures.research_workflow import (
     run_official_backtest_requests,
     strategy_request_frame,
 )
-from case_studies.research.population import supersedes_for_run
+from case_studies.research.population import SUPERSEDES_LIVE, supersedes_for_run
 from case_studies.utils.sweep_config import get_position_risk_controls, get_top_n_predictions
 
 # %% tags=["parameters"]
@@ -109,10 +109,11 @@ PREVIEW_LABELS: list[str] = []
 # which generation it retires. Anything upstream that changes a backtest identity moves them - a
 # corrected label, a changed accounting field, a re-run after a registry reset - and
 # `OfficialPopulation.create` refuses to write a different member list under a name that already
-# exists. Declared as a literal so that running the committed notebook as it stands recomputes
-# the population on record. Empty for a first snapshot.
+# exists. `"live"` names the generation in force when the run starts, so the committed value
+# does not go stale when a run publishes; on a fresh checkout there is no generation, nothing
+# is offered, and the run writes the first snapshot.
 RISK_POPULATION = "cme_futures-risk-validation-v1"
-SUPERSEDES_RISK_POPULATION: str = ""
+SUPERSEDES_RISK_POPULATION: str = SUPERSEDES_LIVE
 
 # How many parents per label the overlay grid sits on. `None` reads
 # `backtest.sweep.top_n_predictions.risk_overlay`, which every case study declares as 1, and one
@@ -139,6 +140,8 @@ TOP_N_COMBOS = None
 # publishes generation one instead of being refused. An unchanged re-run never reads it: a set's
 # hash is computed from its members and its contract, so the existing name binding answers.
 SUPERSEDES_CANDIDATE_SETS: dict[str, str] = {
+    "cme_futures-pre-overlay-fwd_ret_5d-v1": "live",
+    "cme_futures-pre-overlay-fwd_ret_21d-v1": "live",
     "cme_futures-risk-fwd_ret_5d-v1": "live",
     "cme_futures-risk-fwd_ret_21d-v1": "live",
 }

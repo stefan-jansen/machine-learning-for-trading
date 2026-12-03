@@ -92,15 +92,16 @@ from case_studies.cme_futures.research_workflow import (
     run_official_model_catalog,
     run_resolved_model_requests,
 )
+from case_studies.research import SUPERSEDES_LIVE, population_supersedes
 
 # %% tags=["parameters"]
 EXECUTION_TIER = "canonical"
 WORKSPACE: str | None = None
 PREVIEW_REDUCTIONS: dict = {}
-# The population hash this run replaces, read from the registry and set by a person. A
-# first population takes None; a re-run whose membership has changed is refused without
-# the hash it supersedes, and the refusal names the value required.
-SUPERSEDES_POPULATION: str | None = None
+# The population this run replaces. `"live"` names the generation in force when the run
+# starts and does not go stale when a run publishes; where no population of this name exists
+# yet, as in a fresh checkout, nothing is offered and the run writes the first one.
+SUPERSEDES_POPULATION: str | None = SUPERSEDES_LIVE
 
 # %% [markdown]
 # ## Declared requests
@@ -192,7 +193,9 @@ if EXECUTION_TIER == "canonical":
         requests,
         population_name="cme_futures-sdf-validation-v1",
         resolved_requests=resolved,
-        supersedes=SUPERSEDES_POPULATION,
+        supersedes=population_supersedes(
+            study, name="cme_futures-sdf-validation-v1", declared=SUPERSEDES_POPULATION
+        ),
     )
 else:
     if WORKSPACE is None or not PREVIEW_REDUCTIONS:

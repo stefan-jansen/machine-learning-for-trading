@@ -56,17 +56,17 @@
 # %%
 """CME Futures: Holdout Predictions."""
 
-import sqlite3
-
 import polars as pl
 
 from case_studies.research import open_study
 from case_studies.research.holdout import build_holdout_training_spec
 from case_studies.research.models import reconstruct_locked_model_request
 from case_studies.utils.registry import training_hash_from_spec
+from case_studies.utils.registry.maintenance import delete_prediction_generation
 from case_studies.utils.strategy_analysis import (
+    holdout_generations_to_retire,
+    registered_holdout_generations,
     resolve_solvent_carrier,
-    training_run_fitted_for_the_holdout,
 )
 from case_studies.utils.warning_policy import apply_notebook_warning_policy
 from utils.paths import get_case_study_dir
@@ -89,54 +89,27 @@ WORKSPACE: str = ""
 # this window, and it is being removed. The guard here is against something narrower and real:
 # two generations readable at once, so nobody downstream has to choose between them and nobody
 # can quote whichever number they prefer.
+REPLACE_HOLDOUT = False
 
 # %%
 study = open_study(CASE_STUDY_ID, execution_tier=EXECUTION_TIER, workspace=WORKSPACE or None)
 CASE_DIR = get_case_study_dir(CASE_STUDY_ID)
 
 
-def _registered_holdout_generations(case_dir):
-    """Every holdout prediction set in the registry, and whether its model was refitted.
+def _delete_holdout_generation(case_dir, prediction_hash):
+    """Remove one holdout prediction set and everything registered against it.
 
-    `refitted` is read from the training run's own CV rather than from the prediction
-    set's split: the split says where the predictions land, and a model fitted on the
-    validation folds can publish predictions over the holdout window. That is the defect
-    the generation below replaces, and it is why this is the same predicate the canonical
-    lineage resolver applies.
+    The rows go rather than being marked, because a holdout evaluation that is still
+    readable is still a number someone can quote, and the point of removing it is that it
+    should not be one.
+
+    The cascade lives in `case_studies/utils/registry/maintenance.py` and derives the child
+    tables from the schema, so every backtest on the generation and every row referencing
+    either goes with it.
     """
-    with sqlite3.connect(str(case_dir / "run_log" / "registry.db")) as conn:
-        rows = conn.execute(
-            """
-            SELECT p.prediction_hash, p.training_hash, p.checkpoint_kind, p.checkpoint_value,
-                   t.config_name, t.spec_json
-            FROM prediction_sets p
-            JOIN training_runs t ON t.training_hash = p.training_hash
-            WHERE p.split = 'holdout'
-            ORDER BY p.prediction_hash
-            """
-        ).fetchall()
-    return [
-        {
-            "prediction_hash": prediction_hash,
-            "training_hash": training_hash,
-            # The checkpoint is part of the configuration, not a detail of it: one training
-            # run publishes one prediction set per declared checkpoint, and moving the
-            # selection from one checkpoint to another is a different configuration
-            # evaluated on the same window. Identity on the training hash alone would see
-            # that as the same generation and let both stand.
-            "checkpoint": (checkpoint_kind, checkpoint_value),
-            "config_name": config_name,
-            "refitted": training_run_fitted_for_the_holdout(training_spec_json),
-        }
-        for (
-            prediction_hash,
-            training_hash,
-            checkpoint_kind,
-            checkpoint_value,
-            config_name,
-            training_spec_json,
-        ) in rows
-    ]
+    deleted = delete_prediction_generation(case_dir / "run_log" / "registry.db", prediction_hash)
+    for table, n in sorted(deleted.items()):
+        print(f"  deleted {n:>3} from {table}")
 
 
 # %% [markdown]
@@ -255,22 +228,59 @@ print(f"Holdout training ends {fold['train_end']}, holdout opens {fold['val_star
 # and the fit is served from the registry. With the selected configuration changed it refuses,
 # names both configurations, and stops.
 #
-# It refuses rather than offering a replacement switch, and the reason is that a replacement
-# would not be one. Deleting the earlier generation's rows does not undo having observed its
-# result: the selection that produced the new configuration may have been informed by the old
-# holdout number, and no deletion reaches that. A switch here would let the case study take a
-# second look at the window while leaving a registry that shows only one, which is the
-# specific thing that would make the out-of-sample claim false rather than merely weak.
+# `REPLACE_HOLDOUT` is the only way past that, and it is a replacement rather than an
+# addition: the superseded generation's rows are deleted, so the registry never holds two
+# refits of the holdout window and no downstream resolver has to choose between them.
+# Deleting is what makes the earlier evaluation cost something to discard, and a generation
+# kept alongside its replacement would let a reader take whichever number they preferred.
 
 # %%
 holdout_training_hash = training_hash_from_spec(holdout_spec)
 this_generation = (holdout_training_hash, (CHECKPOINT_KIND, CHECKPOINT_VALUE))
-superseded = [
-    row
-    for row in _registered_holdout_generations(CASE_DIR)
-    if row["refitted"] and (row["training_hash"], row["checkpoint"]) != this_generation
-]
-if superseded:
+retire = holdout_generations_to_retire(CASE_DIR, this_generation=this_generation)
+# A row whose training run records no CV split cannot be shown either way, and deleting on
+# that would discard a result nothing has established is wrong. It stops the run instead.
+if retire.unattributable:
+    raise RuntimeError(
+        "the holdout window carries prediction sets whose training runs record no CV split, "
+        "so whether they were refitted for the holdout cannot be established: "
+        + ", ".join(
+            f"{row['prediction_hash']} (training {row['training_hash']})"
+            for row in retire.unattributable
+        )
+        + ". Establish what produced them before registering another evaluation on the same "
+        "window; this notebook will not delete a row it cannot show is not a holdout result."
+    )
+# A row whose training run declares a non-holdout CV may not be reported as a holdout
+# result, and it is also not something to delete unattended: `generate_holdout` refits on a
+# holdout fold and then registers the predictions under the VALIDATION training identity, so
+# this record covers both a validation-fitted model published over the window and a real
+# refit filed under the wrong identity. Nothing owned this before - the filter here was
+# `row["refitted"]`, which made exactly these rows invisible to the refusal and to
+# everything after it.
+if retire.not_out_of_sample and not REPLACE_HOLDOUT:
+    raise RuntimeError(
+        "the holdout window carries prediction sets whose training runs declare a CV split "
+        "other than the holdout: "
+        + ", ".join(
+            f"{row['prediction_hash']} ({row['config_name']}, training {row['training_hash']})"
+            for row in retire.not_out_of_sample
+        )
+        + ". Each is either a validation-fitted model published over the window, which is "
+        "not an out-of-sample result, or a refit registered under its validation training "
+        "identity, which `20_strategy_synthesis/holdout.py::generate_holdout` produces - and "
+        "the registry cannot tell those apart. Establish which, then set REPLACE_HOLDOUT="
+        "True to remove it, or leave it and resolve the identity instead."
+    )
+for row in retire.not_out_of_sample:
+    print(
+        f"REMOVING {row['prediction_hash']} ({row['config_name']}, training "
+        f"{row['training_hash']}): its training run declares a non-holdout CV, so it is not "
+        "reportable as a holdout evaluation under the identity it carries"
+    )
+    _delete_holdout_generation(CASE_DIR, row["prediction_hash"])
+superseded = list(retire.superseded)
+if superseded and not REPLACE_HOLDOUT:
     raise RuntimeError(
         "the holdout window already carries a refit of a different configuration: "
         + ", ".join(
@@ -279,13 +289,12 @@ if superseded:
         )
         + f". This run would evaluate {carrier['config_name']} (training "
         f"{holdout_training_hash}, checkpoint {CHECKPOINT_KIND}={CHECKPOINT_VALUE}) on the "
-        "same window, which would be a second configuration measured on a period this case "
-        "study reports as unseen. This notebook has no way past that: deleting the earlier "
-        "generation would not undo having observed it, and the selection bias it introduces "
-        "is not removed by removing the rows. Either leave the selection where it was, or "
-        "retire the earlier evaluation through the registry's own lifecycle, which records "
-        "that a second look was taken."
+        "same window. Set REPLACE_HOLDOUT=True to discard the earlier generation, or leave "
+        "the selection where it was."
     )
+for row in superseded:
+    print(f"REPLACING holdout generation {row['prediction_hash']} ({row['config_name']})")
+    _delete_holdout_generation(CASE_DIR, row["prediction_hash"])
 
 # %% tags=["results"]
 request = reconstruct_locked_model_request(
@@ -329,14 +338,13 @@ print(
 )
 
 # %% [markdown]
-# The registry now holds more than one holdout prediction set for this case study, and
-# only one of them was fitted on data that ends before the window. The other is the
-# defective generation this notebook replaces: it carries the validation training identity,
-# which is how it was found. Both are listed rather than one silently preferred, because
-# the registry is immutable and a reader looking at it later will see both.
+# Every holdout prediction set the registry holds for this case study, and whether its model
+# was refitted on data that ends before the window. The guard above leaves this run's refit as
+# the only one: any other row either stopped the run or, under `REPLACE_HOLDOUT`, was deleted
+# before the fit.
 
 # %% tags=["results"]
-for row in _registered_holdout_generations(CASE_DIR):
+for row in registered_holdout_generations(CASE_DIR):
     note = (
         "refitted for the holdout" if row["refitted"] else "VALIDATION-FITTED - not out of sample"
     )

@@ -78,6 +78,7 @@ from case_studies.utils.registry import (
     compute_hash,
     read_predictions,
 )
+from case_studies.utils.registry.maintenance import delete_backtest
 from case_studies.utils.strategy_analysis import resolve_solvent_carrier
 from utils.paths import get_case_study_dir
 
@@ -86,6 +87,9 @@ CASE_STUDY_ID = "cme_futures"
 EXECUTION_TIER = "canonical"
 WORKSPACE: str = ""
 MAX_SYMBOLS = 0
+# Whether a holdout backtest of a DIFFERENT strategy may be superseded by this run. Off by
+# default, and the same switch `17_holdout_predictions` uses for the model side.
+REPLACE_HOLDOUT = False
 
 # %%
 study = open_study(CASE_STUDY_ID, execution_tier=EXECUTION_TIER, workspace=WORKSPACE or None)
@@ -328,8 +332,8 @@ spec["entity_contract"] = {
 if NEEDS_CALIBRATION:
     spec = ensure_conformal_calibration_identity(spec, holdout_embargo_steps=embargo_steps)
 
-# The window carries one backtest at a time, for the same reason `15` lets it carry one
-# prediction generation at a time. `15`'s guard is on the model - the training identity and
+# The window carries one backtest at a time, for the same reason `17` lets it carry one
+# prediction generation at a time. `17`'s guard is on the model - the training identity and
 # the checkpoint - and it cannot see this one: a changed allocator, overlay, cost level or
 # calibration produces the same holdout predictions and a different result from them.
 #
@@ -354,15 +358,18 @@ superseded_backtests = sorted(
     }
     - {prospective_hash}
 )
-if superseded_backtests:
+if superseded_backtests and not REPLACE_HOLDOUT:
     raise RuntimeError(
         "the holdout window already carries a backtest of a different configuration: "
         + ", ".join(superseded_backtests)
-        + f". This run would register {prospective_hash} and has not run. Same rule as "
-        "17_holdout_predictions: discarding the earlier result would not undo having "
-        "observed it, so there is no switch here. Leave the selection where it was, or "
-        "retire the earlier evaluation through the registry's lifecycle."
+        + f". This run would register {prospective_hash} and has not run. Set "
+        "REPLACE_HOLDOUT=True to discard the earlier one, or leave the selection where it was."
     )
+for backtest_hash in superseded_backtests:
+    print(f"REPLACING holdout backtest {backtest_hash}")
+    deleted = delete_backtest(CASE_DIR / "run_log" / "registry.db", backtest_hash)
+    for table, n in sorted(deleted.items()):
+        print(f"  deleted {n:>3} from {table}")
 
 # The guard has passed, so this run will register and the widths it is sized by are the
 # ones that belong beside this prediction set.

@@ -103,16 +103,16 @@ from case_studies.cme_futures.research_workflow import (
     run_official_model_catalog,
     run_resolved_model_requests,
 )
-from case_studies.research import population_supersedes
+from case_studies.research import SUPERSEDES_LIVE, population_supersedes
 
 # %% tags=["parameters"]
 EXECUTION_TIER = "canonical"
 WORKSPACE: str | None = None
 PREVIEW_REDUCTIONS: dict = {}
-# The population hash this run replaces, read from the registry and set by a person. A
-# first population takes None; a re-run whose membership has changed is refused without
-# the hash it supersedes, and the refusal names the value required.
-SUPERSEDES_POPULATION: str | None = "8c2c87299a47"
+# The population this run replaces. `"live"` names the generation in force when the run
+# starts and does not go stale when a run publishes; where no population of this name exists
+# yet, as in a fresh checkout, nothing is offered and the run writes the first one.
+SUPERSEDES_POPULATION: str | None = SUPERSEDES_LIVE
 # The device to fit on. Empty means the device this population was published on.
 DEVICE: str = ""
 # The population this run publishes into. Empty publishes the canonical one, which a run

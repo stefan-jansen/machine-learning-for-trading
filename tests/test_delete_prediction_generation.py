@@ -30,6 +30,7 @@ from case_studies.utils.registry.maintenance import (
     _UNENFORCED_BACKTEST_REFERENCES,
     _UNENFORCED_PREDICTION_REFERENCES,
     _referencing_tables,
+    delete_backtest,
     delete_prediction_generation,
 )
 from case_studies.utils.registry.store import REGISTRY_SCHEMA_SQL
@@ -373,3 +374,56 @@ def test_a_registry_without_the_legacy_tables_is_unaffected(tmp_path: Path) -> N
 
     assert "holdout_evaluations" not in deleted
     assert "holdout_staging" not in deleted
+
+
+# `delete_backtest`: the replacement a holdout-backtest notebook makes when a different strategy
+# runs on the same holdout predictions. The version it replaces listed three tables by hand and
+# left `backtest_fold_metrics` and `cohort_metrics` rows keyed to a backtest that no longer exists.
+
+
+def test_deleting_one_backtest_leaves_no_row_referencing_it(tmp_path: Path) -> None:
+    db_path = _registry(tmp_path)
+
+    delete_backtest(db_path, "bt_doomed")
+
+    with sqlite3.connect(db_path) as db:
+        remaining = {
+            table: db.execute(
+                f"SELECT COUNT(*) FROM {table} WHERE {column} = 'bt_doomed'"
+            ).fetchone()[0]
+            for table, column in (
+                ("backtest_runs", "backtest_hash"),
+                ("backtest_metrics", "backtest_hash"),
+                ("backtest_fold_metrics", "backtest_hash"),
+                ("cohort_metrics", "leader_hash"),
+                ("backtest_paired_metrics", "challenger_hash"),
+                ("backtest_paired_metrics", "benchmark_hash"),
+            )
+        }
+        db.execute("PRAGMA foreign_keys = ON")
+        orphans = db.execute("PRAGMA foreign_key_check").fetchall()
+    assert remaining == dict.fromkeys(remaining, 0)
+    assert orphans == []
+    assert not (db_path.parent / "backtest" / "bt_doomed").exists()
+
+
+def test_deleting_one_backtest_keeps_its_prediction_set_and_the_other_backtest(
+    tmp_path: Path,
+) -> None:
+    db_path = _registry(tmp_path)
+
+    deleted = delete_backtest(db_path, "bt_doomed")
+
+    with sqlite3.connect(db_path) as db:
+        for table, column, value, expected in (
+            ("prediction_sets", "prediction_hash", "doomed", 1),
+            ("fold_metrics", "prediction_hash", "doomed", 2),
+            ("backtest_runs", "backtest_hash", "bt_keeper", 1),
+            ("backtest_fold_metrics", "backtest_hash", "bt_keeper", 1),
+        ):
+            n = db.execute(f"SELECT COUNT(*) FROM {table} WHERE {column} = ?", (value,))
+            assert n.fetchone()[0] == expected, f"{table}.{column}"
+    assert (db_path.parent / "predictions" / "doomed").is_dir()
+    assert deleted["backtest_runs"] == 1
+    assert deleted["backtest_paired_metrics"] == 2
+    assert "prediction_sets" not in deleted
