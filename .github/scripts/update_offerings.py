@@ -63,7 +63,8 @@ EASTERN = ZoneInfo("America/New_York")
 RESEARCH_SERIES_ID = "4a6aef"
 RESEARCH_SERIES_LESSONS = {"cf69b8", "b7d06f", "bb56cd"}
 TRADING_OFFER_START = datetime(2026, 11, 1, tzinfo=EASTERN)
-TRADING_OFFER_END = datetime(2026, 12, 1, tzinfo=EASTERN)
+# ML4T-WS-50 was paused Dec 1 and resumed Dec 4 for the run's last week (Stefan).
+TRADING_OFFER_END = datetime(2026, 12, 13, tzinfo=EASTERN)
 USER_AGENT = "ml4t-readme-offerings"
 
 NEXT_DATA_RE = re.compile(

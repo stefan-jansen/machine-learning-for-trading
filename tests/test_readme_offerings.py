@@ -379,12 +379,12 @@ def test_research_series_links_to_the_series_while_members_are_upcoming():
     assert "/lls/4a6aef" not in offerings.render_all(*offerings.collect(props, after))
 
 
-def test_december_trading_workshop_offer_keeps_tracking_and_expires_in_eastern_time():
+def test_december_trading_workshop_offer_keeps_tracking_inside_its_eastern_window():
     props = _props(
         [_course(1, "ml4t-ai-agents", "Trading workshop")],
         [_cohort(1, "2026-12-12T15:00:00Z")],
     )
-    before_cutoff = datetime(2026, 12, 1, 4, 59, tzinfo=UTC)
+    before_cutoff = datetime(2026, 12, 12, 14, 59, tzinfo=UTC)
     block = offerings.render_all(*offerings.collect(props, before_cutoff))
     target = urlsplit(re.search(r"\[Trading workshop\]\(([^)]+)\)", block).group(1))
     assert parse_qs(target.query) == {
@@ -394,8 +394,8 @@ def test_december_trading_workshop_offer_keeps_tracking_and_expires_in_eastern_t
         "utm_campaign": ["trading_workshop_20261212"],
         "utm_content": ["readme_offering_ml4t_ai_agents"],
     }
-    cutoff = datetime(2026, 12, 1, 5, tzinfo=UTC)
-    assert "promoCode" not in offerings.render_all(*offerings.collect(props, cutoff))
+    before_start = datetime(2026, 11, 1, 3, 59, tzinfo=UTC)  # Oct 31, 23:59 Eastern
+    assert "promoCode" not in offerings.render_all(*offerings.collect(props, before_start))
     props["course_cohorts"] = [_cohort(1, "2027-01-23T15:00:00Z")]
     assert "promoCode" not in offerings.render_all(*offerings.collect(props, before_cutoff))
 
