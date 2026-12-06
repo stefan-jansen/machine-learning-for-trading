@@ -376,6 +376,7 @@ reprint.
   website account. The skills themselves are Markdown, Apache-2.0, and installed from
   [`ml4t/skills`](https://github.com/ml4t/skills) by `scripts/install.sh`, which flattens them into
   whatever directory your agent reads.
+- [SEC EDGAR Filings MCP](https://www.mcpstamp.com/free-servers/sec-edgar-filings-10k-8k-mcp/) - Free remote MCP server for pulling SEC 10-K, 10-Q, and 8-K filings and company facts into agentic trading workflows with no API key.
 - **[Six Python libraries](https://ml4trading.io/libraries/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_libraries)** carry the pipeline the notebooks are
   built on, one per stage of the workflow. Each is a production package, documented and usable on
   its own:
