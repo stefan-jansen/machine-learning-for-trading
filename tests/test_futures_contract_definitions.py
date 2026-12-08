@@ -245,3 +245,16 @@ def test_an_off_schedule_day_is_requested_over_a_week_and_a_scheduled_one_over_a
     }
 
     assert spans == {"2015-01-01": 7, "2016-01-04": 1}
+
+
+def test_an_inverted_window_is_refused_before_any_request(tmp_path, monkeypatch):
+    """A start after the end used to select the start year's snapshot and download it."""
+    import databento
+
+    monkeypatch.setattr(databento, "Historical", lambda: pytest.fail("a request was made"))
+
+    assert (
+        _run_cli(tmp_path, monkeypatch, "--start-date", "2020-12-31", "--end-date", "2020-01-01")
+        == 1
+    )
+    assert not _defs_file(tmp_path).exists()

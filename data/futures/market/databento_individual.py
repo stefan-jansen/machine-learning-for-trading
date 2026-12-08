@@ -360,6 +360,9 @@ def main() -> int:
         config.start = args.start_date
     if args.end_date:
         config.end = args.end_date
+    if config.start > config.end:
+        print(f"ERROR: the window starts after it ends: {config.start} to {config.end}")
+        return 1
 
     products = args.products or list(config.products)
     unknown = [p for p in products if p not in config.products]
