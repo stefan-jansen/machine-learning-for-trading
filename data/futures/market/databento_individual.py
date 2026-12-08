@@ -162,12 +162,14 @@ def estimate_cost(client, config: IndividualConfig, products: list[str]) -> floa
 
 
 def _snapshot_window(day: str) -> tuple[str, str]:
-    """A week from `day`, so a weekend or holiday still reaches the next session.
+    """One session for a scheduled snapshot day, a week from any other day.
 
-    Definitions are published once a session, and `reduce_definitions` keeps
-    one row per contract however many sessions list it.
+    The schedule's days are trading days. A window's own start may be a weekend
+    or holiday, so it is requested over a week to reach the next session;
+    `reduce_definitions` keeps one row per contract however many sessions list it.
     """
-    return day, (date.fromisoformat(day) + timedelta(days=7)).isoformat()
+    days = 1 if day in DefinitionsConfig().snapshot_dates else 7
+    return day, (date.fromisoformat(day) + timedelta(days=days)).isoformat()
 
 
 def estimate_definitions_cost(client, config: IndividualConfig, products: list[str]) -> float:
