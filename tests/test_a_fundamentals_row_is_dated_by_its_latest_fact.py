@@ -278,7 +278,8 @@ def test_a_cache_that_predates_a_filing_is_fetched_again(tmp_path, monkeypatch):
     assert dict(zip(filings["accession"], filings["form"], strict=True))["new"] == "DEF 14A"
 
 
-def test_a_failed_refresh_keeps_what_the_cache_already_knew(tmp_path, monkeypatch):
+@pytest.mark.parametrize("force_refresh", [False, True])
+def test_a_failed_refresh_keeps_what_the_cache_already_knew(tmp_path, monkeypatch, force_refresh):
     """A refetch that returns nothing must not turn known 10-K facts into unknown ones."""
     cached = _filings({"old": "2023-02-20"}, forms={"old": "10-K"})
     cached.write_parquet(tmp_path / "CIK320193.parquet")
@@ -286,7 +287,9 @@ def test_a_failed_refresh_keeps_what_the_cache_already_knew(tmp_path, monkeypatc
     monkeypatch.setattr(downloader, "_fetch_filings", lambda _cik: _filings({}))
     monkeypatch.setattr(downloader.time, "sleep", lambda _s: None)
 
-    filings = downloader._load_filings({320193: {"old", "new"}}, tmp_path)
+    filings = downloader._load_filings(
+        {320193: {"old", "new"}}, tmp_path, force_refresh=force_refresh
+    )
 
     assert dict(zip(filings["accession"], filings["form"], strict=True)) == {"old": "10-K"}
     assert (tmp_path / "CIK320193.parquet").read_bytes() == before

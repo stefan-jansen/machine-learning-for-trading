@@ -260,8 +260,8 @@ def _load_filings(
     frames = []
     print(f"  Filings for {len(needed)} CIK(s):")
     for i, (cik, accessions) in enumerate(sorted(needed.items()), 1):
-        cached = None if force_refresh else _load_cached_filings(cache_dir, cik)
-        if cached is not None and accessions <= set(cached["accession"]):
+        cached = _load_cached_filings(cache_dir, cik)
+        if not force_refresh and cached is not None and accessions <= set(cached["accession"]):
             print(f"    [{i}/{len(needed)}] CIK {cik}: cached ({cached.height} filings)")
             frames.append(cached)
             continue
