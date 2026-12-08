@@ -269,9 +269,16 @@ def _load_filings(
         fetched = _fetch_filings(cik)
         time.sleep(RATE_LIMIT_S)
         print(f"    [{i}/{len(needed)}] CIK {cik}: fetched ({fetched.height} filings)")
+        # A failed or partial fetch must not lose what the cache already knew.
+        merged = (
+            fetched
+            if cached is None
+            else pl.concat([fetched, cached]).unique("accession", keep="first")
+        )
         if fetched.height:
-            _save_cached_filings(cache_dir, cik, fetched)
-            frames.append(fetched)
+            _save_cached_filings(cache_dir, cik, merged)
+        if merged.height:
+            frames.append(merged)
 
     if not frames:
         return _filings_frame([], [], [])

@@ -42,12 +42,8 @@ downloader = importlib.import_module("data.equities.fundamentals.xbrl_download")
 def _filings(dates: dict[str, str], forms: dict[str, str] | None = None) -> pl.DataFrame:
     """What `_load_filings` returns: every accession is a 10-Q unless named."""
     forms = forms or {}
-    return pl.DataFrame(
-        {
-            "accession": list(dates),
-            "filing_date": list(dates.values()),
-            "form": [forms.get(a, "10-Q") for a in dates],
-        }
+    return downloader._filings_frame(
+        list(dates), list(dates.values()), [forms.get(a, "10-Q") for a in dates]
     )
 
 
@@ -280,6 +276,20 @@ def test_a_cache_that_predates_a_filing_is_fetched_again(tmp_path, monkeypatch):
     filings = downloader._load_filings({320193: {"old", "new"}}, tmp_path)
 
     assert dict(zip(filings["accession"], filings["form"], strict=True))["new"] == "DEF 14A"
+
+
+def test_a_failed_refresh_keeps_what_the_cache_already_knew(tmp_path, monkeypatch):
+    """A refetch that returns nothing must not turn known 10-K facts into unknown ones."""
+    cached = _filings({"old": "2023-02-20"}, forms={"old": "10-K"})
+    cached.write_parquet(tmp_path / "CIK320193.parquet")
+    before = (tmp_path / "CIK320193.parquet").read_bytes()
+    monkeypatch.setattr(downloader, "_fetch_filings", lambda _cik: _filings({}))
+    monkeypatch.setattr(downloader.time, "sleep", lambda _s: None)
+
+    filings = downloader._load_filings({320193: {"old", "new"}}, tmp_path)
+
+    assert dict(zip(filings["accession"], filings["form"], strict=True)) == {"old": "10-K"}
+    assert (tmp_path / "CIK320193.parquet").read_bytes() == before
 
 
 def test_a_fact_whose_filing_is_not_listed_is_dropped(monkeypatch):
