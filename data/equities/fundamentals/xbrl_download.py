@@ -248,20 +248,27 @@ def _save_cached_filings(cache_dir: Path, cik: int, filings: pl.DataFrame) -> No
     filings.write_parquet(cache_dir / f"CIK{cik}.parquet")
 
 
-def _load_filings(ciks: list[int], cache_dir: Path, force_refresh: bool = False) -> pl.DataFrame:
-    """Accession, filing_date and form for every filing of every CIK."""
+def _load_filings(
+    needed: dict[int, set[str]], cache_dir: Path, force_refresh: bool = False
+) -> pl.DataFrame:
+    """Accession, filing_date and form for every filing of every CIK in `needed`.
+
+    `needed` maps each CIK to the accessions the panel's facts came from. A
+    cache that lacks one of them predates that filing and is fetched again;
+    reusing it would leave the filing's form unknown.
+    """
     frames = []
-    print(f"  Filings for {len(ciks)} CIK(s):")
-    for i, cik in enumerate(ciks, 1):
+    print(f"  Filings for {len(needed)} CIK(s):")
+    for i, (cik, accessions) in enumerate(sorted(needed.items()), 1):
         cached = None if force_refresh else _load_cached_filings(cache_dir, cik)
-        if cached is not None:
-            print(f"    [{i}/{len(ciks)}] CIK {cik}: cached ({cached.height} filings)")
+        if cached is not None and accessions <= set(cached["accession"]):
+            print(f"    [{i}/{len(needed)}] CIK {cik}: cached ({cached.height} filings)")
             frames.append(cached)
             continue
 
         fetched = _fetch_filings(cik)
         time.sleep(RATE_LIMIT_S)
-        print(f"    [{i}/{len(ciks)}] CIK {cik}: fetched ({fetched.height} filings)")
+        print(f"    [{i}/{len(needed)}] CIK {cik}: fetched ({fetched.height} filings)")
         if fetched.height:
             _save_cached_filings(cache_dir, cik, fetched)
             frames.append(fetched)
@@ -353,31 +360,57 @@ def _build_fundamentals(
     return pl.DataFrame(list(records.values()), infer_schema_length=None)
 
 
-def _drop_non_statement_facts(df: pl.DataFrame, filings: pl.DataFrame) -> tuple[pl.DataFrame, int]:
-    """Null every fact a filing without statements supplied; return the panel and the count.
+def _needed_accessions(df: pl.DataFrame) -> dict[int, set[str]]:
+    """CIK -> the accessions that supplied the panel's facts."""
+    accn_cols = [c for c in df.columns if c.endswith(ACCN_SUFFIX)]
+    pairs = (
+        df.select("cik", pl.concat_list(accn_cols).alias("accn"))
+        .explode("accn")
+        .drop_nulls()
+        .unique()
+    )
+    needed: dict[int, set[str]] = {}
+    for cik, accn in pairs.iter_rows():
+        needed.setdefault(cik, set()).add(accn)
+    return needed
 
-    Replaces the per-concept accession columns with `accessions`, the sorted
-    accessions of the facts that remain, which `_add_filing_dates` dates the
-    row by. A fact whose accession Submissions does not list is kept: its form
-    is unknown, and its missing filing date already leaves the row undated.
-    A row with no fact left is dropped.
+
+def _drop_non_statement_facts(
+    df: pl.DataFrame, filings: pl.DataFrame
+) -> tuple[pl.DataFrame, int, int]:
+    """Null every fact not known to come from a filing with financial statements.
+
+    Returns the panel, the number of facts dropped because their filing's form
+    carries no statements, and the number dropped because Submissions does not
+    list their filing, so its form is unknown. An unknown form is dropped: a
+    proxy statement filed after the filing cache was written looks exactly like
+    one. Replaces the per-concept accession columns with `accessions`, the
+    sorted accessions of the facts that remain, which `_add_filing_dates` dates
+    the row by. A row with no fact left is dropped.
     """
     accn_cols = [c for c in df.columns if c.endswith(ACCN_SUFFIX)]
     concepts = [c.removesuffix(ACCN_SUFFIX) for c in accn_cols]
     forms = dict(zip(filings["accession"], filings["form"], strict=True))
 
-    def from_statement(accn_col: str) -> pl.Expr:
-        form = pl.col(accn_col).replace_strict(forms, default=None, return_dtype=pl.String)
-        return form.is_null() | form.is_in(sorted(STATEMENT_FORMS))
+    def form(accn_col: str) -> pl.Expr:
+        return pl.col(accn_col).replace_strict(forms, default=None, return_dtype=pl.String)
 
-    dropped = df.select(
-        pl.sum_horizontal(
-            [
-                (pl.col(c).is_not_null() & ~from_statement(a)).cast(pl.Int64)
-                for c, a in zip(concepts, accn_cols, strict=True)
-            ]
-        ).sum()
-    ).item()
+    def from_statement(accn_col: str) -> pl.Expr:
+        return form(accn_col).is_in(sorted(STATEMENT_FORMS)).fill_null(False)
+
+    def count(condition) -> int:
+        total = df.select(
+            pl.sum_horizontal(
+                [
+                    (pl.col(c).is_not_null() & condition(a)).cast(pl.Int64)
+                    for c, a in zip(concepts, accn_cols, strict=True)
+                ]
+            ).sum()
+        ).item()
+        return int(total or 0)
+
+    unknown = count(lambda a: form(a).is_null())
+    no_statements = count(lambda a: form(a).is_not_null() & ~from_statement(a))
 
     kept = df.with_columns(
         pl.when(from_statement(a)).then(pl.col(c)).otherwise(None).alias(c)
@@ -394,7 +427,7 @@ def _drop_non_statement_facts(df: pl.DataFrame, filings: pl.DataFrame) -> tuple[
         .alias("accessions")
     )
     kept = kept.filter(pl.col("accessions").list.len() > 0).drop(accn_cols)
-    return kept, int(dropped or 0)
+    return kept, no_statements, unknown
 
 
 def _add_filing_dates(df: pl.DataFrame, filings: pl.DataFrame) -> pl.DataFrame:
@@ -599,10 +632,15 @@ def main() -> int:
 
     print()
     print("Reading filings…")
-    ciks = raw["cik"].unique().sort().to_list()
-    filings = _load_filings(ciks, cache_dir, force_refresh=args.force_filing_dates)
-    statements, dropped = _drop_non_statement_facts(raw, filings)
-    print(f"  Dropped {dropped:,} fact(s) filed outside a financial statement")
+    filings = _load_filings(
+        _needed_accessions(raw), cache_dir, force_refresh=args.force_filing_dates
+    )
+    statements, no_statements, unknown = _drop_non_statement_facts(raw, filings)
+    print(f"  Dropped {no_statements:,} fact(s) filed outside a financial statement")
+    print(f"  Dropped {unknown:,} fact(s) whose filing Submissions does not list")
+    if statements.is_empty():
+        print("No fact came from a financial statement — nothing to write.")
+        return 1
     with_dates = _add_filing_dates(statements, filings)
 
     panel = _finalize(with_dates, DEFAULT_CIK_TO_TICKER)

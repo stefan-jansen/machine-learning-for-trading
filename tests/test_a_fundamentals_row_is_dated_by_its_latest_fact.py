@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import sys
 
 import polars as pl
 import pytest
@@ -118,7 +119,7 @@ def test_filing_dates_read_the_paged_submissions_documents(monkeypatch):
     paged = {
         "accessionNumber": ["0000320193-24-000123"],
         "filingDate": ["2024-11-01"],
-        "form": ["10-K"],
+        "form": ["DEF 14A"],
     }
 
     class _Response:
@@ -137,11 +138,15 @@ def test_filing_dates_read_the_paged_submissions_documents(monkeypatch):
 
     filings = downloader._fetch_filings(320193)
     mapping = dict(zip(filings["accession"], filings["filing_date"], strict=True))
+    forms = dict(zip(filings["accession"], filings["form"], strict=True))
 
     assert mapping["0000320193-25-000456"] == "2025-10-31", "the recent block must still be read"
     assert mapping["0000320193-24-000123"] == "2024-11-01", (
         "the paged document was skipped: older accessions resolve to no filing date, "
         "and the panel drops those rows silently"
+    )
+    assert forms == {"0000320193-25-000456": "10-K", "0000320193-24-000123": "DEF 14A"}, (
+        "each accession must keep its own form, or the statement filter judges nothing"
     )
 
 
@@ -203,10 +208,10 @@ def test_a_fact_from_a_proxy_statement_is_dropped_and_does_not_date_the_row(monk
     )
 
     raw = downloader._build_fundamentals({1401564}, ["Assets"], ["NetIncomeLoss"], [2022])
-    kept, dropped = downloader._drop_non_statement_facts(raw, filings)
+    kept, no_statements, unknown = downloader._drop_non_statement_facts(raw, filings)
     dated = downloader._add_filing_dates(kept, filings)
 
-    assert dropped == 1
+    assert (no_statements, unknown) == (1, 0)
     assert dated["netincomeloss"][0] is None, "the proxy statement's value reached the panel"
     assert dated["assets"][0] == 5e9, "the 10-K's own fact must survive"
     assert dated["filing_date"][0] == "2023-02-20", (
@@ -240,9 +245,9 @@ def test_a_filing_that_carries_statements_is_kept(monkeypatch, form):
     filings = _filings({amendment: "2024-06-01"}, forms={amendment: form})
 
     raw = downloader._build_fundamentals({320193}, ["Assets"], [], [2023])
-    kept, dropped = downloader._drop_non_statement_facts(raw, filings)
+    kept, no_statements, unknown = downloader._drop_non_statement_facts(raw, filings)
 
-    assert dropped == 0
+    assert (no_statements, unknown) == (0, 0)
     assert kept["assets"][0] == 1.0
 
 
@@ -255,7 +260,93 @@ def test_a_cache_written_before_forms_were_recorded_is_fetched_again(tmp_path, m
     monkeypatch.setattr(downloader, "_fetch_filings", lambda _cik: fetched)
     monkeypatch.setattr(downloader.time, "sleep", lambda _s: None)
 
-    filings = downloader._load_filings([320193], tmp_path)
+    filings = downloader._load_filings({320193: {"a"}}, tmp_path)
 
     assert filings["form"].to_list() == ["DEF 14A"]
     assert "form" in pl.read_parquet(tmp_path / "CIK320193.parquet").columns
+
+
+def test_a_cache_that_predates_a_filing_is_fetched_again(tmp_path, monkeypatch):
+    """A proxy statement filed after the cache was written must still be judged."""
+    _filings({"old": "2023-02-20"}, forms={"old": "10-K"}).write_parquet(
+        tmp_path / "CIK320193.parquet"
+    )
+    fetched = _filings(
+        {"old": "2023-02-20", "new": "2026-04-08"}, forms={"old": "10-K", "new": "DEF 14A"}
+    )
+    monkeypatch.setattr(downloader, "_fetch_filings", lambda _cik: fetched)
+    monkeypatch.setattr(downloader.time, "sleep", lambda _s: None)
+
+    filings = downloader._load_filings({320193: {"old", "new"}}, tmp_path)
+
+    assert dict(zip(filings["accession"], filings["form"], strict=True))["new"] == "DEF 14A"
+
+
+def test_a_fact_whose_filing_is_not_listed_is_dropped(monkeypatch):
+    """An unknown form is indistinguishable from a proxy statement's."""
+    listed, unlisted = "0000320193-23-000001", "0000320193-26-000002"
+    _frames(
+        monkeypatch,
+        {
+            ("Assets", "CY2022Q4I"): [
+                {"cik": 320193, "entityName": "A", "end": "2022-12-31", "accn": listed, "val": 1.0}
+            ],
+            ("NetIncomeLoss", "CY2022Q4"): [
+                {
+                    "cik": 320193,
+                    "entityName": "A",
+                    "end": "2022-12-31",
+                    "accn": unlisted,
+                    "val": 9.0,
+                }
+            ],
+        },
+    )
+    filings = _filings({listed: "2023-02-20"}, forms={listed: "10-K"})
+
+    raw = downloader._build_fundamentals({320193}, ["Assets"], ["NetIncomeLoss"], [2022])
+    kept, no_statements, unknown = downloader._drop_non_statement_facts(raw, filings)
+
+    assert (no_statements, unknown) == (0, 1)
+    assert kept["netincomeloss"][0] is None
+    assert kept["accessions"].to_list() == [[listed]]
+
+
+def test_a_run_with_no_statement_fact_leaves_the_existing_panel_alone(tmp_path, monkeypatch):
+    """Writing an empty panel would replace a good file and then fail on its schema."""
+    proxy = "0001822479-26-040937"
+    _frames(
+        monkeypatch,
+        {
+            ("NetIncomeLoss", "CY2022Q4"): [
+                {"cik": 1822479, "entityName": "S", "end": "2022-12-31", "accn": proxy, "val": -4e8}
+            ]
+        },
+    )
+    monkeypatch.setattr(
+        downloader,
+        "_fetch_filings",
+        lambda _cik: _filings({proxy: "2026-04-08"}, {proxy: "DEF 14A"}),
+    )
+    panel = tmp_path / "equities" / "fundamentals" / "xbrl" / "fundamentals.parquet"
+    panel.parent.mkdir(parents=True)
+    pl.DataFrame({"cik": [1]}).write_parquet(panel)
+    before = panel.read_bytes()
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "xbrl_download.py",
+            "--concepts",
+            "NetIncomeLoss",
+            "--years",
+            "2022",
+            "--ciks",
+            "1822479",
+            "--data-path",
+            str(tmp_path),
+        ],
+    )
+
+    assert downloader.main() == 1
+    assert panel.read_bytes() == before
