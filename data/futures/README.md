@@ -48,13 +48,19 @@ uv run python data/futures/market/download.py                        # full
 uv run python data/futures/market/download.py --product ES --product NQ
 uv run python data/futures/market/download.py --start-date 2020-01-01 --end-date 2023-12-31
 
-# Individual contracts (ES and CL), needed by 02_futures_continuous to
+# Individual contracts (ES and CL), needed by 06_futures_continuous to
 # reconstruct the roll. download.py fetches only the continuous series, which
 # have already been rolled, so the roll cannot be taught from them.
 
 uv run python data/futures/market/databento_individual.py --estimate
 uv run python data/futures/market/databento_individual.py              # ES and CL
 uv run python data/futures/market/databento_individual.py --product ES
+
+# Their contract definitions (symbol, expiration, multiplier, tick size), one
+# snapshot a year; 06_futures_continuous reads the expirations. A few cents.
+
+uv run python data/futures/market/databento_individual.py --definitions --estimate
+uv run python data/futures/market/databento_individual.py --definitions
 
 # === Positioning (CFTC CoT — free, weekly) ===
 
@@ -70,6 +76,7 @@ market/
 │   ├── hourly/product=<PROD>/year=<YYYY>/data.parquet   # raw from Databento
 │   └── daily/continuous_daily.parquet                   # session-aligned daily
 ├── individual/{PRODUCT}/data.parquet                    # individual contract roll demo
+├── contract_definitions.parquet                         # expirations of the individual contracts
 └── config.yaml                                          # product list, tenors, Databento codes
 positioning/
 └── cot/{PRODUCT}.parquet                                # CFTC Commitment of Traders
