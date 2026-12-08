@@ -214,7 +214,13 @@ def test_a_single_product_download_keeps_the_other_products(tmp_path, monkeypatc
     [
         ("2020-02-01", "2020-12-31", ["2020-01-02"]),
         ("2016-01-01", "2016-12-31", ["2016-01-04"]),
-        ("2011-01-01", "2016-06-30", ["2011-01-01", "2016-01-04"]),
+        (
+            "2011-01-01",
+            "2016-06-30",
+            ["2011-01-01", "2012-01-01", "2013-01-01", "2014-01-01", "2015-01-01", "2016-01-04"],
+        ),
+        ("2024-06-01", "2026-03-31", ["2024-01-02", "2025-01-02", "2026-01-01"]),
+        ("2016-03-05", "2016-12-31", ["2016-01-04"]),
         ("2017-01-03", "2017-06-30", ["2017-01-03"]),
     ],
 )
@@ -224,3 +230,18 @@ def test_a_window_is_covered_from_its_start(start, end, first):
     config.start, config.end = start, end
 
     assert di.snapshot_dates(config) == first
+
+
+def test_an_off_schedule_day_is_requested_over_a_week_and_a_scheduled_one_over_a_day():
+    """1 January is a holiday: a one-day request for it returns no definitions."""
+    client = _FakeClient()
+    config = _config()
+    config.start, config.end = "2015-01-01", "2016-06-30"
+
+    di.download_definitions(client, config, ["ES"])
+    spans = {
+        start: (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days
+        for _, start, end, _ in client.requests
+    }
+
+    assert spans == {"2015-01-01": 7, "2016-01-04": 1}

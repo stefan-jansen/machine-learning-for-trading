@@ -117,23 +117,27 @@ def definitions_path(data_dir: Path) -> Path:
 
 
 def snapshot_dates(config: IndividualConfig) -> list[str]:
-    """The snapshot days that cover the configured window.
+    """One snapshot a year, covering the configured window from its start.
 
-    ml4t-data's schedule holds one trading day a year. The window needs the
-    last scheduled day at or before its start, which lists every contract live
-    when it opens, and each scheduled day inside it. A window that opens before
-    the schedule does starts with its own first week instead.
+    Each year uses its day in ml4t-data's schedule, or its first week when the
+    schedule has none for it. The window's first snapshot is the one in force
+    when it opens: its year's snapshot if that is no later than the start, else
+    the start itself (unless the year's snapshot follows within a week).
     """
-    schedule = sorted(DefinitionsConfig().snapshot_dates)
-    before = [d for d in schedule if d <= config.start]
-    inside = [d for d in schedule if config.start < d <= config.end]
-    if before:
-        return [before[-1], *inside]
-    # Opening before the schedule: the window's own first week stands in, unless a
-    # scheduled day falls inside that week already.
-    if inside and inside[0] < _snapshot_window(config.start)[1]:
-        return inside
-    return [config.start, *inside]
+    schedule = {int(d[:4]): d for d in DefinitionsConfig().snapshot_dates}
+
+    def yearly(year: int) -> str:
+        return schedule.get(year, f"{year}-01-01")
+
+    start_year, end_year = int(config.start[:4]), int(config.end[:4])
+    first = yearly(start_year)
+    if first <= config.start or first < _snapshot_window(config.start)[1]:
+        days = [first]
+    else:
+        days = [config.start] + ([first] if first <= config.end else [])
+    return days + [
+        yearly(y) for y in range(start_year + 1, end_year + 1) if yearly(y) <= config.end
+    ]
 
 
 def parent_symbol(product: str) -> str:
