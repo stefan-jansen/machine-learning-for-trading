@@ -21,8 +21,9 @@ last of its facts - the date everything in it was public. Dating it by
 any earlier filing would publish a restated number under an earlier
 date, which is lookahead.
 
-Only facts from periodic reports are kept: 10-K, 10-Q, 20-F, 40-F, their
-transition reports and amendments. A proxy statement's pay-versus-
+Only facts from filings that carry financial statements are kept: 10-K,
+10-Q, 20-F, 40-F, their transition reports, 8-K (which carries recast
+statements) and the amendments of each. A proxy statement's pay-versus-
 performance table also tags NetIncomeLoss, and Frames hands it back as the
 latest value for its period when it is the latest filing to report one;
 SEC users have measured those facts 1000x off the 10-K's. A dropped fact
@@ -138,10 +139,13 @@ DEFAULT_DURATION_CONCEPTS: list[str] = [
 
 DEFAULT_CONCEPTS: list[str] = DEFAULT_INSTANT_CONCEPTS + DEFAULT_DURATION_CONCEPTS
 
-# The forms whose XBRL facts are financial statements. Everything else that
-# carries XBRL (proxy statements, registration statements) is dropped.
-_PERIODIC = ["10-K", "10-Q", "10-KT", "10-QT", "20-F", "40-F"]
-PERIODIC_FORMS: frozenset[str] = frozenset(_PERIODIC + [f"{f}/A" for f in _PERIODIC])
+# The forms whose XBRL facts are financial statements. 8-K is here because a
+# company recasting prior periods (after a segment change, say) files the recast
+# statements on one; measured 2026-12-08, the eight 8-K facts in the default
+# 2022-2024 panel all equal the 10-K's values. Everything else that carries XBRL
+# (proxy statements, registration statements) is dropped.
+_STATEMENT_FORMS = ["10-K", "10-Q", "10-KT", "10-QT", "20-F", "40-F", "8-K"]
+STATEMENT_FORMS: frozenset[str] = frozenset(_STATEMENT_FORMS + [f"{f}/A" for f in _STATEMENT_FORMS])
 
 # Suffix of the column that records which accession supplied a concept's value.
 ACCN_SUFFIX = "__accn"
@@ -282,7 +286,7 @@ def _build_fundamentals(
     reporting that period, so a quarter's facts routinely arrive from
     several filings: the balance sheet from the timely original and the
     income statement from a later comparative. Keeping each fact's
-    accession lets `_drop_non_periodic_facts` judge it by its form and
+    accession lets `_drop_non_statement_facts` judge it by its form and
     `_add_filing_dates` date the row by the last of what remains.
     """
     # (cik, period_end) → record dict accumulating concepts per (cik, quarter)
@@ -349,8 +353,8 @@ def _build_fundamentals(
     return pl.DataFrame(list(records.values()), infer_schema_length=None)
 
 
-def _drop_non_periodic_facts(df: pl.DataFrame, filings: pl.DataFrame) -> tuple[pl.DataFrame, int]:
-    """Null every fact a non-periodic filing supplied; return the panel and their count.
+def _drop_non_statement_facts(df: pl.DataFrame, filings: pl.DataFrame) -> tuple[pl.DataFrame, int]:
+    """Null every fact a filing without statements supplied; return the panel and the count.
 
     Replaces the per-concept accession columns with `accessions`, the sorted
     accessions of the facts that remain, which `_add_filing_dates` dates the
@@ -362,21 +366,21 @@ def _drop_non_periodic_facts(df: pl.DataFrame, filings: pl.DataFrame) -> tuple[p
     concepts = [c.removesuffix(ACCN_SUFFIX) for c in accn_cols]
     forms = dict(zip(filings["accession"], filings["form"], strict=True))
 
-    def periodic(accn_col: str) -> pl.Expr:
+    def from_statement(accn_col: str) -> pl.Expr:
         form = pl.col(accn_col).replace_strict(forms, default=None, return_dtype=pl.String)
-        return form.is_null() | form.is_in(sorted(PERIODIC_FORMS))
+        return form.is_null() | form.is_in(sorted(STATEMENT_FORMS))
 
     dropped = df.select(
         pl.sum_horizontal(
             [
-                (pl.col(c).is_not_null() & ~periodic(a)).cast(pl.Int64)
+                (pl.col(c).is_not_null() & ~from_statement(a)).cast(pl.Int64)
                 for c, a in zip(concepts, accn_cols, strict=True)
             ]
         ).sum()
     ).item()
 
     kept = df.with_columns(
-        pl.when(periodic(a)).then(pl.col(c)).otherwise(None).alias(c)
+        pl.when(from_statement(a)).then(pl.col(c)).otherwise(None).alias(c)
         for c, a in zip(concepts, accn_cols, strict=True)
     )
     kept = kept.with_columns(
@@ -597,9 +601,9 @@ def main() -> int:
     print("Reading filings…")
     ciks = raw["cik"].unique().sort().to_list()
     filings = _load_filings(ciks, cache_dir, force_refresh=args.force_filing_dates)
-    periodic, dropped = _drop_non_periodic_facts(raw, filings)
-    print(f"  Dropped {dropped:,} fact(s) filed outside a periodic report")
-    with_dates = _add_filing_dates(periodic, filings)
+    statements, dropped = _drop_non_statement_facts(raw, filings)
+    print(f"  Dropped {dropped:,} fact(s) filed outside a financial statement")
+    with_dates = _add_filing_dates(statements, filings)
 
     panel = _finalize(with_dates, DEFAULT_CIK_TO_TICKER)
 

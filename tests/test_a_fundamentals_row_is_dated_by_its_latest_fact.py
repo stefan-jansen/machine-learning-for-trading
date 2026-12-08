@@ -23,7 +23,8 @@ The third (reported by a reader, 2026-12) is a fact from a filing that is not a
 financial statement. A proxy statement's pay-versus-performance table tags
 NetIncomeLoss, and when it is the latest filing to report a period, Frames
 returns its value - measured 1000x off the 10-K's for some filers. A fact from
-anything but a periodic report must not reach the panel, and must not date it.
+a filing without financial statements must not reach the panel, and must not
+date it.
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ import importlib
 import json
 
 import polars as pl
+import pytest
 
 downloader = importlib.import_module("data.equities.fundamentals.xbrl_download")
 
@@ -201,7 +203,7 @@ def test_a_fact_from_a_proxy_statement_is_dropped_and_does_not_date_the_row(monk
     )
 
     raw = downloader._build_fundamentals({1401564}, ["Assets"], ["NetIncomeLoss"], [2022])
-    kept, dropped = downloader._drop_non_periodic_facts(raw, filings)
+    kept, dropped = downloader._drop_non_statement_facts(raw, filings)
     dated = downloader._add_filing_dates(kept, filings)
 
     assert dropped == 1
@@ -213,8 +215,13 @@ def test_a_fact_from_a_proxy_statement_is_dropped_and_does_not_date_the_row(monk
     assert not [c for c in dated.columns if c.endswith(downloader.ACCN_SUFFIX)]
 
 
-def test_an_amended_periodic_report_is_kept(monkeypatch):
-    """A 10-K/A restates the statements; dropping it would revert to the error it fixed."""
+@pytest.mark.parametrize("form", ["10-K/A", "8-K"])
+def test_a_filing_that_carries_statements_is_kept(monkeypatch, form):
+    """A 10-K/A restates the statements and an 8-K carries recast ones.
+
+    Dropping either nulls a correct value: the eight 8-K facts in the default
+    2022-2024 panel (KO and MSFT segment recasts) all equal the 10-K's.
+    """
     amendment = "0000320193-24-000200"
     _frames(
         monkeypatch,
@@ -230,10 +237,10 @@ def test_an_amended_periodic_report_is_kept(monkeypatch):
             ]
         },
     )
-    filings = _filings({amendment: "2024-06-01"}, forms={amendment: "10-K/A"})
+    filings = _filings({amendment: "2024-06-01"}, forms={amendment: form})
 
     raw = downloader._build_fundamentals({320193}, ["Assets"], [], [2023])
-    kept, dropped = downloader._drop_non_periodic_facts(raw, filings)
+    kept, dropped = downloader._drop_non_statement_facts(raw, filings)
 
     assert dropped == 0
     assert kept["assets"][0] == 1.0
