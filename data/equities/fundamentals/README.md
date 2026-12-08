@@ -73,7 +73,7 @@ $ML4T_DATA_PATH/equities/fundamentals/
 │           └── all_8k_filings.parquet
 └── xbrl/
     ├── fundamentals.parquet                 # CIK × quarter × concept panel
-    └── filing_dates/CIK{cik}.parquet        # Per-CIK accession → filing_date cache
+    └── filing_dates/CIK{cik}.parquet        # Per-CIK accession → filing_date, form cache
 ```
 
 ## Loading
