@@ -152,3 +152,75 @@ def test_no_outright_definitions_is_an_error_not_an_empty_file():
 
     with pytest.raises(SystemExit, match="No outright contract definitions"):
         di.download_definitions(client, _config(), ["ES"])
+
+
+def _run_cli(tmp_path, monkeypatch, *args):
+    import databento
+
+    monkeypatch.setenv("DATABENTO_API_KEY", "stub")
+    monkeypatch.setattr(databento, "Historical", _FakeClient)
+    monkeypatch.setattr(
+        sys, "argv", [str(SCRIPT), "--definitions", *args, "--data-dir", str(tmp_path)]
+    )
+    return di.main()
+
+
+def _defs_file(tmp_path):
+    return tmp_path / "futures" / "market" / "contract_definitions.parquet"
+
+
+def _write_existing(tmp_path, products):
+    path = _defs_file(tmp_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame(
+        {
+            "product": products,
+            "symbol": [f"{p}F6" for p in products],
+            "expiration": [dt.datetime(2016, 1, 20, tzinfo=UTC)] * len(products),
+            "multiplier": [1000.0] * len(products),
+            "tick_size": [0.01] * len(products),
+            "unit": ["BBL"] * len(products),
+        },
+        schema_overrides={"expiration": pl.Datetime("ns", "UTC")},
+    ).write_parquet(path)
+
+
+def test_a_file_holding_other_products_does_not_skip_the_requested_one(tmp_path, monkeypatch):
+    """A definitions file with CL alone must not count as having ES."""
+    _write_existing(tmp_path, ["CL"])
+
+    monkeypatch.setattr(di, "databento_acknowledge", lambda _cost, force=False: True)
+
+    assert _run_cli(tmp_path, monkeypatch, "--product", "ES", "--product", "CL") == 0
+
+    written = pl.read_parquet(_defs_file(tmp_path))
+    assert set(written["product"]) == {"CL", "ES"}
+    assert written.filter(pl.col("product") == "ES").height == 3
+
+
+def test_a_single_product_download_keeps_the_other_products(tmp_path, monkeypatch):
+    """Forcing ES must replace ES's rows and leave CL's alone."""
+    _write_existing(tmp_path, ["CL", "ES"])
+
+    assert _run_cli(tmp_path, monkeypatch, "--product", "ES", "--force") == 0
+
+    written = pl.read_parquet(_defs_file(tmp_path))
+    assert written.filter(pl.col("product") == "CL")["symbol"].to_list() == ["CLF6"]
+    assert written.filter(pl.col("product") == "ES").height == 3, "ES rows must be replaced"
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "first"),
+    [
+        ("2020-02-01", "2020-12-31", ["2020-01-02"]),
+        ("2016-01-01", "2016-12-31", ["2016-01-04"]),
+        ("2011-01-01", "2016-06-30", ["2011-01-01", "2016-01-04"]),
+        ("2017-01-03", "2017-06-30", ["2017-01-03"]),
+    ],
+)
+def test_a_window_is_covered_from_its_start(start, end, first):
+    """A window between yearly snapshots must still get the snapshot in force at its start."""
+    config = _config()
+    config.start, config.end = start, end
+
+    assert di.snapshot_dates(config) == first

@@ -117,8 +117,23 @@ def definitions_path(data_dir: Path) -> Path:
 
 
 def snapshot_dates(config: IndividualConfig) -> list[str]:
-    """One trading day a year inside the configured window, from ml4t-data's schedule."""
-    return [d for d in DefinitionsConfig().snapshot_dates if config.start <= d <= config.end]
+    """The snapshot days that cover the configured window.
+
+    ml4t-data's schedule holds one trading day a year. The window needs the
+    last scheduled day at or before its start, which lists every contract live
+    when it opens, and each scheduled day inside it. A window that opens before
+    the schedule does starts with its own first week instead.
+    """
+    schedule = sorted(DefinitionsConfig().snapshot_dates)
+    before = [d for d in schedule if d <= config.start]
+    inside = [d for d in schedule if config.start < d <= config.end]
+    if before:
+        return [before[-1], *inside]
+    # Opening before the schedule: the window's own first week stands in, unless a
+    # scheduled day falls inside that week already.
+    if inside and inside[0] < _snapshot_window(config.start)[1]:
+        return inside
+    return [config.start, *inside]
 
 
 def parent_symbol(product: str) -> str:
@@ -147,7 +162,12 @@ def estimate_cost(client, config: IndividualConfig, products: list[str]) -> floa
 
 
 def _snapshot_window(day: str) -> tuple[str, str]:
-    return day, (date.fromisoformat(day) + timedelta(days=1)).isoformat()
+    """A week from `day`, so a weekend or holiday still reaches the next session.
+
+    Definitions are published once a session, and `reduce_definitions` keeps
+    one row per contract however many sessions list it.
+    """
+    return day, (date.fromisoformat(day) + timedelta(days=7)).isoformat()
 
 
 def estimate_definitions_cost(client, config: IndividualConfig, products: list[str]) -> float:
@@ -346,11 +366,18 @@ def main() -> int:
 
     if args.definitions:
         defs_path = definitions_path(data_dir)
-        if defs_path.exists() and not args.force:
-            print(f"  Definitions already at {defs_path} (--force to redo)")
+        existing = pl.read_parquet(defs_path) if defs_path.exists() else None
+        have = (
+            []
+            if existing is None or args.force
+            else [p for p in products if p in set(existing["product"])]
+        )
+        for product in have:
+            print(f"  {product}: definitions already in {defs_path} (--force to redo)")
+        todo = [p for p in products if p not in have]
+        if not todo:
             print("\nNothing to do.")
             return 0
-        todo = products
         print(f"\nTo download: contract definitions for {', '.join(todo)}")
         print(f"  snapshots on {', '.join(snapshot_dates(config))}")
     else:
@@ -413,6 +440,14 @@ def main() -> int:
     if args.definitions:
         print("\nDownloading contract definitions ...")
         definitions = download_definitions(client, config, todo)
+        print(f"  {definitions.height:,} contracts for {', '.join(todo)}")
+        if existing is not None:
+            # Other products' definitions stay; the downloaded products' rows are replaced.
+            kept = existing.filter(~pl.col("product").is_in(todo))
+            definitions = pl.concat(
+                [kept, definitions.select(kept.columns)], how="vertical_relaxed"
+            )
+            definitions = definitions.sort("product", "expiration")
         defs_path.parent.mkdir(parents=True, exist_ok=True)
         definitions.write_parquet(defs_path, compression="zstd")
         print(f"  {definitions.height:,} contracts -> {defs_path}")
