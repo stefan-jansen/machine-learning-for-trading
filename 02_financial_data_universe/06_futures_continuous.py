@@ -42,7 +42,8 @@
 # **Prerequisites**: `data` package on `PYTHONPATH`; individual ES contract
 # parquet at `ML4T_DATA_PATH/futures/market/individual/ES/data.parquet` and
 # the contract-definitions parquet at
-# `ML4T_DATA_PATH/futures/market/contract_definitions.parquet`.
+# `ML4T_DATA_PATH/futures/market/contract_definitions.parquet`. Both come from
+# `data/futures/market/databento_individual.py`, the definitions with `--definitions`.
 
 # %%
 """Continuous Futures Construction."""
@@ -131,7 +132,7 @@ contract_stats = (
         pl.col("volume").sum().alias("total_volume"),
         pl.len().alias("trading_days"),
     )
-    .sort("first_trade")
+    .sort("first_trade", "instrument_id")
 )
 
 print(f"Contracts: {len(contract_stats)} (sorted by first trade)")
@@ -199,13 +200,8 @@ def naive_year(year_code: str) -> int:
 defn_path = ML4T_DATA_PATH / "futures" / "market" / "contract_definitions.parquet"
 contract_defs = pl.read_parquet(defn_path).filter(pl.col("product") == "ES")
 contract_df = (
-    pl.DataFrame(
-        [
-            {**parse_contract_symbol(r["symbol"]), "symbol": r["symbol"]}
-            for r in contract_defs.iter_rows(named=True)
-        ]
-    )
-    .join(contract_defs.select("symbol", "expiration"), on="symbol")
+    pl.DataFrame([parse_contract_symbol(s) for s in contract_defs["symbol"]])
+    .hstack(contract_defs.select("symbol", "expiration"))
     .with_columns(
         pl.col("expiration").dt.year().alias("year"),
         pl.col("year_code").map_elements(naive_year, return_dtype=pl.Int64).alias("naive_year"),
@@ -215,7 +211,9 @@ contract_df = (
 
 _year_code_widths = sorted({len(c) for c in contract_df["year_code"]})
 _wrong = contract_df.filter(pl.col("naive_year") != pl.col("year"))
+_reused = contract_df.group_by("symbol").len().filter(pl.col("len") > 1).height
 print(f"ES contract definitions: {contract_df.height} contracts")
+print(f"Symbols that name two different contracts in this file: {_reused}")
 print(f"Year codes in this file are {_year_code_widths} digit(s) wide")
 print(
     f"Contracts the two-digit-year assumption dates to the wrong decade: "
@@ -230,9 +228,11 @@ contract_df.select("symbol", "month_code", "month", "naive_year", "year", "expir
 # same row and contradict each other, and nothing about the frame looks empty or missing.
 #
 # The fix is not a cleverer parser. A one-digit year code does not carry a decade, so no rule
-# over the symbol alone can recover one. The `expiration` column is the authority, and `year`
-# above is read from it. Where a definitions file is not available, Recovering expiration from the price history recovers the
-# same information from the price history itself.
+# over the symbol alone can recover one, and a file whose expirations span more than ten
+# years lists the same symbol for two contracts. The `expiration` column is the authority,
+# and `year` above is read from it; a contract is identified by its symbol and its
+# expiration together. Where a definitions file is not available, the next section recovers
+# the same information from the price history itself.
 
 # %% [markdown]
 # ### Recovering expiration from the price history
