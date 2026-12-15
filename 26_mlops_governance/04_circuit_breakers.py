@@ -141,6 +141,14 @@ set_global_seeds(SEED)
 # operation into whatever tripped it and stay there until the condition tripped it again; one
 # that only closed on manual intervention would need a person awake. This one resumes, and the
 # very next observation can revoke it.
+#
+# The trial is paid for with exposure: a half-open breaker permits trading until the next
+# observation, before its own condition has been checked again, so anything the other breakers
+# allow is live in that interval. A signal known before the outcome, as the latency the latency
+# breaker below reads is, can therefore be required before the trial starts, so that the
+# timeout becomes necessary but no longer sufficient. A wrong precondition costs only another
+# timeout spent flat, which is why a noisier signal can gate entry into the trial but should
+# not decide a trip.
 
 
 # %%
