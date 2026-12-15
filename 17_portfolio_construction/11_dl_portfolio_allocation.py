@@ -39,6 +39,14 @@
 # **Book Reference**: Chapter 17, Section 17.8 (Deep learning for portfolio construction)
 #
 # **Prerequisites**: `02_mean_variance_optimization`, `09_allocator_comparison`
+#
+# [Portfolio Construction as the Translation
+# Layer](https://ml4trading.io/primer/portfolio-construction-as-the-translation-layer/) covers the
+# predict-then-optimize pipeline this architecture collapses, and what is given up along with it.
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers the quantity that is being maximized directly here, including how noisy it is on a
+# training window of this length.
 
 # %% [markdown]
 # ## 1. Setup

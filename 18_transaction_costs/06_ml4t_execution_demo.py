@@ -51,6 +51,11 @@
 # impact coefficients and
 # [`07_ml4t_volume_participation`](07_ml4t_volume_participation.ipynb) for quantity constraints per
 # bar.
+#
+# [Square-Root Market Impact and Participation-Based Cost
+# Models](https://ml4trading.io/primer/square-root-market-impact-and-participation-based-cost-models/)
+# covers what the exponent and the coefficient each control, which is what has to be understood
+# before two of these four models can be compared on the same order.
 
 # %% [markdown]
 # ## Imports & Setup

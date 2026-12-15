@@ -56,6 +56,11 @@
 # **Book Reference**: Chapter 13, Section 13.6 (Alternative architectures and foundation models)
 #
 # **Prerequisites**: ETF features (`case_studies/etfs/`)
+#
+# The table reports rank IC and nothing else, because the forecast and the label are different
+# quantities. [The Information
+# Coefficient](https://ml4trading.io/primer/the-information-coefficient/) explains what a rank
+# correlation does measure, which is what makes it usable here when a squared error would not be.
 
 # %%
 """Time Series Foundation Models - evaluate zero-shot Chronos and TTM against task-specific baselines."""

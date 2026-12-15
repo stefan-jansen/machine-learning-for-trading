@@ -68,6 +68,12 @@
 #
 # - `04_bert_finetuning.py` - fine-tuning the same checkpoint on its own domain
 # - `07_news_return_signals.py` - measuring what news sentiment is worth against returns
+#
+# [Domain Adaptation vs Task Fine-Tuning in Financial
+# NLP](https://ml4trading.io/primer/domain-adaptation-vs-task-fine-tuning-in-financial-nlp/)
+# covers the diagnosis this notebook works through: label mismatch and transfer failure under
+# distribution shift are different causes with the same symptom, and they are told apart by how
+# the labels were produced.
 
 # %%
 """Score FinBERT against market-derived labels and diagnose what the gap measures."""

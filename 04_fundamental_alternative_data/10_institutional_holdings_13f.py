@@ -65,6 +65,13 @@
 #   the canonical edge artifact through `load_13f_edges` rather than rebuilding it
 #
 # **Data source**: https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets
+#
+# Choosing one filing per manager when the archive holds originals and amendments is the amendment
+# problem in [Bitemporal Data Models and As-Of
+# Queries](https://ml4trading.io/primer/bitemporal-data-models-and-as-of-queries/), which explains
+# how a versioned fact is stored and queried. Aggregating on an identifier rather than a name is
+# the subject of [Time-Valid Security Masters and Identifier
+# Histories](https://ml4trading.io/primer/time-valid-security-masters-and-identifier-histories/).
 
 # %%
 """Institutional Holdings from SEC 13F Bulk Data - analyze top managers and ownership networks."""

@@ -39,6 +39,11 @@
 #
 # Everything here is descriptive. No period is held out, nothing is selected, and a state that
 # looks good is a statement about when returns happened rather than about why.
+#
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers how fast the estimate's uncertainty grows as the sample shrinks, which is what makes the
+# day count beside each slice the first thing to read.
 
 # %% [markdown]
 # ## 1. Setup and protocol

@@ -40,6 +40,11 @@
 #
 # **Companion**: For the ML two-model entry/exit architecture, see
 # [`08_ml_exit_signals`](08_ml_exit_signals.ipynb).
+#
+# [Range-Based Volatility Estimators from OHLC
+# Data](https://ml4trading.io/primer/range-based-volatility-estimators-from-ohlc-data/) covers
+# what the average true range measures and how much more efficient a range estimator is than a
+# close-to-close one, which is what makes an ATR-scaled stop adapt faster than a fixed percentage.
 
 # %% [markdown]
 # ## Setup

@@ -48,6 +48,12 @@
 # - `FRED_API_KEY` environment variable for the live vintage query, which is
 #   the last section so that everything before it runs without a key
 #   (free key at https://fred.stlouisfed.org/docs/api/api_key.html).
+#
+# [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# introduces the three timestamps this notebook checks against each other - when something
+# happened, when it was published, and when a decision reads it - and the rule a feature has to
+# satisfy to be admissible.
 
 # %%
 """Point-in-Time Data Validation."""

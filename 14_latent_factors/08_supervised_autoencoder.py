@@ -57,6 +57,10 @@
 #
 # **Book reference**: Section 14.7 (The stochastic discount factor and the
 # supervised autoencoder models)
+#
+# [Training Neural Networks](https://ml4trading.io/primer/training-neural-networks/) covers what a
+# multi-task loss does to the shared representation, and the mechanics behind the training
+# protocol here - initialization, optimization, early stopping and checkpoint restoration.
 
 # %% [markdown]
 # ## 1. Setup

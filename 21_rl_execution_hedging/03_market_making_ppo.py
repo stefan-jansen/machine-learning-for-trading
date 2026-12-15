@@ -65,6 +65,14 @@
 #   the fill model.
 # - `rl_calibration.CryptoMarketCalibrator`, which fits the GARCH(1,1)
 #   volatility process to hourly `BTCUSDT` bars.
+#
+# [The Policy Gradient Theorem and Actor-Critic
+# Architectures](https://ml4trading.io/primer/policy-gradient-theorem-and-actor-critic-architectures/)
+# covers the algorithm trained here and what observation and reward normalization protect it from.
+# [Reward Shaping and Expected Utility
+# Theory](https://ml4trading.io/primer/reward-shaping-and-expected-utility-theory/) covers how
+# spread income against inventory risk is expressed as one reward, which is the same trade-off the
+# reservation price encodes analytically.
 
 # %% [markdown]
 # ## Setup

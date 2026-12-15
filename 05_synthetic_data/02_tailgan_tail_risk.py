@@ -52,6 +52,12 @@
 # Requires ETF data. The generator clamps outputs to [-1, 1], so returns are
 # divided by their largest absolute value to keep the full tail inside the clamp
 # without saturating it.
+#
+# Value at risk and expected shortfall are estimated from the few observations that fall in the
+# tail, so the error on them is large before any model is involved. [Tail Risk Estimation Under
+# Finite Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/)
+# quantifies that instability, which is the baseline the relative VaR and ES errors here have to
+# be read against.
 
 # %%
 """Tail-GAN: Tail-risk preserving scenario generation (Cont et al., 2022)."""

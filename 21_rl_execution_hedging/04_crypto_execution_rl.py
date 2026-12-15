@@ -61,6 +61,13 @@
 #   `data.load_crypto_perps` and `data.load_crypto_premium`.
 # - `crypto_execution_env.CryptoExecutionEnv`, the environment that replays
 #   those bars.
+#
+# [Markov Decision Processes and Partial
+# Observability](https://ml4trading.io/primer/markov-decision-processes-and-partial-observability/)
+# covers what the Markov assumption requires of a state and what changes when the agent sees only
+# part of it - which is the question the three recorded state variables here raise: the basis, the
+# hours to funding and the previous hour's volume are observable, the resting liquidity behind
+# them is not.
 
 # %% [markdown]
 # ## Setup

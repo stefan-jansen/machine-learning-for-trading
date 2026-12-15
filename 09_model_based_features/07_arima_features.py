@@ -45,6 +45,12 @@
 # **Prerequisites**
 #
 # `01_visual_diagnostics` for stationarity and for the ACF and the Ljung-Box test.
+#
+# [Autoregressive Moving Average and ARIMA Foundations for Feature
+# Engineering](https://ml4trading.io/primer/autoregressive-moving-average-and-arima-foundations-for-feature-engineering/)
+# covers the model family, what the differencing order does, and how an order is selected. [ACF
+# and PACF Interpretation](https://ml4trading.io/primer/acf-and-pacf-interpretation/) is the
+# reading skill the order proposal rests on - which of the two plots cuts off, and at what lag.
 
 # %% [markdown]
 # ## Setup

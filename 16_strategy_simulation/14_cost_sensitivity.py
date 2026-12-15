@@ -46,6 +46,14 @@
 #
 # - `01_backtest_first_principles`, which builds the strategy. The helper `_etf_baseline.py`
 #   reproduces its weights and returns so this notebook does not restate them.
+#
+# [Trading Costs: Spread, Slippage, and Market
+# Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/) explains
+# which parts of the cost are knowable in advance and which are not, which is why a range is the
+# honest input. [Turnover as a Cost Survival
+# Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/) derives the
+# turnover-times-fee estimate of annual drag that the exact simulator result is reconciled
+# against.
 
 # %%
 """How far the cost assumption can be wrong before the ETF momentum baseline stops working."""

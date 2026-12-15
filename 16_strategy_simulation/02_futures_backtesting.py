@@ -46,6 +46,11 @@
 # - Ch2 NB 05 ([`05_futures_session_aggregation`](../02_financial_data_universe/05_futures_session_aggregation.ipynb)): Session boundaries (4 PM CT)
 # - Ch2 NB 06 ([`06_futures_continuous`](../02_financial_data_universe/06_futures_continuous.ipynb)): Continuous contract construction
 # - Ch16 NB 01-03: Backtesting first principles and ml4t-backtest basics
+#
+# [Trading Costs: Spread, Slippage, and Market
+# Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/) covers
+# the cost components a per-contract fee has to stand in for, and the arithmetic that converts
+# between a fixed charge per contract and a rate on traded value.
 
 # %% [markdown]
 # ## Setup

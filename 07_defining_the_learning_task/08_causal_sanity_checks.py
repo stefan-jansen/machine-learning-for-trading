@@ -67,6 +67,14 @@
 #
 # **Prerequisites**: Notebooks [`05_signal_evaluation`](05_signal_evaluation.ipynb) and [`06_ic_inference`](06_ic_inference.ipynb)
 # introduce IC analysis; [`07_multiple_testing`](07_multiple_testing.ipynb) motivates the horizon expansion.
+#
+# [Causality, Confounding, and Why Good Signals Can Be
+# Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+# defines the confounder, mediator and collider vocabulary the mechanism hypotheses are stated in,
+# and works through the collider case demonstrated below. [Momentum and Mean
+# Reversion](https://ml4trading.io/primer/momentum-and-mean-reversion/) covers the two features
+# under test - the 12-1 construction, the horizon at which reversal lives, and the mechanisms each
+# is supposed to reflect.
 
 # %% tags=[]
 """Mechanism Plausibility Checks for Feature Triage."""

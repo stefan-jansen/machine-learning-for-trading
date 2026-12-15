@@ -57,6 +57,13 @@
 # - Pre-filtered by symbol (no ITCH stock_locate mapping needed)
 #
 # ---
+#
+# The gap between a midprice markout and an executable one is a microstructure effect, not a
+# modelling choice. [Microstructure Noise and Bid-Ask
+# Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/) explains where
+# that gap comes from, and [Limit Order Book Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) covers
+# the queue dynamics that decide whether a resting order is filled at all.
 
 # %% [markdown]
 # ## Setup

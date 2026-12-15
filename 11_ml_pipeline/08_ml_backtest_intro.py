@@ -46,6 +46,11 @@
 # Production backtesting with proper execution modeling, slippage, and risk
 # management is covered in *Chapter 16*. Portfolio construction with turnover
 # constraints is *Chapter 17*; transaction-cost modeling is *Chapter 18*.
+#
+# A model fitted to minimize squared error, reported by information coefficient and judged by net
+# Sharpe is being measured three different ways. [Loss Functions, Error Metrics, and What They
+# Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/) separates
+# those three layers and explains why an improvement in one need not show up in the next.
 
 # %% tags=[]
 """From Signals to Returns: The Reality Check - a pedagogical backtest of ranking signals net of cost."""

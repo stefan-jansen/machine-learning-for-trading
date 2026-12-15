@@ -45,6 +45,11 @@
 # **Prerequisites**: Run `02_supply_chain_kg_construction.py` first to populate Neo4j
 # and ensure the 13F parquet artifacts exist under `data/equities/positioning/13f`
 # (produced by `data/equities/positioning/13f_download.py`).
+#
+# [Graph Centrality as a Structural Risk
+# Signal](https://ml4trading.io/primer/graph-centrality-as-a-structural-risk-signal/) defines the
+# topology measures computed here and says what each one is evidence of, which is what separates a
+# concentration feature from a size feature once both are columns in the same matrix.
 
 # %%
 """Knowledge Graph Features for Machine Learning - transform KG artifacts into ML-ready features."""

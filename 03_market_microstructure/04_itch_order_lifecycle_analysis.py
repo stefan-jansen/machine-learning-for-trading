@@ -52,6 +52,11 @@
 #   it populated. Everything before it needs only the parsed messages.
 #
 # ---
+#
+# [Limit Order Book Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) walks
+# through the order lifecycle this notebook measures, and why queue position decides whether a
+# resting order is likely to be filled or withdrawn.
 
 # %% [markdown]
 # ## What an order's life story is good for

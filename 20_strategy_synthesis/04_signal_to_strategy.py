@@ -36,6 +36,14 @@
 # **Book Reference**: Chapter 20, Section 20.4 (From signals to strategies)
 #
 # **Prerequisites**: Run [`01_aggregate_synthesis`](01_aggregate_synthesis.ipynb) first.
+#
+# [From Information Coefficient to Information
+# Ratio](https://ml4trading.io/primer/from-information-coefficient-to-information-ratio/) states
+# the Fundamental Law relation this notebook measures the realized version of, and explains why
+# breadth counts independent bets rather than positions. [Holdout Decay and Failure-Mode
+# Diagnosis](https://ml4trading.io/primer/holdout-decay-and-failure-mode-diagnosis/) covers
+# whether a translation that worked on validation persisting is the right question to ask of the
+# holdout column.
 
 # %%
 """Ch20 Translation to Strategy — IC-to-Sharpe gap with holdout closure."""

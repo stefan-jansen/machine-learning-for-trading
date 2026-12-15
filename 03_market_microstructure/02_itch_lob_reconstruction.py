@@ -52,6 +52,11 @@
 #
 # **Output**: per-second LOB snapshots saved to
 # `03_market_microstructure/output/nasdaq_itch/order_book/{SYMBOL}/lob_snapshots.parquet`.
+#
+# [Limit Order Book Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) explains
+# the object this notebook rebuilds - resting orders, the queue behind each price, and the order
+# lifecycle a reconstruction has to follow - for a reader who has not worked with a book before.
 
 # %% [markdown]
 # ## Setup

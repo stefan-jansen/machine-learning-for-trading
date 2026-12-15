@@ -40,6 +40,13 @@
 # ## References
 # - Bergstra & Bengio (2012). "Random Search for Hyper-Parameter Optimization"
 # - Akiba et al. (2019). "Optuna: A Next-generation HPO Framework"
+#
+# [Selection Bias in Model Tuning: Why Your Best Validation Score
+# Lies](https://ml4trading.io/primer/selection-bias-in-model-tuning-why-your-best-validation-score-lies/)
+# explains the divergence measured here as trials accumulate, and the search-space accounting that
+# prices it. [Bayesian Hyperparameter Optimization Under Temporal
+# Dependence](https://ml4trading.io/primer/bayesian-hyperparameter-optimization-under-temporal-dependence/)
+# covers what the sampler can exploit, which is what decides the comparison.
 
 # %% [markdown]
 # ## 1. Setup

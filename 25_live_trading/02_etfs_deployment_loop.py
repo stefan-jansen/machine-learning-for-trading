@@ -76,6 +76,12 @@
 #   `case_studies/etfs/run_log/registry.db`.
 # - Alpaca paper credentials in `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`
 #   (free at <https://app.alpaca.markets/paper>).
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers what steps 2 and 5 have to get right - recomputing features on an extended panel and
+# scoring the latest cross-section is an offline and an online computation of the same quantity,
+# and the point-in-time join is what keeps them the same quantity.
 
 # %%
 """Refresh, refit, predict, stage a paper basket, and persist its audit record."""

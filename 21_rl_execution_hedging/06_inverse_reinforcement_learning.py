@@ -63,6 +63,12 @@
 # - `02_optimal_execution_ppo`, for implementation shortfall, TWAP and the
 #   pacing action this notebook's demonstrations are recorded in.
 # - `rl_environments.ExecutionEnv` and `rl_calibration.CryptoMarketCalibrator`.
+#
+# [Reward Shaping and Expected Utility
+# Theory](https://ml4trading.io/primer/reward-shaping-and-expected-utility-theory/) covers the
+# reward hypothesis this notebook runs backwards, and the transformations that leave a reward's
+# optimal policy unchanged - which is why inferred weights describe what covaries with the
+# demonstrations rather than identify a unique objective.
 
 # %%
 """Inverse reinforcement learning for execution - infer a reward from demonstrated trades."""

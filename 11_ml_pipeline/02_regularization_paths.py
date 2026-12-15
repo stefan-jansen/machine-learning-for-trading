@@ -49,6 +49,13 @@
 #   (Ch8) and labels at `case_studies/etfs/labels/fwd_ret_21d.parquet` (Ch7).
 #
 # **Downstream**: Ch12 (gradient boosting), Ch16-17 (backtesting + portfolio).
+#
+# [Regularization Geometry: How Ridge, Lasso, and Elastic Net Actually
+# Work](https://ml4trading.io/primer/regularization-geometry-how-ridge-lasso-and-elastic-net-actually-work/)
+# explains why an L1 penalty sets coefficients to zero while an L2 penalty shrinks them, and why
+# correlated financial features favor Ridge or Elastic Net. [The Bias-Variance
+# Tradeoff](https://ml4trading.io/primer/the-bias-variance-tradeoff/) covers the decomposition the
+# penalty is trading along.
 
 # %% [markdown] tags=[]
 # ## Setup

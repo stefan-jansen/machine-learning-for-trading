@@ -46,6 +46,13 @@
 # `08_garch_volatility` for a point-estimate volatility model and for the filter-forward
 # construction this notebook's cost forces it to approximate. `09_har_rough_volatility` for
 # the Garman-Klass estimator used as the target here.
+#
+# [Uncertainty as a Feature](https://ml4trading.io/primer/uncertainty-as-a-feature/) sets out what
+# a width or an interval contributes beyond the point estimate, and the difference between a
+# filtered and a smoothed uncertainty. [Bayesian Inference and MCMC for Time
+# Series](https://ml4trading.io/primer/bayesian-inference-and-mcmc-for-time-series/) explains
+# where the posterior comes from, why a latent-state volatility model needs sampling, and which
+# diagnostics say the sampler converged.
 
 # %% [markdown]
 # ## Setup

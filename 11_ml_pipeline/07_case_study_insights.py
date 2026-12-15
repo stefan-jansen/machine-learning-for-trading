@@ -41,6 +41,13 @@
 # **Prerequisites**: each case study's `06_linear.py` pipeline has populated
 # `run_log/registry.db` for the linear family. Teaching notebooks NB01-NB06
 # cover the underlying techniques.
+#
+# The comparison across families turns on what each penalty does to the coefficients, which is why
+# sparsity and sign consistency are the diagnostics reported. [Regularization Geometry: How Ridge,
+# Lasso, and Elastic Net Actually
+# Work](https://ml4trading.io/primer/regularization-geometry-how-ridge-lasso-and-elastic-net-actually-work/)
+# explains that behavior, including what happens as the feature count grows relative to the
+# sample.
 
 # %% tags=[]
 """Case Study Insights: Linear - cross-case-study aggregation from the registry."""

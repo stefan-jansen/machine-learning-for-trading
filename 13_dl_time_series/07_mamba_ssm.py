@@ -66,6 +66,12 @@
 # Read it as a sketch of the selective-state-space idea, not as a drop-in replacement.
 #
 # **Prerequisites**: ETF features (`case_studies/etfs/`)
+#
+# [State-Space Models: From Kalman Intuition to
+# Mamba](https://ml4trading.io/primer/state-space-models-from-kalman-intuition-to-mamba/) builds
+# the recurrence written out here from the classical linear state-space form, explains why a
+# linear update can be swept in parallel, and says what "selective" adds to a fixed-parameter
+# model.
 
 # %%
 """Simplified Selective State Space Model - pedagogical Mamba implementation for return prediction."""

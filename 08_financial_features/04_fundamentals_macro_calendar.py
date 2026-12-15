@@ -51,6 +51,12 @@
 # | ETFs (`etfs`) | Calendar encodings, macro regimes |
 # | US Firm Characteristics (`us_firm_characteristics`) | All fundamental factors |
 # | S&P 500 Equity+Options (`sp500_equity_option_analytics`) | Macro + VIX regime |
+#
+# Every integrity rule in this notebook - the as-of join, the publication lag, the forward fill,
+# the inflated sample size - comes from one idea. [Point-in-Time Feature Construction and Data
+# Vintages](https://ml4trading.io/primer/point-in-time-feature-construction-and-data-vintages/)
+# separates the dates involved and shows how a join keyed on when a value became known differs
+# from one keyed on the period it describes.
 
 # %%
 """Slow Features and Context: fundamentals, macro and calendar features that condition faster signals."""

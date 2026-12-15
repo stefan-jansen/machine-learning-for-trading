@@ -61,6 +61,11 @@
 #   partitioned). Loaded via `load_nasdaq100_bars`.
 # - Companion: `11_algoseek_taq_eda` for the underlying tick-level stream
 #   these bars summarize.
+#
+# The trade-bucket fields report how much volume arrived on each side, which is a signing decision
+# the vendor made for you. [Trade Signing and the Lee-Ready
+# Algorithm](https://ml4trading.io/primer/trade-signing-and-the-lee-ready-algorithm/) explains how
+# that direction is inferred and how accurate the inference is.
 
 # %%
 """NASDAQ-100 Minute Bars EDA — exploring AlgoSeek TAQ minute bar microstructure fields."""

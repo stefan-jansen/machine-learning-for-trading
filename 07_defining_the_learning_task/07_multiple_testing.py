@@ -52,6 +52,16 @@
 #   the BH/Holm/Rademacher corrections here.
 # - Familiarity with the family-wise error rate (FWER) and false discovery
 #   rate (FDR), and with the Sharpe ratio's distribution under selection.
+#
+# Three primers cover separate pieces of this. [Multiple Testing and the Researcher's
+# Trap](https://ml4trading.io/primer/multiple-testing-and-the-researchers-trap/) explains why the
+# best of many candidates is biased upward even when every test is correct; [Multiple Testing in
+# Factor Research: The Search Tax on
+# Discovery](https://ml4trading.io/primer/multiple-testing-in-factor-research-the-search-tax-on-discovery/)
+# sets out the corrections used below and what each of them controls; and [Multiple Testing,
+# Replication, and the Factor Zoo After the Replication
+# Wars](https://ml4trading.io/primer/multiple-testing-replication-and-the-factor-zoo-after-the-replication-wars/)
+# covers the replication evidence behind the stricter thresholds.
 
 # %% tags=[]
 """Multiple Testing - Bonferroni, FDR, and deflated Sharpe corrections for strategy evaluation."""

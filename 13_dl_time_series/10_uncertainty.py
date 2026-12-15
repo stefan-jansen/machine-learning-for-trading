@@ -53,6 +53,14 @@
 # **Book Reference**: Chapter 13, Section 13.8 (Quantifying prediction uncertainty)
 #
 # **Prerequisites**: ETF features (`case_studies/etfs/`)
+#
+# [Uncertainty Estimation and Calibration for Deep Time Series
+# Models](https://ml4trading.io/primer/uncertainty-estimation-and-calibration-for-deep-time-series-models/)
+# covers both methods built here, what each one's spread is the spread of, and how calibration is
+# checked. [Conformal Prediction in Finance: Coverage, Exchangeability, and
+# Drift](https://ml4trading.io/primer/conformal-prediction-in-finance-coverage-exchangeability-and-drift/)
+# covers the third step - the coverage guarantee, and the exchangeability assumption this setup
+# does not fully satisfy.
 
 # %%
 """Prediction Uncertainty - implement MC Dropout and Deep Ensembles for confidence estimation."""

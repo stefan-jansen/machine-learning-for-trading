@@ -73,6 +73,15 @@
 #
 # **Prerequisites**: [`03_econml_dml`](03_econml_dml.ipynb) for DML methodology;
 # crypto premium data from Ch2 data pipeline
+#
+# [Why Orthogonalization Works: The Mechanism Behind Double Machine
+# Learning](https://ml4trading.io/primer/why-orthogonalization-works-the-mechanism-behind-double-machine-learning/)
+# covers the estimator and its cross-fitting. [Interference, Spillovers, and SUTVA Violations in
+# Financial
+# Markets](https://ml4trading.io/primer/interference-spillovers-and-sutva-violations-in-financial-markets/)
+# covers the failure mode listed in the design contract: nineteen perpetuals in one bar are not
+# nineteen independent units, and cross-symbol contagion breaks the assumption the standard error
+# is built on.
 
 # %% [markdown]
 # ## 1. Setup and Imports

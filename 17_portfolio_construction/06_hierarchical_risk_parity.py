@@ -33,6 +33,14 @@
 # Risk Parity)
 #
 # **Prerequisites**: `02_mean_variance_optimization`, ETF price data
+#
+# [Hierarchical Risk Parity: Clustering, Quasi-Diagonalization, and Recursive
+# Bisection](https://ml4trading.io/primer/hierarchical-risk-parity-clustering-quasi-diagonalization-and-recursive-bisection/)
+# walks the three stages implemented here and explains what each one contributes. [Estimation
+# Error and the Markowitz
+# Curse](https://ml4trading.io/primer/estimation-error-and-the-markowitz-curse/) covers the
+# fragility the method is designed around, which is also what the assets-to-observations ratio is
+# tracking.
 
 # %% [markdown]
 # ## 1. Setup and Imports

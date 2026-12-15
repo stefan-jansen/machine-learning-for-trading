@@ -44,6 +44,11 @@
 # **Prerequisites**
 #
 # `01_visual_diagnostics` for the ADF test and what stationarity means.
+#
+# [Fractional Differencing: Keeping Memory Without Keeping the Unit
+# Root](https://ml4trading.io/primer/fractional-differencing-keeping-memory-without-keeping-the-unit-root/)
+# derives the weights used here, explains the fixed-width truncation and the validity mask, and
+# goes through choosing the order.
 
 # %% [markdown]
 # ## Setup

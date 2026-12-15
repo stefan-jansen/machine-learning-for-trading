@@ -55,6 +55,11 @@
 # in any backtest that relies on this kind of classification.
 #
 # ---
+#
+# [Trade Signing and the Lee-Ready
+# Algorithm](https://ml4trading.io/primer/trade-signing-and-the-lee-ready-algorithm/) derives the
+# rule this notebook scores: why direction has to be inferred at all, what the quote and tick
+# tests each contribute, and how timestamp alignment changes the answer.
 
 # %% [markdown]
 # ## Setup

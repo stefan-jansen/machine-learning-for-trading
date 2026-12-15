@@ -40,6 +40,14 @@
 #
 # **Data**: Canonical ETF panel via `data.load_etfs()` for SPY, EFA, EEM, AGG,
 # TLT, GLD, VNQ; window 2007-01-01 to 2024-01-01.
+#
+# [Stress Testing and Reverse Stress Testing for Systematic
+# Portfolios](https://ml4trading.io/primer/stress-testing-and-reverse-stress-testing-for-systematic-portfolios/)
+# covers the three scenario families used here - historical replay, hand-authored shocks,
+# simulation - and what each one can establish. [Tail Risk Estimation Under Finite
+# Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers how
+# fat-tailed draws change a loss quantile and how precisely the simulated expected shortfall is
+# pinned down.
 
 # %% [markdown]
 # ## Setup

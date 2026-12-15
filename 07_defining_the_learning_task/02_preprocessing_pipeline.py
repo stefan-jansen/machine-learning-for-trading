@@ -51,6 +51,14 @@
 #
 # - **Input**: Raw datasets from data loaders
 # - **Output**: In-memory cleaned DataFrames (teaching demonstration, not persisted)
+#
+# Fitting a scaler on the full sample is a leak introduced by preprocessing rather than by data.
+# [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# classifies it that way and gives the rule the split-aware preprocessor enforces, while
+# [Walk-Forward Validation for Time
+# Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/) explains the fold
+# structure the refit demonstration iterates over.
 
 # %%
 """Preprocessing Pipeline - Clean datasets with split-aware processing."""

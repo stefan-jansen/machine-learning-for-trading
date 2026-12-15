@@ -46,6 +46,14 @@
 # **Prerequisites:** Read [`03_market_impact_calibration`](03_market_impact_calibration.ipynb) for impact assumptions
 # and [`05_almgren_chriss_optimal_execution`](05_almgren_chriss_optimal_execution.ipynb) for the transition from control
 # algorithms to explicit cost-risk optimization.
+#
+# [Implementation Shortfall and Transaction Cost
+# Analysis](https://ml4trading.io/primer/implementation-shortfall-and-transaction-cost-analysis/)
+# covers what it means to score a fill against a benchmark, and how the volume-weighted average
+# price differs from an arrival-price benchmark. [Square-Root Market Impact and
+# Participation-Based Cost
+# Models](https://ml4trading.io/primer/square-root-market-impact-and-participation-based-cost-models/)
+# covers the impact charge applied to each interval's available volume.
 
 # %% [markdown]
 # ## Why TWAP and VWAP?

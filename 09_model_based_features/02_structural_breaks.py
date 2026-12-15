@@ -53,6 +53,12 @@
 #
 # `01_visual_diagnostics` for stationarity testing and the ADF test. Familiarity with
 # hypothesis testing and with reading a p-value.
+#
+# [Structural Break Diagnostics and Time-Since-Break
+# Features](https://ml4trading.io/primer/structural-break-diagnostics-and-time-since-break-features/)
+# covers the progression this notebook follows - one break, several breaks, and online monitoring
+# - and argues why a break diagnostic is usually more useful as a conditioning feature than as a
+# one-off verdict.
 
 # %% [markdown]
 # ## Setup

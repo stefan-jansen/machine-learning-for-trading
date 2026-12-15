@@ -32,6 +32,11 @@
 #
 # **Prerequisites**: Each case study must have a `config/setup.yaml` defining
 # the trading setup, universe, evaluation protocol, and cost model.
+#
+# The protocol columns summarized here - window type, fold count, buffer, holdout - are the
+# parameters of one scheme. [Walk-Forward Validation for Time
+# Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/) explains what
+# each of them controls, for a reader meeting the table before the chapter that builds it.
 
 # %%
 """Case Study Overview: Cross-strategy summary for Chapter 6."""

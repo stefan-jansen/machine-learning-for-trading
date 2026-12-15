@@ -57,6 +57,11 @@
 #   (Hive-partitioned), loaded via `load_nasdaq100_bars`.
 # - Companion: `13_algoseek_minute_bars_eda` for raw-bar microstructure
 #   schema.
+#
+# Separating a jump from diffusion rests on what minute-bar returns measure, and part of what they
+# measure is the bounce between quotes. [Microstructure Noise and Bid-Ask
+# Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/) explains that
+# noise component and what it does to a variance estimate.
 
 # %%
 """Lee–Mykland jump detection on AlgoSeek minute bars."""

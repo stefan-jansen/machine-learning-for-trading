@@ -60,6 +60,14 @@
 # ## Related Notebooks
 # - `04_bert_finetuning.py` / `06_finbert_cross_dataset.py` — FinBERT model details.
 # - `07_news_return_signals.py` — analogous workflow on headlines instead of filings.
+#
+# An MD&A section is far longer than the window a standard encoder reads, and [When Long-Context
+# Encoders Earn Their
+# Keep](https://ml4trading.io/primer/when-long-context-encoders-earn-their-keep/) explains where
+# that limit comes from and when a longer-context model is worth its cost. [Coverage-Aware
+# Evaluation and Event-Time Alignment for Text
+# Signals](https://ml4trading.io/primer/coverage-aware-evaluation-and-event-time-alignment-for-text-signals/)
+# covers the filing-date anchor and the evaluation that follows from quarterly, sparse coverage.
 
 # %%
 """SEC Filing Text Signals - FinBERT sentiment and embedding-based alpha factors."""

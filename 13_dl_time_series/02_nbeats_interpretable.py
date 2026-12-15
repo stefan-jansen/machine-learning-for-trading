@@ -49,6 +49,13 @@
 #
 # **Prerequisites**: `01_core_architectures`; ETF price data via the `load_etfs()`
 # canonical loader.
+#
+# The seasonal block constrains its output to a sum of sine waves, and [Fourier Transform
+# Foundations](https://ml4trading.io/primer/fourier-transform-foundations/) explains what that
+# basis can represent and how amplitude at a period is read. [Stationarity and Unit
+# Roots](https://ml4trading.io/primer/stationarity-and-unit-roots/) covers the problem the last
+# section measures - a trending price series leaves the range the model was fitted on, which is a
+# property of the level rather than of the architecture.
 
 # %%
 """Interpretable Forecasting with N-BEATS - trend and seasonality decomposition."""

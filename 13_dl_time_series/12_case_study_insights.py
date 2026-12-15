@@ -57,6 +57,12 @@
 # (`dl_lstm.py`, `dl_nlinear.py`, `dl_tsmixer.py`, `dl_tcn.py`, `dl_patchtst.py`)
 # have populated that study's `run_log/registry.db` for the `deep_learning` family. The
 # linear, GBM, and TabM baselines come from Ch11-Ch12 pipelines.
+#
+# [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/) defines
+# the statistic every comparison here is made in, and [Walk-Forward Validation for Time
+# Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/) covers the
+# fold-level against pooled distinction the reading warning turns on - why a spread across folds
+# describes the folds rather than bounding the estimate.
 
 # %%
 """Case Study Insights: Deep Learning cross-case-study registry aggregation."""

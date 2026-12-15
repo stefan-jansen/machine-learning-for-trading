@@ -41,6 +41,11 @@
 # **Prerequisites**: [`01_unified_framework_demo`](01_unified_framework_demo.ipynb) for the shared
 # `Strategy` interface. An Alpaca paper account and `ALPACA_API_KEY` / `ALPACA_SECRET_KEY` are
 # needed only for the live path, which is off by default.
+#
+# [Champion-Challenger Evaluation and Shadow Mode in Trading
+# Systems](https://ml4trading.io/primer/champion-challenger-evaluation-and-shadow-mode-in-trading-systems/)
+# covers the rollout stages a strategy passes through and where shadow mode sits among them, which
+# is what makes logging an order instead of sending it a stage rather than a limitation.
 
 # %%
 """Connect ml4t strategies to Alpaca with shadow-mode risk controls."""

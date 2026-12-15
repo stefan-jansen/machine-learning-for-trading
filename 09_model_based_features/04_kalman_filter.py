@@ -49,6 +49,12 @@
 #
 # Matrix multiplication and inversion. `01_visual_diagnostics` for what a stationary series
 # is, which is what the innovation below is supposed to be.
+#
+# [State-Space Models and Kalman Filtering for Feature
+# Engineering](https://ml4trading.io/primer/state-space-models-and-kalman-filtering-for-feature-engineering/)
+# writes out the notation this notebook uses, separates the predict and update steps, and covers
+# both features built from the recursion - the innovation and the state uncertainty - as well as
+# the dynamic hedge ratio at the end.
 
 # %% [markdown]
 # ## Setup

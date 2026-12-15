@@ -63,6 +63,14 @@
 # - **Upstream**: [`06_fred_macro_eda`](06_fred_macro_eda.ipynb), `data/macro/download.py`
 # - **Downstream**: `08_financial_features/04_fundamentals_macro_calendar.py` (macro regime features)
 # - **Related**: [`09_onchain_fundamentals`](09_onchain_fundamentals.ipynb) (crypto fundamentals)
+#
+# [Point-in-Time Feature Construction and Data
+# Vintages](https://ml4trading.io/primer/point-in-time-feature-construction-and-data-vintages/)
+# covers both halves of this notebook: an as-of join keyed on the date a value became known, and
+# the vintage problem that Part 6 runs into when a revised series replaces the one that was
+# published. [Bitemporal Data Models and As-Of
+# Queries](https://ml4trading.io/primer/bitemporal-data-models-and-as-of-queries/) gives the
+# schema that makes such a join possible in the first place.
 
 # %%
 """Macro Data Alignment - align multi-frequency macro data for daily trading models with PIT correctness."""

@@ -85,6 +85,14 @@
 # | Effect modifiers (X)      | None; the target here is a constant ATE, and `04_dml_crypto_regime` uses X for regime heterogeneity |
 # | Identification assumption | The synthetic DGP is fully observed, so there is no unobserved confounding by design    |
 # | Main failure mode         | None in identification; this is an API smoke test, not an empirical finding             |
+#
+# [Causality, Confounding, and Why Good Signals Can Be
+# Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+# covers the three structures - confounder, collider, mediator - that decide which variables
+# belong in the controls argument each API here expects. [Potential Outcomes and the Rubin Causal
+# Model](https://ml4trading.io/primer/potential-outcomes-and-the-rubin-causal-model/) defines the
+# estimand vocabulary the comparison turns on, including what changes when a continuous treatment
+# is binarized.
 
 # %% [markdown]
 # ## Setup

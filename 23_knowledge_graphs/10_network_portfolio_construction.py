@@ -36,6 +36,14 @@
 # Requires the US equities dataset (3,199 current and delisted securities).
 #
 # Based on: Konstantinov et al. (2023) - Financial Networks
+#
+# [Statistical Financial Networks and Filtered Correlation
+# Graphs](https://ml4trading.io/primer/statistical-financial-networks-and-filtered-correlation-graphs/)
+# covers the Mantegna distance and the minimum spanning tree built here, and what the filtering
+# keeps and discards. [Graph Centrality as a Structural Risk
+# Signal](https://ml4trading.io/primer/graph-centrality-as-a-structural-risk-signal/) covers the
+# centrality measures the allocation underweights on, and the sense in which a central node is
+# exposed.
 
 # %%
 """Financial networks for portfolio construction and shock-sensitivity analysis."""

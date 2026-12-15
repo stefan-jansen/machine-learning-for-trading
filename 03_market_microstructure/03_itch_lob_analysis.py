@@ -69,6 +69,12 @@
 # - Parsed ITCH messages from `01_itch_parser`, for the imbalance built in Section 4.
 #
 # ---
+#
+# Spread, depth at the touch and imbalance are all read off the book's structure. [Limit Order
+# Book Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) sets out
+# what that structure is and what visible depth does and does not tell you about available
+# liquidity.
 
 # %% [markdown]
 # ## Setup

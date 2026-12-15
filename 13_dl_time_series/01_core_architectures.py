@@ -42,6 +42,10 @@
 # See Hochreiter and Schmidhuber (1997) for the original LSTM formulation.
 #
 # **Prerequisites**: ETF price data (via the `load_etfs()` canonical loader).
+#
+# [Training Neural Networks](https://ml4trading.io/primer/training-neural-networks/) covers what
+# the four networks here have in common - what a layer computes, how gradients update it, and what
+# a training-loss curve does and does not say about held-out error.
 
 # %%
 """Core Deep Learning Architectures - compare MLP, CNN, LSTM, and GRU for return prediction."""

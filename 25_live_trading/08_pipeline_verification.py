@@ -42,6 +42,11 @@
 #
 # **Prerequisites**: [`01_unified_framework_demo`](01_unified_framework_demo.ipynb) for the
 # single-stage version of this comparison.
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers each layer the gates here check separately - the feature computation, the prediction and
+# the sizing - and why a difference in any one of them is a defect rather than a tolerance.
 
 # %%
 """Pipeline Verification: stage-by-stage backtest vs live parity checks."""

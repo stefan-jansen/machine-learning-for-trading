@@ -41,6 +41,15 @@
 #
 # **Prerequisites**: The ETF case study (`case_studies/etfs/`) must have been run
 # to produce `run_log/backtest/<hash>/daily_returns.parquet`.
+#
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers what the headline statistic measures and how wide its sampling distribution is, which is
+# the first thing a rolling window makes visible. [Sharpe Ratio Under Autocorrelation and
+# Non-Normal
+# Returns](https://ml4trading.io/primer/sharpe-ratio-under-autocorrelation-and-non-normal-returns/)
+# covers what the square-root-of-time annualization assumes, and what to do when daily portfolio
+# returns are serially dependent.
 
 # %%
 """Compute risk-return metrics, drawdowns, and stress-period analysis for ETF portfolios."""

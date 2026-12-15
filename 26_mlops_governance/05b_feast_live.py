@@ -40,6 +40,11 @@
 # rules you can read is how you find that out.
 #
 # **Prerequisites**: `pip install 'feast>=0.40'` (included in the `[mlops]` extra).
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers what each Feast declaration below means - the timestamp field, the entity key, the time
+# to live - and why a wrong one produces a store that answers every query and answers it wrong.
 
 # %%
 """Feature Store with Feast: the same retrievals as notebook 05, checked against it."""

@@ -40,6 +40,11 @@
 # Nothing below imports a feature store. The tasks are done directly against the case study's
 # own Parquet files, so what a store automates stays visible. `05b_feast_live` runs the same
 # workflow through Feast.
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers every task below - the entity and timestamp declarations, the point-in-time join, the
+# as-of retrieval a live system makes, and what a store automates once the rules are written down.
 
 # %%
 """Feature Store Patterns on Real Case-Study Artifacts: point-in-time joins, as-of serving, and the skew between them."""

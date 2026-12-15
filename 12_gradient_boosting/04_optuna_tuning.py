@@ -37,6 +37,11 @@
 # ## Cross-References
 # - **Section 12.4**: TPE, pruning, GBM tuning strategy, time-series-aware tuning
 # - **Related**: `07_hpo_comparison` (grid vs Optuna), `06_optuna_multi_asset` (multi-objective)
+#
+# [Bayesian Hyperparameter Optimization Under Temporal
+# Dependence](https://ml4trading.io/primer/bayesian-hyperparameter-optimization-under-temporal-dependence/)
+# explains what the sampler is doing between trials, what pruning gives up, and why a financial
+# search has to be evaluated across walk-forward folds rather than on one split.
 
 # %% [markdown]
 # ## 1. Setup

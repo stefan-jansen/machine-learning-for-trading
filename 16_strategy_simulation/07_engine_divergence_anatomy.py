@@ -53,6 +53,11 @@
 #   artifacts this notebook reads. Nothing here re-fits a model; the signals arrive precomputed and
 #   are held fixed throughout.
 # - `06_framework_parity`, which shows the same two-implementation gap without decomposing it.
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# enumerates the contract terms this notebook varies one at a time, and explains why each one
+# moves a result that the signal cannot account for.
 
 # %%
 """Anatomy of Engine Divergence - how execution mechanics change backtest results."""

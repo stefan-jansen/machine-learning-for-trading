@@ -58,6 +58,13 @@
 #
 # **Next**: [`07_stochastic_discount_factor`](07_stochastic_discount_factor.ipynb)
 # learns the pricing object directly instead of using the three-stage adapter.
+#
+# [Conditional Factor Structure: Why Characteristics Predict
+# Loadings](https://ml4trading.io/primer/conditional-factor-structure-why-characteristics-predict-loadings/)
+# covers the structure the beta network generalizes, which is what makes this a factor model
+# rather than a black-box regression. [Training Neural
+# Networks](https://ml4trading.io/primer/training-neural-networks/) covers the training machinery
+# - early stopping, validation selection, ensembling - that the evaluation contract depends on.
 
 # %% [markdown]
 # ## 1. Setup

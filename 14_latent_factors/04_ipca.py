@@ -50,6 +50,12 @@
 #
 # **Next**: [`05_rp_pca`](05_rp_pca.ipynb) changes the Stage 1 objective to
 # emphasize priced variation.
+#
+# [Conditional Factor Structure: Why Characteristics Predict
+# Loadings](https://ml4trading.io/primer/conditional-factor-structure-why-characteristics-predict-loadings/)
+# sets out the model implemented here - characteristics mapped linearly to exposures, the
+# alternating least-squares estimation, and what the rotation invariance means for comparing a
+# recovered loading space to the true one.
 
 # %% [markdown]
 # ## 1. Setup

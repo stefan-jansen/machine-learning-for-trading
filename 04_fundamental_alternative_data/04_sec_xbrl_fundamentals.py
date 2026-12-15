@@ -122,6 +122,14 @@
 #
 # - **Related**: [`02_sec_filing_explorer`](02_sec_filing_explorer.ipynb) (individual company SEC filings)
 # - **Downstream**: `08_financial_features/04_fundamentals_macro_calendar.py` (factor engineering)
+#
+# Three primers cover the ground this notebook assumes. [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# states the admissibility rule the as-of query enforces; [Bitemporal Data Models and As-Of
+# Queries](https://ml4trading.io/primer/bitemporal-data-models-and-as-of-queries/) explains why a
+# fact needs two time axes and how a query over both is written; and [XBRL Fundamentals in
+# Practice](https://ml4trading.io/primer/xbrl-fundamentals-in-practice/) explains what a concept,
+# a unit and a frame are in the API this panel is assembled from.
 
 # %%
 """SEC XBRL Fundamentals — analyze quarterly fundamentals from the canonical xbrl_download.py output."""

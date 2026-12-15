@@ -73,6 +73,12 @@
 # - **Paper**: Yoon, J., Jarrett, D., & van der Schaar, M. (2019).
 #   "Time-series Generative Adversarial Networks." NeurIPS 2019.
 # - **Official Code**: https://github.com/jsyoon0823/TimeGAN
+#
+# Judging generated returns means knowing what real ones look like. [Stylized Facts of Financial
+# Time Series for Simulation and
+# Validation](https://ml4trading.io/primer/stylized-facts-of-financial-time-series-for-simulation-and-validation/)
+# lists the properties a synthetic series has to reproduce and the diagnostics that check each
+# one.
 
 # %%
 """TimeGAN — Time-series Generative Adversarial Networks."""

@@ -48,6 +48,11 @@
 #
 # - `02_mean_variance_optimization`, for covariance estimation and its instability.
 # - Basic probability: expectation, variance, and the log of a product.
+#
+# [The Kelly Criterion and Fractional Kelly for Multi-Asset
+# Portfolios](https://ml4trading.io/primer/kelly-criterion-and-fractional-kelly-for-multi-asset-portfolios/)
+# works the derivation from the repeated bet through to the multi-asset solution, and covers why
+# practitioners scale the result down rather than use it as derived.
 
 # %% [markdown]
 # ## Imports & Settings

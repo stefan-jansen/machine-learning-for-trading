@@ -77,6 +77,12 @@
 #   `data.load_fx_pairs`).
 # - Forward-return label parquet at
 #   `case_studies/fx_pairs/labels/fwd_ret_1d.parquet`.
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers the requirement behind steps 2 and 4: an inline feature schema used for training and
+# again for the live cross-section is two implementations unless the point-in-time rules are the
+# same in both.
 
 # %%
 """FX Pairs Deployment Loop: train, predict, paper-trade, persist on IB."""

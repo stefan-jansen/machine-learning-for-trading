@@ -57,6 +57,12 @@
 # - **Exit**: RSI > 70 (overbought)
 # - **Position Size**: 95 percent of capital per trade
 # - **Transaction Costs**: 10 bps commission + 5 bps slippage
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# covers the credibility condition in the table above: a backtest is a simulation contract, and an
+# event-driven engine makes each of its terms - information timing, fill basis, affordability,
+# accounting - an explicit setting rather than a default.
 
 # %% [markdown]
 # ## Setup

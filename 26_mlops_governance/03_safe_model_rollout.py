@@ -45,6 +45,14 @@
 # The gate below has six criteria and a candidate has to clear all of them. That structure is
 # the lesson: any single criterion can be met by a model that should not be deployed, and a
 # rule with one number in it is a rule that will eventually promote on noise.
+#
+# [Champion-Challenger Evaluation and Shadow Mode in Trading
+# Systems](https://ml4trading.io/primer/champion-challenger-evaluation-and-shadow-mode-in-trading-systems/)
+# covers the structure this gate implements - the shadow portfolio, the comparison metrics, and
+# what rollback readiness requires. [Hypothesis Testing and
+# p-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/) covers why a threshold
+# crossed once is weak evidence, which is the reasoning behind a gate with six criteria rather
+# than one.
 
 # %%
 """Safe Model Rollout: score a candidate model in shadow mode against a fixed promotion gate."""

@@ -39,6 +39,12 @@
 # - The `ml4t-gpu` Docker service on a CUDA-capable GPU for the production execution.
 #
 # **Book reference**: Chapter 23, Section 23.5
+#
+# [Statistical Financial Networks and Filtered Correlation
+# Graphs](https://ml4trading.io/primer/statistical-financial-networks-and-filtered-correlation-graphs/)
+# covers how a dense correlation matrix becomes a graph an algorithm can use - the distance
+# transform that makes it a metric, and the filtering that decides which edges survive - which is
+# the input the autoencoder here is trained on.
 
 # %%
 """Train graph embeddings and test their incremental cross-sectional value."""

@@ -38,6 +38,12 @@
 # **Prerequisites**: `02_mean_variance_optimization`; conformal prediction from
 # Chapter 11 (`06_conformal_prediction`); registered GBM predictions for the
 # ETFs and CME futures case studies.
+#
+# [Portfolio Construction as the Translation
+# Layer](https://ml4trading.io/primer/portfolio-construction-as-the-translation-layer/) covers
+# what has to happen between a prediction and a position, which is the step the three rules here
+# implement differently - and why a sizing rule can improve or destroy a signal without changing
+# it.
 
 # %%
 """Compare conformal, score, and equal-weight sizing on registered GBM predictions."""

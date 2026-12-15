@@ -43,6 +43,14 @@
 # **Prerequisites**: each case study's `07_gbm.py` pipeline has populated
 # `run_log/registry.db` for the GBM family. Where present, `tabular_dl.py`
 # adds TabM rows. Teaching notebooks NB01-NB11 cover the underlying techniques.
+#
+# The validation-to-holdout decay reported here is the quantity [Selection Bias in Model Tuning:
+# Why Your Best Validation Score
+# Lies](https://ml4trading.io/primer/selection-bias-in-model-tuning-why-your-best-validation-score-lies/)
+# is about - what is left of a score once the data that chose it is no longer the data reporting
+# it. [Loss Functions, Error Metrics, and What They
+# Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/) covers the
+# loss comparison and the classification-regression metric symmetry.
 
 # %%
 """Case Study Insights: Gradient Boosting cross-case-study registry aggregation.

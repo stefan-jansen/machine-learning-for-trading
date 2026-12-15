@@ -37,6 +37,11 @@
 # Complete [`02_exit_strategies`](02_exit_strategies.ipynb),
 # [`03_position_sizing_mae_mfe`](03_position_sizing_mae_mfe.ipynb), and
 # [`10_ml4t_backtest_risk_demo`](10_ml4t_backtest_risk_demo.ipynb) first.
+#
+# [Tail Risk Estimation Under Finite
+# Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers the
+# sampling error in a far percentile, which both calibration methods here depend on - the
+# excursion priors directly, and the drawdown in the Calmar ratio through a single worst path.
 
 # %%
 """Calibrate and evaluate systematic position-exit rules without sample reuse."""

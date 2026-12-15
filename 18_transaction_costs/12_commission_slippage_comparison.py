@@ -35,6 +35,13 @@
 # for the impact API and
 # [`10_gross_vs_net_performance`](10_gross_vs_net_performance.ipynb) for the
 # portfolio-level net-performance waterfall.
+#
+# [Instrument-Appropriate Transaction Cost
+# Models](https://ml4trading.io/primer/instrument-appropriate-transaction-cost-models/) covers why
+# an equity cost stack and a futures one are not the same object, which is what the asset-class
+# configurations here encode. [Trading Costs: Spread, Slippage, and Market
+# Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/) covers
+# what each slippage model is approximating.
 
 # %%
 """Commission & Slippage Model Comparison."""

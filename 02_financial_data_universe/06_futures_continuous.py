@@ -44,6 +44,11 @@
 # the contract-definitions parquet at
 # `ML4T_DATA_PATH/futures/market/contract_definitions.parquet`. Both come from
 # `data/futures/market/databento_individual.py`, the definitions with `--definitions`.
+#
+# Panama adjustment preserves dollar changes and ratio adjustment preserves percentage changes, so
+# the choice between them is a choice about how returns are defined. [Simple Returns vs Log
+# Returns](https://ml4trading.io/primer/simple-returns-vs-log-returns/) works through that
+# difference, including why one of the two adds up across time and the other across positions.
 
 # %%
 """Continuous Futures Construction."""

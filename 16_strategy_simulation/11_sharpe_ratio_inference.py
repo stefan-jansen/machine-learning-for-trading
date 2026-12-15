@@ -68,6 +68,14 @@
 # - López de Prado et al. (2025). "How to Use the Sharpe Ratio". ADIA Lab.
 # - Bailey & López de Prado (2014). "The Deflated Sharpe Ratio".
 # - Lo (2002). "The Statistics of Sharpe Ratios".
+#
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# derives the sampling distribution this notebook builds intervals from, and when the
+# square-root-of-time scaling is legitimate. [Sharpe Ratio Under Autocorrelation and Non-Normal
+# Returns](https://ml4trading.io/primer/sharpe-ratio-under-autocorrelation-and-non-normal-returns/)
+# covers the three complications the second half addresses - skewness, kurtosis and serial
+# dependence - including the Lo correction and the effective sample size behind it.
 
 # %% [markdown]
 # ## Setup

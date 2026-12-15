@@ -65,6 +65,13 @@
 # - **Upstream**: `data/futures/positioning/cot_download.py` (CFTC COT reports, weekly, free)
 # - **Downstream**: `08_financial_features/03_structural_cross_instrument_features.py` (sentiment features)
 # - **Related**: [`07_macro_data_alignment`](07_macro_data_alignment.ipynb) (the same publication-date correction on macro series)
+#
+# Joining a weekly report onto daily prices at its release date, and measuring a threshold on
+# prior weeks only, are both instances of one discipline. [Point-in-Time Feature Construction and
+# Data
+# Vintages](https://ml4trading.io/primer/point-in-time-feature-construction-and-data-vintages/)
+# sets it out, including the as-of join keyed on when a value became known and the audit for
+# foresight in a finished feature matrix.
 
 # %%
 """Futures Positioning: CFTC Commitment of Traders Analysis - track institutional positioning for contrarian signals."""

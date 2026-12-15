@@ -36,6 +36,11 @@
 # research iteration), whose Figure 20.18 is this attrition funnel
 #
 # **Prerequisites**: Run [`01_aggregate_synthesis`](01_aggregate_synthesis.ipynb). The holdout rows it reads come from each case study's own holdout notebooks, not from this chapter.
+#
+# [Holdout Decay and Failure-Mode
+# Diagnosis](https://ml4trading.io/primer/holdout-decay-and-failure-mode-diagnosis/) covers the
+# same classification this notebook applies - separating a signal failure from an implementation
+# failure from insufficient evidence - and what each diagnosis implies about where to look next.
 
 # %%
 """Ch20 NB06 — Final recommendations derived from pipeline data."""

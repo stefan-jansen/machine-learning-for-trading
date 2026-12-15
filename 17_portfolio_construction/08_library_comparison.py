@@ -30,6 +30,11 @@
 # **Book Reference**: Chapter 17, Section 17.7 (Comparing allocator performance)
 #
 # **Prerequisites**: `02_mean_variance_optimization`, `03_robust_optimization`
+#
+# [Portfolio Construction as the Translation
+# Layer](https://ml4trading.io/primer/portfolio-construction-as-the-translation-layer/) covers
+# what a mean-risk allocator is being asked to do and where the execution-aware daily targets at
+# the end of the notebook fit, which is what makes three different APIs comparable at all.
 
 # %% [markdown]
 # ## Library Overview

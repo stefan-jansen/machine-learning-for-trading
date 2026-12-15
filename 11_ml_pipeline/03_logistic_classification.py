@@ -41,6 +41,13 @@
 #
 # **Downstream**: `04_nested_cv_hpo` (HPO with nested CV), `06_conformal_prediction`
 # (uncertainty quantification), Ch12 (gradient boosting on the same task).
+#
+# [Loss Functions, Error Metrics, and What They
+# Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/) separates
+# the loss the model is fitted on from the metric it is reported by, and says what accuracy and
+# AUC each conceal. [Proper Scoring Rules](https://ml4trading.io/primer/proper-scoring-rules/)
+# explains what calibration means for a probability that will be turned into a position size, and
+# which scores reward reporting a belief honestly.
 
 # %% [markdown] tags=[]
 # ## Setup

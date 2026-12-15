@@ -35,6 +35,14 @@
 # **Book Reference**: Chapter 20, Section 20.3 (Signal quality and prediction uncertainty)
 #
 # **Prerequisites**: Run [`01_aggregate_synthesis`](01_aggregate_synthesis.ipynb) first.
+#
+# [Reading the Information Coefficient: Stability, ICIR, and Horizon
+# Decay](https://ml4trading.io/primer/reading-the-information-coefficient-stability-icir-and-horizon-decay/)
+# covers the stability statistics this notebook judges a signal by, and why a mean IC without its
+# dispersion is not enough to act on. [Holdout Decay and Failure-Mode
+# Diagnosis](https://ml4trading.io/primer/holdout-decay-and-failure-mode-diagnosis/) covers how to
+# read the gap between a validation and a holdout figure, including how much of a drop is expected
+# even when nothing is wrong.
 
 # %%
 """Ch20 Signal Evidence — only the signal evidence that matters for trading decisions."""

@@ -38,6 +38,11 @@
 #
 # **Prerequisites**: The `Strategy` interface, and the distinction between an engine that pulls bars
 # from history and one that receives them from a feed.
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers the general form of the failure described above: when the offline and the online path are
+# written twice, they disagree, and the disagreement surfaces only in production.
 
 # %% [markdown]
 # ## Setup

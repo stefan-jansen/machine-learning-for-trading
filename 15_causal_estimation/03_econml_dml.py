@@ -64,6 +64,14 @@
 # | Identification assumption | Selection on observables given the four controls; sufficient pre-treatment information       |
 # | Main failure mode         | Unobserved confounding (sentiment / macro shocks), nuisance-model misspecification, panel-time leakage if CV is not date-grouped |
 # | Estimand                  | Marginal effect of a one-unit change in 6/1 momentum on 21-day forward return after adjustment |
+#
+# [Why Orthogonalization Works: The Mechanism Behind Double Machine
+# Learning](https://ml4trading.io/primer/why-orthogonalization-works-the-mechanism-behind-double-machine-learning/)
+# explains what the two nuisance regressions are for, why regularization bias would otherwise
+# contaminate the effect estimate, and what cross-fitting contributes. [Backdoor Adjustment and
+# Control Selection in Causal
+# DAGs](https://ml4trading.io/primer/backdoor-adjustment-and-control-selection-in-causal-dags/)
+# covers what adjustment can and cannot recover, which is the first learning objective here.
 
 # %% [markdown]
 # ## Setup

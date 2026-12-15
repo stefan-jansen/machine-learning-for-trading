@@ -49,6 +49,12 @@
 #
 # **Prerequisites**: `01_core_architectures`; ETF price data via the canonical
 # `load_etfs()` loader.
+#
+# Every model here is scored by squared error against forecasts of zero and of the last value, and
+# whether a difference in that number means anything is the whole question. [Loss Functions, Error
+# Metrics, and What They
+# Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/) explains
+# what squared error targets, and what a metric conceals about ranking quality and tail behavior.
 
 # %%
 """Test whether simple linear models can outperform Transformers on time series."""

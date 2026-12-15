@@ -53,6 +53,12 @@
 #
 # `04_kalman_filter` for the recursion the hedge ratio uses. `11_hmm_regimes` for the regime
 # measures the last section aggregates.
+#
+# [Cointegration](https://ml4trading.io/primer/cointegration/) separates the question asked here
+# from correlation, covers both tests and what it means when they disagree, and explains the
+# half-life of reversion. [State-Space Models and Kalman Filtering for Feature
+# Engineering](https://ml4trading.io/primer/state-space-models-and-kalman-filtering-for-feature-engineering/)
+# covers the time-varying hedge ratio and what it does that a rolling regression does not.
 
 # %% [markdown]
 # ## Setup

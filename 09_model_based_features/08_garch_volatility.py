@@ -45,6 +45,13 @@
 #
 # `01_visual_diagnostics` for the ARCH-LM test and for what clustered volatility looks
 # like. `07_arima_features` for the difference between a forecast and a column.
+#
+# [Volatility Models as Feature Extractors: GARCH, EGARCH, and
+# HAR](https://ml4trading.io/primer/volatility-models-as-feature-extractors-garch-egarch-and-har/)
+# reads the recursion's two parameters as persistence and reaction, derives the half-life, and
+# covers the asymmetric extension added here. [Volatility Forecasting Mechanics for Risk
+# Control](https://ml4trading.io/primer/volatility-forecasting-mechanics-for-risk-control/) covers
+# turning that estimate into a risk number and checking it against what happened.
 
 # %% [markdown]
 # ## Setup

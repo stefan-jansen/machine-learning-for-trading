@@ -93,6 +93,12 @@
 #    properties -- essential for autocorrelation fidelity in returns.
 # 4. **Classifier guidance**: A separate Transformer classifier trained on noised
 #    sequences enables regime-conditional generation at sampling time.
+#
+# The Fourier-domain term exists to preserve autocorrelation structure, which is what the spectrum
+# encodes. [ACF and PACF
+# Interpretation](https://ml4trading.io/primer/acf-and-pacf-interpretation/) explains what an
+# autocorrelation function measures at each lag and how to read one, for a reader checking whether
+# the generated series kept it.
 
 # %%
 """Diffusion-TS: Interpretable Diffusion with Conditional Generation."""

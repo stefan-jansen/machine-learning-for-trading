@@ -50,6 +50,11 @@
 # The scores are signed return predictions, not probabilities, so a cutoff of zero has a plain
 # reading: hold when the model predicts a positive return. That is what makes the fixed rule worth
 # including even though it does badly - its failure is legible.
+#
+# [Turnover as a Cost Survival
+# Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/) covers the
+# distinction the last learning objective rests on - how often a position changes state is not how
+# much is traded - and shows what turnover implies about the cost a signal rule has to earn back.
 
 # %% [markdown]
 # ## Setup

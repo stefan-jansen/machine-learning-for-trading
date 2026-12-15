@@ -49,6 +49,11 @@
 # - Meinshausen and Bühlmann (2010), on stability selection
 #
 # **Output**: Selected feature list for downstream Chapter 9 use
+#
+# Features are ranked here by information coefficient before anything else happens to them. [The
+# Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/) defines it,
+# shows the cross-sectional computation on a small example, and says what magnitude is worth
+# keeping.
 
 # %% [markdown] tags=[]
 # ## Setup

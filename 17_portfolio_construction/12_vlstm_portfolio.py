@@ -36,6 +36,13 @@
 # **Book Reference**: Chapter 17, Section 17.8 (Deep learning for portfolio construction)
 #
 # **Prerequisites**: `11_dl_portfolio_allocation`
+#
+# [Volatility: Realized, Implied, and Why It
+# Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/) covers
+# the estimator behind the volatility-targeted position and why clustering is what makes targeting
+# work at all. [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers the statistic the pooled loss optimizes and how much of it is sample noise.
 
 # %% [markdown]
 # ## 1. Setup

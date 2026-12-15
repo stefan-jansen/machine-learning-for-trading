@@ -63,6 +63,11 @@
 # emerge clearly.
 #
 # **Book Reference**: Chapter 14, Section 14.4 (Decoding the yield curve)
+#
+# [Eigenvalues, Eigenvectors, and the Geometry of
+# Covariance](https://ml4trading.io/primer/eigenvalues-eigenvectors-and-the-geometry-of-covariance/)
+# explains what a loading vector is and why the components are orthogonal, which is what makes
+# level, slope and curvature separable in the first place.
 
 # %% [markdown]
 # ## 1. Setup and Imports

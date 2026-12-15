@@ -39,6 +39,12 @@
 # ## Data Policy
 #
 # All examples use **real ETF data**.
+#
+# The sweep is over the lookback of a momentum signal, and whether a near-optimal region is broad
+# depends on how predictability varies with horizon. [Momentum and Mean
+# Reversion](https://ml4trading.io/primer/momentum-and-mean-reversion/) sets out that term
+# structure - reversal at short horizons, momentum at intermediate ones - which is the shape the
+# response surface is being read against.
 
 # %%
 """Robustness and Sensitivity: parameter sweeps, regime conditioning, and interaction features."""

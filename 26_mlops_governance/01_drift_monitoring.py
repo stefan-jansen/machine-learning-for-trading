@@ -30,6 +30,14 @@
 #   correlation with realized returns over a rolling window.
 # - Assemble those measurements into one dashboard a desk can read before deciding whether
 #   to investigate, reduce exposure, or retrain.
+#
+# [Drift Detection and Trigger
+# Design](https://ml4trading.io/primer/drift-detection-and-trigger-design/) covers what counts as
+# drift, what the population stability index is sensitive to, and how a measurement becomes a
+# threshold worth acting on. [Hypothesis Testing and
+# p-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/) covers what the
+# two-sample test here is testing and what its p-value does and does not say when the same test is
+# run every day.
 
 # %%
 """Drift Monitoring on Real Case-Study Artifacts: distribution and performance drift on a real holdout window."""

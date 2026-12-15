@@ -49,6 +49,13 @@
 # `01_visual_diagnostics` for stationarity, which is what makes a spectrum meaningful:
 # the frequency content of a series whose properties change over time is an average over
 # periods that do not belong together.
+#
+# [Fourier Transform Foundations](https://ml4trading.io/primer/fourier-transform-foundations/)
+# explains what a frequency decomposition is and how to read amplitude at a period, which is what
+# the window features summarize. [Wavelets for Multi-Scale Diagnostics and Causal Feature
+# Design](https://ml4trading.io/primer/wavelets-for-multi-scale-diagnostics-and-causal-feature-design/)
+# covers Part 1, including why the standard decomposition is a diagnostic and how its insight is
+# translated into something computable on the day.
 
 # %% [markdown]
 # ## Setup

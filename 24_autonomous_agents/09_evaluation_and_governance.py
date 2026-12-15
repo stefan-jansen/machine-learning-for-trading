@@ -50,6 +50,12 @@
 # **Prerequisites**: [`05_aggregation_math`](05_aggregation_math.ipynb) (scoring and
 # calibration arithmetic), [`08_forecasting_pipeline`](08_forecasting_pipeline.ipynb) (the
 # pipeline being evaluated).
+#
+# [Proper Scoring Rules for Financial Event
+# Forecasts](https://ml4trading.io/primer/proper-scoring-rules-for-financial-event-forecasts/)
+# covers the scores computed here and what each rewards, the calibration-against-sharpness
+# decomposition a reliability diagram displays, and why a forecast can be well calibrated and
+# still uninformative.
 
 # %%
 """Scoring, Replay, and Security - capstone evaluation and governance."""

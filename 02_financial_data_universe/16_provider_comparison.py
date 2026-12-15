@@ -42,6 +42,12 @@
 # - WikiPrices parquet under `ML4T_DATA_PATH/equities/market/us_equities/us_equities.parquet`
 #   for the historical leg.
 # - `FRED_API_KEY` set (free signup) for §8.
+#
+# The FRED section asks for a series as of a past date rather than as it stands today.
+# [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# explains why a revised macro series is unusable without that vintage, and what a revision does
+# to a feature built from it.
 
 # %%
 """Provider Comparison — Multi-source data acquisition with ml4t-data providers."""

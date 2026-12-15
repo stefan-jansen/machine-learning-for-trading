@@ -45,6 +45,12 @@
 #
 # **Prerequisites**: [`01_library_overview`](01_library_overview.ipynb) for library context;
 # ETF OHLCV data from Ch2 data pipeline
+#
+# [Backdoor Adjustment and Control Selection in Causal
+# DAGs](https://ml4trading.io/primer/backdoor-adjustment-and-control-selection-in-causal-dags/)
+# covers d-separation, the graph property these conditional-independence tests exploit in reverse:
+# PCMCI reads structure off which independencies hold, and the primer explains why that works and
+# where it stops.
 
 # %% [markdown]
 # ## Important Methodological Notes

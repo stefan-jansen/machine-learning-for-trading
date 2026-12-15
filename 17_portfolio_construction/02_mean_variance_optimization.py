@@ -47,6 +47,14 @@
 # ## Prerequisites
 #
 # - Daily ETF prices from the canonical dataset.
+#
+# [Estimation Error and the Markowitz
+# Curse](https://ml4trading.io/primer/estimation-error-and-the-markowitz-curse/) explains the
+# mechanism behind the result here - an optimizer treats estimates as facts and loads up on
+# whichever input is most favourably wrong. [Covariance Matrices: Estimation and Why They
+# Break](https://ml4trading.io/primer/covariance-matrices-estimation-and-why-they-break/) covers
+# the conditioning diagnostic computed in the middle of the notebook and why a near-singular
+# matrix amplifies small input changes.
 
 # %% [markdown]
 # ## The Mean-Variance Framework

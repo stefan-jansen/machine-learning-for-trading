@@ -45,6 +45,11 @@
 #
 # **Prerequisites:** Access to six OHLCV datasets and licensed NASDAQ-100 minute bars with
 # microstructure columns.
+#
+# [Trading Costs: Spread, Slippage, and Market
+# Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/) covers
+# why an order that must execute now gives up about half the spread, and how a quoted spread
+# becomes the round-trip cost these estimators are standing in for.
 
 # %%
 """Spread estimation from market data with unit-aware validation."""

@@ -49,6 +49,11 @@
 #
 # - **Input**: Raw datasets from data loaders (ETFs, US Equities, Crypto, etc.)
 # - **Output**: Diagnostic reports and quality assessments (no mutations)
+#
+# The normality and stationarity sections report p-values, and what they license is narrower than
+# it looks. [Hypothesis Testing and
+# p-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/) sets out what a p-value
+# is, what it is not, and why the two kinds of error have different costs here.
 
 # %%
 """Data Quality Diagnostics - Survey all ML4T datasets."""
