@@ -17,7 +17,7 @@ run, and keep running, in a live market.
   <a href="https://amzn.to/4eigy2F">Get the book</a> ·
   <a href="https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_home">ml4trading.io</a> ·
   <a href="#courses-and-workshops">Courses and free live sessions</a> ·
-  <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">112 background primers</a> ·
+  <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">137 background primers</a> ·
   <a href="https://discord.gg/Jdh9EANngc">Discord</a>
 </p>
 

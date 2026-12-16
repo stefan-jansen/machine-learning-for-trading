@@ -68,7 +68,8 @@
 #
 # [Forecast Aggregation Under Dependence and
 # Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
-# covers what a pool does with disagreement and when extremization is earning its assumption.
+# shows that agreement among forecasters does not say whether they read the same sources, so no
+# extremization coefficient inferred from their agreement is right in both cases.
 
 # %%
 """Bull vs Bear Debate - adversarial stress-testing of forecasts."""

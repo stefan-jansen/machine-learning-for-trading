@@ -51,9 +51,10 @@
 #
 # [Forecast Aggregation Under Dependence and
 # Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
-# derives why averaging probability forecasts understates the evidence when forecasters hold
-# complementary information and overstates it when they share a source, and covers linear and
-# logarithmic pools, extremization, and weighting incoherent forecasters.
+# derives why the average of several probability forecasts understates the consensus an observer
+# who saw all their evidence would hold, why the extremization that corrects it depends on the
+# realized evidence rather than on how far the forecasters agree, and what error correlation can
+# and cannot establish about their dependence.
 
 # %%
 """From Opinions to Probabilities - aggregation math for multi-agent forecasting."""

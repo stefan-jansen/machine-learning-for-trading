@@ -57,8 +57,9 @@
 # what squared error targets, and what a metric conceals about ranking quality and tail behavior.
 #
 # [Making Transformers Time-Aware](https://ml4trading.io/primer/making-transformers-time-aware/)
-# explains why self-attention without positional information treats a return series as an
-# unordered set, which is what the shuffle test here detects.
+# derives the permutation equivariance that self-attention has before positional information is
+# added, and ends on the experiments this notebook runs: shuffle a window, reverse it, and measure
+# how far the prediction moves.
 
 # %%
 """Test whether simple linear models can outperform Transformers on time series."""
