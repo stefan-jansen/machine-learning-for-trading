@@ -44,6 +44,12 @@
 # **Prerequisites**: the ETFs case study, which produced the predictions exported here, and
 # [`01_unified_framework_demo`](01_unified_framework_demo.ipynb) for the self-hosted
 # alternative.
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers the choice this notebook makes about where the boundary goes - which computation happens
+# offline and which happens at decision time - and why materializing predictions avoids a second
+# implementation of the feature pipeline.
 
 # %% [markdown]
 # ## 1. Load Predictions from the ETFs Pipeline

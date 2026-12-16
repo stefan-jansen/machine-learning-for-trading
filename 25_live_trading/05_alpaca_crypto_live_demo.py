@@ -42,6 +42,12 @@
 # **Prerequisites**:
 # - Alpaca account with crypto trading enabled (live path)
 # - Environment variables: ALPACA_API_KEY, ALPACA_SECRET_KEY (live path)
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers the gap this notebook declares in its data contract: a deployed signal computed
+# differently from the researched one is the standard form of training-serving skew, whatever the
+# two are called.
 
 # %%
 """Demonstrate a paper-safe crypto deployment loop for an always-on market."""

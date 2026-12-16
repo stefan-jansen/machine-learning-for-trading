@@ -28,6 +28,12 @@
 # - Keep synthetic stress evidence separate from real-strategy equivalence
 #
 # **Book reference**: Chapter 16, Section 16.3
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# explains what a parity test is testing: with the inputs and targets held fixed, what remains is
+# the simulation contract, and the primer enumerates the terms that can still differ between two
+# engines.
 
 # %% [markdown]
 # ## Setup

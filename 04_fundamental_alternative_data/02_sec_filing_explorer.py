@@ -80,6 +80,14 @@
 # keys a fundamental value to its period end is reading a number nobody could have seen at that
 # date. Use the filing date as the as-of timestamp for anything that will be backtested. This
 # notebook explores rather than builds a pipeline, so it displays both.
+#
+# [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# sets out the rule behind the two dates discussed above - what a model may read at a given
+# decision time, and what reading a period-end date instead does to a backtest. The statements
+# pulled here come out of a filing's XBRL tags, and [XBRL Fundamentals in
+# Practice](https://ml4trading.io/primer/xbrl-fundamentals-in-practice/) explains what those tags
+# are and why two filers' statements do not always line up.
 
 # %%
 """EdgarTools: Interactive SEC Filing Analysis - explore SEC filings, financial statements, and insider transactions."""

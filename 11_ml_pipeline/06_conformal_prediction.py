@@ -42,6 +42,13 @@
 #
 # **Downstream**: *Chapter 19* uses these intervals for uncertainty-aware
 # position sizing.
+#
+# [Conformal Prediction in Finance: Coverage, Exchangeability, and
+# Drift](https://ml4trading.io/primer/conformal-prediction-in-finance-coverage-exchangeability-and-drift/)
+# derives the coverage guarantee, names exchangeability as the assumption it rests on, and covers
+# the quantile-regression and adaptive variants built here. [Uncertainty as a
+# Feature](https://ml4trading.io/primer/uncertainty-as-a-feature/) covers the step after that -
+# reading an interval width as a column a sizing rule can consume.
 
 # %% [markdown] tags=[]
 # ## Setup

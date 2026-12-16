@@ -41,6 +41,11 @@
 # ## References
 # - Deb et al. (2002). "A Fast and Elitist Multi-Objective GA: NSGA-II"
 # - Akiba et al. (2019). "Optuna: A Next-generation HPO Framework"
+#
+# [Bayesian Hyperparameter Optimization Under Temporal
+# Dependence](https://ml4trading.io/primer/bayesian-hyperparameter-optimization-under-temporal-dependence/)
+# covers multi-objective search, including what a Pareto frontier means when two objectives cannot
+# be collapsed into one score.
 
 # %% [markdown]
 # ## 1. Setup

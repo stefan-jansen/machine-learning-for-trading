@@ -51,6 +51,11 @@
 #   days, November 2024).
 #
 # ---
+#
+# Imbalance bars read the aggressor side of each trade, and the trades without one have to be
+# handled explicitly. [Trade Signing and the Lee-Ready
+# Algorithm](https://ml4trading.io/primer/trade-signing-and-the-lee-ready-algorithm/) explains
+# where that field comes from and how it is reconstructed when a feed omits it.
 
 # %% [markdown]
 # ## 1. Setup

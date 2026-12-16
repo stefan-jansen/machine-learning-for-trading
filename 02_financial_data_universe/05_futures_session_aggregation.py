@@ -42,6 +42,11 @@
 # `data/futures/market/download.py`). See
 # [`06_futures_continuous`](06_futures_continuous.ipynb) for the teaching
 # explanation of ratio vs Panama adjustment.
+#
+# Ratio adjustment is chosen here because it leaves percentage returns untouched across a roll,
+# where an additive adjustment would leave dollar changes untouched instead. [Simple Returns vs
+# Log Returns](https://ml4trading.io/primer/simple-returns-vs-log-returns/) explains why those are
+# two different invariants and when each one is the one you need.
 
 # %%
 """Session-aware aggregation of hourly futures to daily bars."""

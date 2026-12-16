@@ -53,6 +53,12 @@
 #   path (output of `01_itch_parser`).
 #
 # ---
+#
+# [Microstructure Noise and Bid-Ask
+# Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/) explains why
+# trade prices alternate between the bid and the ask even when the underlying value does not move,
+# what that does to the first autocorrelation of tick returns, and when a mid-price return is the
+# one to use.
 
 # %% [markdown]
 # ## 1. Setup

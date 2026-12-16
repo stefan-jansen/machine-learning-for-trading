@@ -37,6 +37,12 @@
 #
 # **Cross-chapter**: Results feed into Ch14 (latent factor models) and Ch20 (model
 # synthesis) for method comparison on the same benchmark.
+#
+# Averaging many deep trees and correcting one shallow tree's errors in sequence attack different
+# halves of the same decomposition. [The Bias-Variance
+# Tradeoff](https://ml4trading.io/primer/the-bias-variance-tradeoff/) sets out that decomposition
+# and why variance dominates on financial data, which is the reason the two families behave
+# differently here.
 
 # %%
 """Ensemble Foundations - benchmark bagging against boosting on financial return prediction."""

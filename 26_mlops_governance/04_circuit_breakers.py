@@ -41,6 +41,11 @@
 # (weekly drawdown, position size, sector, volatility, spread, intraday move); each of them is
 # the same state machine with a different condition, which is the reason the state machine is
 # separated out first.
+#
+# [Drift Detection and Trigger
+# Design](https://ml4trading.io/primer/drift-detection-and-trigger-design/) covers the design
+# questions a halt rule shares with a drift trigger: where the limit goes, how long a condition
+# must persist before it fires, and what has to be true before the system is allowed to resume.
 
 # %%
 """Circuit Breakers for Trading Systems: a shared halt state machine with four independent rules."""

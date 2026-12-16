@@ -73,6 +73,12 @@
 # | sentiment_mean | Average daily sentiment | Positive (bullish → positive returns) |
 # | sentiment_momentum | Change in sentiment vs baseline | Positive (improving sentiment) |
 # | coverage_count | Article frequency | Ambiguous (attention effect) |
+#
+# [Coverage-Aware Evaluation and Event-Time Alignment for Text
+# Signals](https://ml4trading.io/primer/coverage-aware-evaluation-and-event-time-alignment-for-text-signals/)
+# explains why a text signal's diagnostics differ from a price factor's - how few names carry a
+# value on a given day, and what that does to a cross-sectional statistic and to a sort into
+# buckets.
 
 # %% tags=[]
 """Evaluate the news-derived signals from notebook 07 as alpha factors."""

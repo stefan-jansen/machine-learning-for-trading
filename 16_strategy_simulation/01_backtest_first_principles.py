@@ -46,6 +46,16 @@
 # Every date in the sample is reported, so nothing here is a holdout estimate: the rule was never
 # scored on data it had not already been shown. What protects the exercise instead is that the
 # configuration is fixed before the run and is never adjusted to improve what the run produced.
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# sets out the simulation contract this notebook writes down field by field - when a signal is
+# acted on, what it fills at, whether the cash is there. [Trading Costs: Spread, Slippage, and
+# Market Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/)
+# covers what the fee charged here stands in for, and [Sharpe Ratio: Definition, Annualization,
+# and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers the statistic the pass-or-fail criteria are written in.
 
 # %% [markdown]
 # ## 1. Setup and protocol

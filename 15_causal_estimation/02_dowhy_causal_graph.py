@@ -74,6 +74,14 @@
 # | Estimand                  | ATE of entering the extreme-high-premium state - not the marginal effect of a one-unit change in premium z-score |
 #
 # **Prerequisites**: [`01_library_overview`](01_library_overview.ipynb) for library context
+#
+# [Backdoor Adjustment and Control Selection in Causal
+# DAGs](https://ml4trading.io/primer/backdoor-adjustment-and-control-selection-in-causal-dags/)
+# explains how a graph yields an adjustment set and why conditioning on the wrong variable makes
+# the estimate worse. [Sensitivity Analysis, Placebos, and Negative Controls in Observational
+# Finance](https://ml4trading.io/primer/sensitivity-analysis-placebos-and-negative-controls-in-observational-finance/)
+# covers the validation battery run against both outcomes, including how to read a partial-R2
+# bound and a robustness value.
 
 # %% [markdown]
 # ## The Crypto Funding Rate Mechanism

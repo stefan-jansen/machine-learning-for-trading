@@ -48,6 +48,13 @@
 #   reconstructs the LOB on the fly from these messages.
 #
 # ---
+#
+# Imbalance and run bars need a side for every trade, which ITCH does not record. [Trade Signing
+# and the Lee-Ready
+# Algorithm](https://ml4trading.io/primer/trade-signing-and-the-lee-ready-algorithm/) explains how
+# that side is inferred, and [Microstructure Noise and Bid-Ask
+# Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/) explains the
+# bounce that shows up as negative autocorrelation in the bar returns compared here.
 
 # %% [markdown]
 # ## Setup

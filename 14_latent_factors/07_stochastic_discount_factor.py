@@ -61,6 +61,11 @@
 #
 # **Book reference**: Section 14.7 (The stochastic discount factor and the
 # supervised autoencoder models)
+#
+# [Stochastic Discount Factors: No-Arbitrage, Moments, and HJ
+# Distance](https://ml4trading.io/primer/stochastic-discount-factors-no-arbitrage-moments-and-hj-distance/)
+# explains what the object being learned here is, why the Euler equations become moment
+# conditions, and what an adversarial moment network is searching over.
 
 # %% [markdown]
 # ## 1. Setup

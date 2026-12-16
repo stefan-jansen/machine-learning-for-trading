@@ -28,6 +28,12 @@
 # - Read engine-only runtime evidence without treating it as a universal ranking
 #
 # **Book reference**: Chapter 16, Section 16.3
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# covers the distinction this notebook draws between fill precision and the unit account values
+# are compared in, and why an asset model an engine lacks is a limit on the comparison rather than
+# on the strategy.
 
 # %% [markdown]
 # ## Setup

@@ -49,6 +49,16 @@
 #
 # `08_garch_volatility` for conditional volatility and for what persistence means.
 # Chapter 8 introduced the range-based estimators this notebook tests.
+#
+# [Volatility Models as Feature Extractors: GARCH, EGARCH, and
+# HAR](https://ml4trading.io/primer/volatility-models-as-feature-extractors-garch-egarch-and-har/)
+# explains the three-horizon structure and what its coefficients say. [Range-Based Volatility
+# Estimators from OHLC
+# Data](https://ml4trading.io/primer/range-based-volatility-estimators-from-ohlc-data/) covers the
+# daily-bar estimators the first part checks against intraday measurement, including the overnight
+# gap. [HAC Standard Errors and Robust
+# Inference](https://ml4trading.io/primer/hac-standard-errors-and-robust-inference/) explains the
+# correction the overlapping regressors make necessary.
 
 # %% [markdown]
 # ## Setup

@@ -38,6 +38,11 @@
 # **Prerequisites**: Run [`01_aggregate_synthesis`](01_aggregate_synthesis.ipynb) first.
 # Each case study's registry must contain Ch19 `risk_overlay`-stage backtests
 # and the upstream Ch17 allocation baseline (or Ch16 signal-stage fallback).
+#
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers how much of a Sharpe difference is sampling noise, which is what an overlay's apparent
+# improvement has to clear before it counts as one.
 
 # %%
 """Ch20 Risk Overlays — cross-case-study comparison from registry."""

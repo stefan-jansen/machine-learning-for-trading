@@ -50,6 +50,11 @@
 # - AlgoSeek TAQ parquets under
 #   `data/equities/market/microstructure/algoseek_taq/` (download via the
 #   AlgoSeek loader; AAPL on 2020-03-16 is the focus day).
+#
+# TAQ reports the consolidated best quote and the venue each trade printed on, without any depth
+# behind them. [Limit Order Book Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) explains
+# what a venue-local book holds, what the consolidated view keeps, and what is lost in between.
 
 # %%
 """AlgoSeek TAQ: Anatomy of a Market Crash — tick-level microstructure exploration of AAPL on March 16, 2020."""

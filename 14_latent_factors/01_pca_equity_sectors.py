@@ -52,6 +52,13 @@
 # ETF Universe parquet (canonical data, no API calls)
 #
 # **Prerequisites**: Requires ETF Universe data (see Chapter 3).
+#
+# [Eigenvalues, Eigenvectors, and the Geometry of
+# Covariance](https://ml4trading.io/primer/eigenvalues-eigenvectors-and-the-geometry-of-covariance/)
+# explains what the decomposition is doing to the covariance matrix and why the components come
+# out orthogonal and ordered by variance. [CAPM, APT, and Fama-French: From Beta to Multifactor
+# Pricing](https://ml4trading.io/primer/capm-apt-and-fama-french-from-beta-to-multifactor-pricing/)
+# covers the theory that licenses reading a statistical component as a risk factor at all.
 
 # %% [markdown]
 # ## 1. Setup and Imports

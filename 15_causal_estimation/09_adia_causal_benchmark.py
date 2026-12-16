@@ -47,6 +47,12 @@
 # **Book Reference**: Chapter 15, Section 15.6 (Causal Discovery from Observational Data)
 #
 # **Prerequisites**: `07_tigramite_time_series` and `08_neural_causal_discovery`
+#
+# [Sensitivity Analysis, Placebos, and Negative Controls in Observational
+# Finance](https://ml4trading.io/primer/sensitivity-analysis-placebos-and-negative-controls-in-observational-finance/)
+# covers the validation pipeline this notebook argues a discovery output has to enter - what a
+# placebo and a negative control can establish when the identifying assumptions themselves cannot
+# be tested.
 
 # %% [markdown]
 # ## 1. Setup and Configuration

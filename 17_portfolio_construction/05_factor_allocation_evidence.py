@@ -48,6 +48,14 @@
 #
 # - None. Everything here comes from AQR and Fama-French published series, not from the case
 #   studies.
+#
+# [CAPM, APT, and Fama-French: From Beta to Multifactor
+# Pricing](https://ml4trading.io/primer/capm-apt-and-fama-french-from-beta-to-multifactor-pricing/)
+# covers where these published factor series come from and what each one was constructed to price.
+# [Sharpe Ratio Under Autocorrelation and Non-Normal
+# Returns](https://ml4trading.io/primer/sharpe-ratio-under-autocorrelation-and-non-normal-returns/)
+# covers the serial-dependence correction behind the adjusted t-statistics, and the effective
+# sample size that makes a long series shorter than it looks.
 
 # %% [markdown]
 # ## Data Requirements

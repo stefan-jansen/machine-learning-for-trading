@@ -28,6 +28,12 @@
 # - Use synthetic stress evidence as a secondary conformance result
 #
 # **Book reference**: Chapter 16, Section 16.3
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# covers why a native contract an engine cannot express is a parity limit rather than a
+# configuration gap, and which terms of the simulation contract a monetary comparison unit does
+# and does not hold fixed.
 
 # %% [markdown]
 # ## Setup

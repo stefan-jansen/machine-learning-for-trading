@@ -45,6 +45,14 @@
 #   formalize here.
 # - Familiarity with autocorrelation, the Newey-West HAC estimator, and
 #   block bootstrap.
+#
+# [HAC Standard Errors and Robust
+# Inference](https://ml4trading.io/primer/hac-standard-errors-and-robust-inference/) derives the
+# Newey-West correction applied here and explains how the bandwidth is chosen; [Block Bootstrap
+# and Permutation Testing for Dependent
+# Data](https://ml4trading.io/primer/block-bootstrap-and-permutation-testing-for-dependent-data/)
+# explains why an independent resample understates the uncertainty and how a block resample
+# restores it.
 
 # %%
 """IC Inference - statistical testing and confidence intervals for information coefficients."""

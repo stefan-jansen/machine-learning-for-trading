@@ -46,6 +46,14 @@
 # - **This chapter**: Adaptive controls (Section 19.7), SHAP diagnostics ([`05_trade_shap_diagnostics`](05_trade_shap_diagnostics.ipynb))
 # - **Downstream**: Full RL treatment (Chapter 21), production integration ([`10_ml4t_backtest_risk_demo`](10_ml4t_backtest_risk_demo.ipynb))
 # - **Reference**: Buehler et al. (2019), "Deep Hedging"
+#
+# [Value at Risk, CVaR, and Expected Shortfall for Systematic
+# Strategies](https://ml4trading.io/primer/value-at-risk-cvar-and-expected-shortfall-for-systematic-strategies/)
+# covers the objective the network is trained on, and why expected shortfall rather than a
+# quantile makes it differentiable in the useful way. [Tail Risk Estimation Under Finite
+# Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers how
+# noisy a tail average computed from a finite batch of paths is, which is what the loss is
+# measured on at every step.
 
 # %% [markdown]
 # ## Setup

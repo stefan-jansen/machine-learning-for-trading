@@ -40,6 +40,13 @@
 #
 # - Bailey, D.H. & López de Prado, M. (2014). "The Deflated Sharpe Ratio"
 # - López de Prado, M. (2018). "Advances in Financial Machine Learning", Ch. 14
+#
+# [The Deflated Sharpe Ratio and Search-Aware Backtest
+# Inference](https://ml4trading.io/primer/deflated-sharpe-ratio-and-search-aware-backtest-inference/)
+# derives the expected-best-of-N null used here and explains what the effective number of trials
+# means when candidates are correlated. [Multiple Testing and the Researcher's
+# Trap](https://ml4trading.io/primer/multiple-testing-and-the-researchers-trap/) covers the
+# order-statistic bias that makes the correction necessary in the first place.
 
 # %%
 """Validate Sharpe-ratio corrections for selection bias and non-normal returns."""

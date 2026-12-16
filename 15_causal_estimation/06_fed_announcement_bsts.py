@@ -55,6 +55,14 @@
 #
 # **Prerequisites**: [`01_library_overview`](01_library_overview.ipynb) for library context;
 # ETF OHLCV data from Ch2 data pipeline
+#
+# [What the BSTS Counterfactual Actually
+# Learns](https://ml4trading.io/primer/what-the-bsts-counterfactual-actually-learns/) explains
+# what the synthetic control is fitted on, which is where the requirement that controls be
+# correlated but unaffected comes from. [Bayesian Inference and MCMC for Time
+# Series](https://ml4trading.io/primer/bayesian-inference-and-mcmc-for-time-series/) covers how
+# the posterior is obtained and what a credible interval on the cumulative effect does and does
+# not assert.
 
 # %% [markdown]
 # ## Setup

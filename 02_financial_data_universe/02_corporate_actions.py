@@ -37,6 +37,12 @@
 # **Prerequisites**: Wiki Prices US-equities parquet on disk
 # (`load_us_equities` resolves it via `ML4T_DATA_PATH`); `ml4t-data` library
 # installed.
+#
+# The backward adjustment works because returns, not price levels, are what carries across a split
+# or a dividend. [Simple Returns vs Log
+# Returns](https://ml4trading.io/primer/simple-returns-vs-log-returns/) sets out the two return
+# definitions, which one compounds across time and which one aggregates across holdings, and how
+# far apart they drift over a long window.
 
 # %%
 """Corporate Actions — Adjusting for splits and dividends in historical price series."""

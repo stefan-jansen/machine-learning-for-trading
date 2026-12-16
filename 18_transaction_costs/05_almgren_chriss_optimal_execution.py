@@ -48,6 +48,13 @@
 # for benchmark schedules and
 # [`03_market_impact_calibration`](03_market_impact_calibration.ipynb) for the
 # empirical interpretation of the impact inputs.
+#
+# [Almgren-Chriss Optimal
+# Execution](https://ml4trading.io/primer/almgren-chriss-optimal-execution/) derives the
+# trajectory implemented here, including what the urgency parameter is and how temporary and
+# permanent impact enter differently. [Implementation Shortfall and Transaction Cost
+# Analysis](https://ml4trading.io/primer/implementation-shortfall-and-transaction-cost-analysis/)
+# covers the arrival-price benchmark that makes slow trading a cost rather than a saving.
 
 # %% [markdown]
 # ## The Optimal Execution Problem

@@ -70,6 +70,14 @@
 # - Politis, D. & Romano, J. (1994). "The Stationary Bootstrap"
 # - Cont, R. (2001). "Empirical Properties of Asset Returns: Stylized Facts"
 # - Heston, S. (1993). "A Closed-Form Solution for Options with Stochastic Volatility"
+#
+# [Bootstrap Methods for Dependent Financial Time
+# Series](https://ml4trading.io/primer/bootstrap-methods-for-dependent-financial-time-series/)
+# covers Part 3 in more depth - what breaks when returns are resampled independently, and how a
+# block length is chosen. [Stylized Facts of Financial Time Series for Simulation and
+# Validation](https://ml4trading.io/primer/stylized-facts-of-financial-time-series-for-simulation-and-validation/)
+# names the properties the model comparison is scored against, including the heavy tails and
+# volatility clustering a Gaussian model cannot produce.
 
 # %%
 """Classical Simulation Methods - Educational implementation of stochastic models."""

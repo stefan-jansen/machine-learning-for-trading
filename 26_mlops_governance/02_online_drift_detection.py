@@ -41,6 +41,14 @@
 # model grid, so the notebook watches two of those configurations through one calendar year
 # and asks how often a detector would have told a desk that the error stream was changing.
 # The holdout window is never read.
+#
+# [Drift Detection and Trigger
+# Design](https://ml4trading.io/primer/drift-detection-and-trigger-design/) covers sequential
+# monitoring and how a detector's sensitivity is set before the monitored period rather than
+# during it. [Hypothesis Testing and
+# p-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/) covers the mean-shift
+# test behind the first detector, and why a daily test has a false-alarm rate that accumulates
+# whatever the stream is doing.
 
 # %%
 """Online Drift Detection on Real Validation Streams: sequential detectors over a year of prediction error."""

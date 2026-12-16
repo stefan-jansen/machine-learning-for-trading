@@ -77,6 +77,12 @@
 # | **Data** | Coverage, gaps, methodology, and whether history can be reconstructed as it stood | Yes, on the last of those |
 # | **Legal** | How the data was obtained, whether it is material non-public information, what the licence permits | Yes |
 # | **Commercial** | The cost of carrying it against the capital it would inform | No; it sets the bar the signal has to clear |
+#
+# The hard gate in Part 3 is the absence of vintages - no way to recover the series as it stood on
+# a past date. [Point-in-Time Feature Construction and Data
+# Vintages](https://ml4trading.io/primer/point-in-time-feature-construction-and-data-vintages/)
+# explains what a vintage is, and why a series that is only ever current cannot support a
+# backtest.
 
 # %%
 """Alternative Data Evaluation: DeFi TVL Case Study - measure four evaluation dimensions on a real alt-data feed."""

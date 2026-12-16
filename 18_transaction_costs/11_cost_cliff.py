@@ -41,6 +41,13 @@
 #
 # **Prerequisites:** Read [`02_spread_estimation`](02_spread_estimation.ipynb) for spread realism and
 # [`09_frequency_tradeoff`](09_frequency_tradeoff.ipynb) for the slower-frequency guardrail framing.
+#
+# [Turnover as a Cost Survival
+# Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/) explains why
+# cost has to be charged against traded notional rather than a trade count, which is the
+# measurement the cliff is plotted against. [Trading Costs: Spread, Slippage, and Market
+# Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/) covers
+# what separates a crossing, a worked and a passive execution assumption.
 
 # %% [markdown]
 # ## Setup

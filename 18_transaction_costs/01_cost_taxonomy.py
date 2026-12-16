@@ -43,6 +43,15 @@
 #
 # **Prerequisites:** Access to all six OHLCV datasets covered here and
 # case study `config/setup.yaml` files.
+#
+# [Trading Costs: Spread, Slippage, and Market
+# Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/) separates
+# the three components and gives the round-trip arithmetic. [Instrument-Appropriate Transaction
+# Cost Models](https://ml4trading.io/primer/instrument-appropriate-transaction-cost-models/)
+# covers why each venue quotes its charge in a different unit and what converting between them
+# requires. [Turnover as a Cost Survival
+# Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/) derives the
+# gross-return hurdle computed at the end from turnover and cost per round trip.
 
 # %%
 """Cost taxonomy and fee schedules for unit-aware scenario analysis."""

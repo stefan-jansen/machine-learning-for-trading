@@ -45,6 +45,15 @@
 # ## Data Policy
 #
 # All examples use **real data**: CME futures, ETFs, and S&P 500 options.
+#
+# [Carry, Basis, and Roll Yield Across Futures and
+# Perpetuals](https://ml4trading.io/primer/carry-basis-and-roll-yield-across-futures-and-perpetuals/)
+# covers Part 1 in detail - how roll yield is annualized, what curve slope and curvature add, and
+# the misalignment failures that corrupt a carry feature. For Part 3, [Volatility: Realized,
+# Implied, and Why It
+# Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+# explains implied volatility as a risk-neutral expectation and the variance risk premium computed
+# from it.
 
 # %%
 """Structural and Cross-Instrument Features: carry, cross-asset, and options-implied families."""

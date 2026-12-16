@@ -76,6 +76,12 @@
 # > **Note on DEEP**: full depth at each price level but without individual
 # > order IDs — you see total size at each price, but not how many orders
 # > comprise it.
+#
+# What a price-level feed gives up relative to an order-level one is queue position. [Limit Order
+# Book Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) explains
+# what that is worth, along with the difference between a venue's own view of liquidity and the
+# consolidated one.
 
 # %%
 """IEX LOB Reconstruction — free market data alternative for limit order book analysis."""

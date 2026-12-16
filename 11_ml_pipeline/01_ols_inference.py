@@ -46,6 +46,13 @@
 # - ETF case-study features at `case_studies/etfs/features/financial.parquet`
 #   (Ch8 output) and labels at `case_studies/etfs/labels/fwd_ret_21d.parquet`
 #   (Ch7 output).
+#
+# [Classical Statistical Tests as Linear
+# Models](https://ml4trading.io/primer/classical-statistical-tests-as-linear-models/) presents
+# regression as a design matrix and a null hypothesis as a restriction on its coefficients, which
+# is the frame the whole summary table sits in. [Hypothesis Testing and
+# p-Values](https://ml4trading.io/primer/hypothesis-testing-and-p-values/) covers what each
+# p-value in that table does and does not license.
 
 # %% [markdown]
 # ## Setup

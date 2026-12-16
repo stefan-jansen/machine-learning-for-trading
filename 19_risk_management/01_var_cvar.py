@@ -54,6 +54,16 @@
 # ## Prerequisites
 # - Familiarity with daily return series and rolling volatility estimates
 # - Comfort reading quantile-based loss metrics and backtest exception counts
+#
+# [Value at Risk, CVaR, and Expected Shortfall for Systematic
+# Strategies](https://ml4trading.io/primer/value-at-risk-cvar-and-expected-shortfall-for-systematic-strategies/)
+# covers both measures, the subadditivity result behind the diversification section, and how an
+# exception count is tested. [Tail Risk Estimation Under Finite
+# Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers how
+# unstable a far quantile is at this sample size. [Forecast Evaluation with Noisy Volatility
+# Proxies](https://ml4trading.io/primer/forecast-evaluation-with-noisy-volatility-proxies/) covers
+# the asymmetric loss used to score the volatility forecasts, and why the target it scores against
+# is itself an estimate.
 
 # %%
 """Value at Risk and Conditional Value at Risk on real ETF returns."""

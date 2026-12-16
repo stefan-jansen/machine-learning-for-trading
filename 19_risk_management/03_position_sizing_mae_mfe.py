@@ -37,6 +37,14 @@
 # ## Prerequisites
 # Complete [`02_exit_strategies`](02_exit_strategies.ipynb) first for the stop-rule
 # taxonomy this notebook calibrates.
+#
+# [The Kelly Criterion and Fractional Kelly for Multi-Asset
+# Portfolios](https://ml4trading.io/primer/kelly-criterion-and-fractional-kelly-for-multi-asset-portfolios/)
+# covers where a fixed-fractional rule comes from and why practitioners use a fraction of the
+# derived figure. [Tail Risk Estimation Under Finite
+# Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers how
+# much sampling error sits in a far percentile, which is what the excursion quantiles behind the
+# stop and target levels inherit.
 
 # %% [markdown]
 # ## Setup

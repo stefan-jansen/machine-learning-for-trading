@@ -50,6 +50,11 @@
 #
 # - DataBento XNAS-ITCH MBO parquets at
 #   `data/equities/market/microstructure/market_by_order/NVDA/`.
+#
+# The imbalance a threshold accumulates is a sum of signed trades, so the sign convention is
+# upstream of every parameter studied here. [Trade Signing and the Lee-Ready
+# Algorithm](https://ml4trading.io/primer/trade-signing-and-the-lee-ready-algorithm/) explains how
+# that sign is assigned and how often it is wrong.
 
 # %%
 """Information-Driven Bars: Formulas and Parameter Study — verifying AFML imbalance bar formulas and exploring parameter sensitivity."""

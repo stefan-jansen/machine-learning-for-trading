@@ -53,6 +53,16 @@
 #
 # ## Data Source
 # US Equities (NASDAQ Data Link), with sector ETF returns used only for descriptive labels
+#
+# [Eigenvalues, Eigenvectors, and the Geometry of
+# Covariance](https://ml4trading.io/primer/eigenvalues-eigenvectors-and-the-geometry-of-covariance/)
+# covers the decomposition itself. With a cross-section this wide relative to the sample, two
+# further questions arise: [Covariance Matrices: Estimation and Why They
+# Break](https://ml4trading.io/primer/covariance-matrices-estimation-and-why-they-break/) explains
+# what happens to a sample covariance matrix as the asset count approaches the number of
+# observations, and [Random Matrix Theory for PCA in
+# Finance](https://ml4trading.io/primer/random-matrix-theory-for-pca-in-finance/) gives the noise
+# benchmark that separates a component carrying structure from one that does not.
 
 # %% [markdown]
 # ## 1. Setup and Imports

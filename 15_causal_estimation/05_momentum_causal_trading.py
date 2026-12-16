@@ -59,6 +59,12 @@
 # | Identification assumption | Selection on observables given the four controls; CATE varies smoothly with realized vol     |
 # | Main failure modes        | Unobserved confounding; CATE generalization failure out of sample; trading cost erosion       |
 # | Estimand                  | ATE and regime-conditional CATE from CausalForestDML; downstream trading rule scales position by sign-of-CATE × magnitude |
+#
+# [Potential Outcomes and the Rubin Causal
+# Model](https://ml4trading.io/primer/potential-outcomes-and-the-rubin-causal-model/) defines the
+# average and conditional treatment effects this notebook turns into position sizes, and the
+# missing-data problem that makes an individual effect unobservable - which is why a
+# regime-conditional estimate is the finest resolution available here.
 
 # %% [markdown] tags=[]
 # ## 1. Setup and Configuration

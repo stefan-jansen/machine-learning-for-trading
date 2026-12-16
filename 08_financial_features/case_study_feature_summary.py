@@ -47,6 +47,11 @@
 # - A case study whose `features/` directory holds no panel yet shows as "awaiting".
 #   A checkout that is not wired to a case study at all cannot tell that apart from
 #   an empty one, so it refuses rather than reporting a range over what it could see.
+#
+# The breadth panel reads the ICs against the Fundamental Law, which relates an information ratio
+# to an IC and the number of independent bets. [The Information
+# Coefficient](https://ml4trading.io/primer/the-information-coefficient/) states that
+# approximation and explains why effective breadth is smaller than the universe size.
 
 # %%
 """Cross-case-study feature evaluation summary."""

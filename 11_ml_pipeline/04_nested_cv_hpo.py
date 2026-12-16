@@ -46,6 +46,13 @@
 #
 # **Downstream**: Ch12 extends the same nested-CV machinery to gradient boosting's
 # higher-dimensional hyperparameter space.
+#
+# [Selection Bias in Model Tuning: Why Your Best Validation Score
+# Lies](https://ml4trading.io/primer/selection-bias-in-model-tuning-why-your-best-validation-score-lies/)
+# explains the inflation this notebook measures, the inner and outer loops that remove it, and
+# when nested cross-validation is worth its cost. [Walk-Forward Validation for Time
+# Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/) covers the
+# purging and embargo that both loops have to respect.
 
 # %% [markdown] tags=[]
 # ## 1. Setup and Imports

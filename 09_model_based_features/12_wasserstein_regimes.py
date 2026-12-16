@@ -49,6 +49,11 @@
 #
 # `11_hmm_regimes` for the filtered-against-smoothed distinction, which decides everything
 # about how the features below are built. Quantiles and k-means.
+#
+# [Regime Models for Feature Engineering: HMMs, Markov Switching, and Distributional
+# Clustering](https://ml4trading.io/primer/regime-models-for-feature-engineering-hmms-markov-switching-and-distributional-clustering/)
+# places this clustering beside the estimated models of the previous notebook, including what a
+# distribution-based grouping assumes and what it gives up.
 
 # %% [markdown]
 # ## Setup

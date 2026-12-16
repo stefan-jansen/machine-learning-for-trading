@@ -53,6 +53,13 @@
 #
 # - Paleologo, G. (2024). "Elements of Quantitative Investing", Chapter 8
 # - Mohri, Rostamizadeh & Talwalkar (2018). "Foundations of Machine Learning"
+#
+# [The Deflated Sharpe Ratio and Search-Aware Backtest
+# Inference](https://ml4trading.io/primer/deflated-sharpe-ratio-and-search-aware-backtest-inference/)
+# covers the other half of the comparison table - what DSR assumes and what it returns - which is
+# what the Rademacher bound is being contrasted against. [Multiple Testing and the Researcher's
+# Trap](https://ml4trading.io/primer/multiple-testing-and-the-researchers-trap/) covers the
+# data-snooping bias both protocols exist to charge for.
 
 # %%
 """Demonstrate Rademacher complexity adjustments for strategy selection."""

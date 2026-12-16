@@ -53,6 +53,14 @@
 # - **Section 12.4**: GBM-specific tuning strategy, pruning
 # - **Chapter 20**: These results feed into the cross-model synthesis
 # - **Related**: `04_optuna_tuning` (ETF case study), `07_hpo_comparison` (grid vs Optuna)
+#
+# [Bayesian Hyperparameter Optimization Under Temporal
+# Dependence](https://ml4trading.io/primer/bayesian-hyperparameter-optimization-under-temporal-dependence/)
+# covers the search protocol shared across the three libraries. Treating the loss as a
+# hyperparameter is a choice between estimators of different quantities, and [Loss Functions,
+# Error Metrics, and What They
+# Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/) says which
+# functional each loss targets - a mean under squared error, a median under absolute error.
 
 # %% [markdown]
 # ## 1. Setup

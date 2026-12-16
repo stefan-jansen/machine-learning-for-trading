@@ -47,6 +47,12 @@
 #
 # **Prerequisites**: [`07_tigramite_time_series`](07_tigramite_time_series.ipynb) for constraint-based
 # discovery; ETF OHLCV data from Ch2 data pipeline
+#
+# [Causality, Confounding, and Why Good Signals Can Be
+# Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+# covers the three structures that generate the same correlations from different graphs, which is
+# the reason these methods disagree about edge orientation and why a discovered edge is a
+# hypothesis rather than a finding.
 
 # %% [markdown]
 # ## 1. Setup and Configuration

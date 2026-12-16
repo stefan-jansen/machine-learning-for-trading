@@ -56,6 +56,15 @@
 #   `data.load_crypto_perps`, which the GARCH calibration in section 1 fits.
 #   The environment itself is simulated; only the volatility model is estimated
 #   from market data.
+#
+# [MDPs and Bellman Equations](https://ml4trading.io/primer/mdps-and-bellman-equations/) covers
+# the five-tuple the Gymnasium environment here implements, and what the one-step reward delay
+# means for the state. [Temporal-Difference Learning and Bellman
+# Equations](https://ml4trading.io/primer/temporal-difference-learning-and-bellman-equations/)
+# covers how the value-based agent learns from sampled transitions, and [The Policy Gradient
+# Theorem and Actor-Critic
+# Architectures](https://ml4trading.io/primer/policy-gradient-theorem-and-actor-critic-architectures/)
+# covers what the other two agents optimize instead.
 
 # %% [markdown]
 # ## Setup

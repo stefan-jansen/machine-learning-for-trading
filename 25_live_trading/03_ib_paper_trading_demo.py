@@ -38,6 +38,11 @@
 # - Paper trading port: 7497 (TWS) or 4002 (Gateway)
 # - `IB_ACCOUNT` environment variable set to your IB paper account ID (e.g. `DU1234567`); the notebook passes `None` to `IBBroker` if unset, which lets the broker pick the default account on the session.
 # - Familiarity with the ETF momentum example used throughout the live-trading chapter
+#
+# [Champion-Challenger Evaluation and Shadow Mode in Trading
+# Systems](https://ml4trading.io/primer/champion-challenger-evaluation-and-shadow-mode-in-trading-systems/)
+# covers what shadow mode is for and what it can establish before capital is at risk, which is the
+# operating mode every order in this notebook is submitted under.
 
 # %%
 """Connect ml4t strategies to IB with shadow-mode risk controls."""

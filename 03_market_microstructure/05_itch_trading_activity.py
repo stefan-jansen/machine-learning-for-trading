@@ -49,6 +49,11 @@
 #   under `03_market_microstructure/output/nasdaq_itch/trading_activity/`.
 #
 # ---
+#
+# Attributing an execution means following an order from its add through any replace that reissued
+# it. [Limit Order Book Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) explains
+# that lifecycle, and why a replace is a new order rather than an edit.
 
 # %% [markdown]
 # ## 1. Setup and Configuration

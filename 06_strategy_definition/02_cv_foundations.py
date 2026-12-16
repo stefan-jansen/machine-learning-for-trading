@@ -38,6 +38,13 @@
 # **References**:
 # - López de Prado (2018). *Advances in Financial Machine Learning*, Ch. 7
 # - Bailey, Borwein, López de Prado, and Zhu (2014). "The Probability of Backtest Overfitting"
+#
+# [Walk-Forward Validation for Time
+# Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/) covers the same
+# ground at a slower pace - why a shuffled k-fold leaks, how expanding and rolling windows differ,
+# and what purging and embargo are for - and [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# states the admissibility rule that Section 1 builds every split around.
 
 # %%
 """Cross-validation foundations for Chapter 6."""

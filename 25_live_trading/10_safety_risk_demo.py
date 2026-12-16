@@ -53,6 +53,12 @@
 # **Prerequisites**
 # - Review Chapter 25.7 on operational readiness and the broker wrappers introduced earlier in the chapter.
 # - Familiarity with shadow mode and why paper trading alone is not enough for release gating.
+#
+# [Champion-Challenger Evaluation and Shadow Mode in Trading
+# Systems](https://ml4trading.io/primer/champion-challenger-evaluation-and-shadow-mode-in-trading-systems/)
+# covers the surrounding controls these limits implement - capital caps, rollout stages, shadow
+# portfolios and rollback readiness - which is the context that makes a kill switch a release gate
+# rather than a library feature.
 
 # %% [markdown]
 # ## Setup

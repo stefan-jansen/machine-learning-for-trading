@@ -65,6 +65,13 @@
 #
 # Three fine-tuning runs on one GPU. The training time each takes is measured and reported
 # below rather than asserted here, because it depends on the card.
+#
+# [Domain Adaptation vs Task Fine-Tuning in Financial
+# NLP](https://ml4trading.io/primer/domain-adaptation-vs-task-fine-tuning-in-financial-nlp/)
+# distinguishes pre-training, domain-adaptive pre-training and supervised fine-tuning, and covers
+# choosing a checkpoint - including checking what it was trained on. [Training Neural
+# Networks](https://ml4trading.io/primer/training-neural-networks/) covers what the training
+# arguments control, for a reader who has not set a learning rate or a batch size before.
 
 # %%
 """Fine-tune three transformer checkpoints on financial sentiment and compare them."""

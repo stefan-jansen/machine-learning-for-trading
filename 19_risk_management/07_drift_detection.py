@@ -47,6 +47,11 @@
 # (calm 2017 vs stressed 2020). Crypto features (premium index, 1h volatility,
 # volume ratio, 24h momentum) come from `load_crypto_perps` joined with
 # `load_crypto_premium`, compared in selected month-long windows over hourly rows.
+#
+# [Drift Detection and Trigger
+# Design](https://ml4trading.io/primer/drift-detection-and-trigger-design/) covers what counts as
+# drift, how the population stability index and a distributional distance differ in what they are
+# sensitive to, and how a threshold becomes a trigger that is worth acting on.
 
 # %%
 """Detect feature drift using PSI, Wasserstein distance, and domain classifiers."""

@@ -47,6 +47,13 @@
 # **Prerequisites**
 #
 # `01_visual_diagnostics` for stationarity. Probability and matrix multiplication.
+#
+# [Regime Models for Feature Engineering: HMMs, Markov Switching, and Distributional
+# Clustering](https://ml4trading.io/primer/regime-models-for-feature-engineering-hmms-markov-switching-and-distributional-clustering/)
+# covers the filtered-against-smoothed distinction this notebook turns on, along with expected
+# duration and entropy as features. [Markov Chains and the Markov
+# Property](https://ml4trading.io/primer/markov-chains-and-the-markov-property/) explains the
+# transition matrix and the assumption the hidden state is making.
 
 # %% [markdown]
 # ## Setup

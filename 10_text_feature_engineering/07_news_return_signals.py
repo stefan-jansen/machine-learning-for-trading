@@ -46,6 +46,12 @@
 # - **Factor Evaluation**: Chapter 9 covers IC analysis and factor evaluation
 # - **Application**: Chapter 16 shows how factors integrate into trading strategies
 # - **Academic**: Bhargava et al. (2023) for narrative impact on markets
+#
+# [Coverage-Aware Evaluation and Event-Time Alignment for Text
+# Signals](https://ml4trading.io/primer/coverage-aware-evaluation-and-event-time-alignment-for-text-signals/)
+# covers both problems this construction has to solve: aligning an article's timestamp to a
+# tradable decision time, and the sparsity of a signal that only exists for the names that were in
+# the news.
 
 # %%
 """News-Based Alpha Signals — construct and evaluate alpha factors from financial news text."""

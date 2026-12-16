@@ -62,6 +62,12 @@
 #
 # - `02_asset_embeddings.py` - the same Skip-gram machinery applied to 13F portfolios
 # - `03_sentiment_evolution.py` - compares static embeddings to TF-IDF and Transformers
+#
+# A vector per word type is the limitation this notebook runs into: one vector has to serve every
+# sense a word has. [Self-Attention and Contextual
+# Embeddings](https://ml4trading.io/primer/self-attention-and-contextual-embeddings/) explains
+# what a contextual embedding does instead, and why the same word gets a different vector in each
+# sentence.
 
 # %%
 """Train Word2Vec on financial sentences and read what the vectors encode."""

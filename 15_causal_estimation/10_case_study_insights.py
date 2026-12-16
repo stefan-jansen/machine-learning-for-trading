@@ -35,6 +35,13 @@
 # as a case study whose causal stage has not run rather than failing the notebook; every
 # registry empty stops it, because there is nothing left to compare. The notebook reads those
 # registries without modifying them.
+#
+# [Why Orthogonalization Works: The Mechanism Behind Double Machine
+# Learning](https://ml4trading.io/primer/why-orthogonalization-works-the-mechanism-behind-double-machine-learning/)
+# explains what separates the orthogonalized estimates compared here from the naive coefficients
+# beside them. [Sensitivity Analysis, Placebos, and Negative Controls in Observational
+# Finance](https://ml4trading.io/primer/sensitivity-analysis-placebos-and-negative-controls-in-observational-finance/)
+# covers how to read the block-permutation refutation that accompanies each one.
 
 # %%
 """Case Study Insights: Causal Estimation from registered DML results."""

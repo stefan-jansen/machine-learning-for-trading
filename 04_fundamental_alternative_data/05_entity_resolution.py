@@ -64,6 +64,12 @@
 #   that points at it, and every name it has been known by.
 # - **Precision and recall**: of the matches made, the share that are right; and of the matches
 #   that exist, the share that were made. Raising a threshold trades the second for the first.
+#
+# [Time-Valid Security Masters and Identifier
+# Histories](https://ml4trading.io/primer/time-valid-security-masters-and-identifier-histories/)
+# explains what the identifiers used here each key - entity, issuer, security, contract - and why
+# a ticker that was reused, a renamed company or a second share class defeats a join that treats
+# an identifier as permanent.
 
 # %%
 """Entity Resolution - match company names to identifiers using deterministic, fuzzy and embedding stages."""

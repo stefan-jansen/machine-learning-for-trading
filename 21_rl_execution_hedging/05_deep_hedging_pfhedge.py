@@ -67,6 +67,14 @@
 #   PyTorch training is device-dependent, so a run on a different device, or a
 #   different CUDA or PyTorch build, should be expected to produce different
 #   P&L. The setup cell prints the versions the committed run used.
+#
+# [Distributional RL and Tail-Aware Action
+# Selection](https://ml4trading.io/primer/distributional-rl-and-tail-aware-action-selection/)
+# covers why an average reward hides the thing a hedger cares about, and what changes when the
+# objective reads the tail of the outcome distribution. [Reward Shaping and Expected Utility
+# Theory](https://ml4trading.io/primer/reward-shaping-and-expected-utility-theory/) covers the
+# relation between a risk measure and a utility, which is what makes expected shortfall a training
+# objective rather than only a report line.
 
 # %% [markdown]
 # ## Setup

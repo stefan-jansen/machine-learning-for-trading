@@ -50,6 +50,12 @@
 # - `01_backtest_first_principles`, which builds this ETF momentum protocol from scratch.
 # - `03_single_asset_vectorbt` and `04_single_asset_ml4t_backtest`, which introduce the two
 #   implementation styles on a single asset.
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# is the general version of this experiment: it enumerates the contract terms that can separate
+# two track records built from one set of weights, which is the list to check the two
+# implementations against.
 
 # %% [markdown]
 # ## Two ways to apply one target schedule

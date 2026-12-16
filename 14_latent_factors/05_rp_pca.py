@@ -56,6 +56,11 @@
 #
 # **Next**: [`06_conditional_autoencoder`](06_conditional_autoencoder.ipynb)
 # replaces the static linear loading map with a neural network.
+#
+# [Why Variance Rank Is Not Pricing Rank: The Math Behind
+# RP-PCA](https://ml4trading.io/primer/why-variance-rank-is-not-pricing-rank-the-math-behind-rp-pca/)
+# derives the modified covariance matrix used here, explains what the penalty on mean returns is
+# buying, and covers the weak-but-priced factors that ordinary PCA ranks last.
 
 # %% [markdown]
 # ## 1. Setup

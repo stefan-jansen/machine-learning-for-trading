@@ -52,6 +52,11 @@
 # `04_kalman_filter` and `05_spectral_features` for the other two ways this chapter
 # summarises a sequence. `06_strategy_definition/02_cv_foundations` for why a split
 # between overlapping windows needs a gap.
+#
+# [Path Signatures and Log-Signatures for Financial
+# Sequences](https://ml4trading.io/primer/path-signatures-and-log-signatures-for-financial-sequences/)
+# explains what the iterated integrals at each level record, why the time coordinate is added, and
+# how the feature count grows with depth.
 
 # %% [markdown]
 # ## Setup

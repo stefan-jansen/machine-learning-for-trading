@@ -15,6 +15,14 @@
 
 # %% [markdown]
 # **Docker image**: `ml4t`
+#
+# [Label Overlap: Why Your Sample Is Smaller Than You
+# Think](https://ml4trading.io/primer/label-overlap-why-your-sample-is-smaller-than-you-think/)
+# explains the quantity behind the uniqueness weights and the sequential bootstrap here - why
+# overlapping horizons mean a row count overstates the evidence. [Volatility: Realized, Implied,
+# and Why It
+# Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+# explains why barriers are scaled by recent volatility rather than set at a fixed percentage.
 
 # %% [markdown]
 # # Label Engineering Methods

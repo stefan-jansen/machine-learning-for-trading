@@ -38,6 +38,11 @@
 #
 # **Prerequisites**: Run [`01_aggregate_synthesis`](01_aggregate_synthesis.ipynb) first.
 # Each case study's registry must contain Ch17 allocation-stage backtests.
+#
+# [Portfolio Construction as the Translation
+# Layer](https://ml4trading.io/primer/portfolio-construction-as-the-translation-layer/) frames
+# what the allocator layer is responsible for, which is what makes the spread between the best and
+# worst allocator on a fixed signal interpretable rather than just a range.
 
 # %%
 """Ch20 Portfolio Allocation — spine-pinned allocator comparison across 8 case studies.

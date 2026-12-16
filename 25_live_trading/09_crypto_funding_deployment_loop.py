@@ -78,6 +78,12 @@
 #   premium index data under `ML4T_DATA_PATH/crypto_premium`.
 # - Direction-label parquet at
 #   `case_studies/crypto_perps_funding/labels/fwd_dir_8h_3c.parquet`.
+#
+# [Training-Serving Skew, Point-in-Time Joins, and Feature
+# Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
+# covers what has to hold for a model trained on one venue's history to be scored on another's
+# live bars: the features computed at decision time must match the definitions the fit was built
+# on, venue differences included.
 
 # %%
 """Crypto Funding Deployment Loop: refresh, refit, predict, paper-trade, persist."""

@@ -48,6 +48,15 @@
 #
 # - `02_mean_variance_optimization`, which sets up the problem these methods answer.
 # - Daily ETF prices from the canonical dataset.
+#
+# [Covariance Shrinkage for Portfolio
+# Allocation](https://ml4trading.io/primer/covariance-shrinkage-for-portfolio-allocation/) covers
+# the first family here - what a shrinkage target is, how the intensity is chosen, and what bias
+# is being accepted. [Risk Contribution, Risk Parity, and Why Capital Weights
+# Mislead](https://ml4trading.io/primer/risk-contribution-risk-parity-and-why-capital-weights-mislead/)
+# defines the risk contribution that the parity allocator equalizes. [Estimation Error and the
+# Markowitz Curse](https://ml4trading.io/primer/estimation-error-and-the-markowitz-curse/) is the
+# problem both families answer.
 
 # %% [markdown]
 # ## Setup

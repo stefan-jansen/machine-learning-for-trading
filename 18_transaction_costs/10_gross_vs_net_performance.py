@@ -31,6 +31,14 @@
 #
 # **Prerequisites:** Read [`01_cost_taxonomy`](01_cost_taxonomy.ipynb) for the cost stack and
 # [`09_frequency_tradeoff`](09_frequency_tradeoff.ipynb) for turnover-driven breakeven logic.
+#
+# [Turnover as a Cost Survival
+# Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/) covers the
+# gross-against-net reporting convention and how turnover converts a cost rate into annual drag.
+# [Instrument-Appropriate Transaction Cost
+# Models](https://ml4trading.io/primer/instrument-appropriate-transaction-cost-models/) covers the
+# three components the cost stack is assembled from and which of them are explicit charges rather
+# than estimates.
 
 # %% [markdown] tags=[]
 # ## 1. Setup

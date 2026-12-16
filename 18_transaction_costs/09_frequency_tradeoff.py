@@ -40,6 +40,11 @@
 #
 # **Prerequisites:** Read [`01_cost_taxonomy`](01_cost_taxonomy.ipynb) for breakeven framing and
 # [`10_gross_vs_net_performance`](10_gross_vs_net_performance.ipynb) for the full net-of-cost waterfall.
+#
+# [Turnover as a Cost Survival
+# Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/) derives the
+# break-even alpha from turnover and cost per round trip, which is the calculation every cadence
+# comparison here reduces to.
 
 # %% [markdown]
 # ## Setup

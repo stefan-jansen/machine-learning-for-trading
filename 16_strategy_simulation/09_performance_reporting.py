@@ -49,6 +49,13 @@
 #
 # - `04_single_asset_ml4t_backtest`, which specifies the strategy, the warmup and the fill
 #   convention this notebook reports on.
+#
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers what the headline statistic in any such report measures and how much of it is sampling
+# noise. [Turnover as a Cost Survival
+# Diagnostic](https://ml4trading.io/primer/turnover-as-a-cost-survival-diagnostic/) covers the
+# gross-against-net reporting and the break-even cost rate computed at the end.
 
 # %% [markdown]
 # ## Setup

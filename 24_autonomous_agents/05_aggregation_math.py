@@ -43,6 +43,11 @@
 # Aggregation)
 #
 # **Prerequisites**: None. Nothing here calls a model.
+#
+# [Proper Scoring Rules](https://ml4trading.io/primer/proper-scoring-rules/) covers what makes a
+# score proper - that reporting your true belief is what optimizes it - and the decomposition into
+# calibration and resolution, which is what the calibration exponent fitted at the end of this
+# notebook is adjusting.
 
 # %%
 """From Opinions to Probabilities - aggregation math for multi-agent forecasting."""

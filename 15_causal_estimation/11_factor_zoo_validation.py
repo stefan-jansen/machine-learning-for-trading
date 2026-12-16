@@ -35,6 +35,11 @@
 #
 # **Prerequisites**: [`01_pca_equity_sectors`](../14_latent_factors/01_pca_equity_sectors.ipynb)
 # and [`03_econml_dml`](03_econml_dml.ipynb).
+#
+# [Why Orthogonalization Works: The Mechanism Behind Double Machine
+# Learning](https://ml4trading.io/primer/why-orthogonalization-works-the-mechanism-behind-double-machine-learning/)
+# explains the regularization bias that makes one LASSO selection insufficient, which is exactly
+# what the second selection and the union step are there to fix.
 
 # %% [markdown]
 # ## Setup

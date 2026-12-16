@@ -53,6 +53,13 @@
 # **Prerequisites:** Read [`04_vwap_twap_execution`](04_vwap_twap_execution.ipynb) for the static baselines,
 # [`05_almgren_chriss_optimal_execution`](05_almgren_chriss_optimal_execution.ipynb) for the cost-risk objective,
 # and [`07_ml4t_volume_participation`](07_ml4t_volume_participation.ipynb) for participation mechanics on real liquidity.
+#
+# [Almgren-Chriss Optimal
+# Execution](https://ml4trading.io/primer/almgren-chriss-optimal-execution/) covers the
+# cost-against-exposure trade-off this reward function encodes, including the quadratic risk term
+# the linear proxy here stands in for. [Implementation Shortfall and Transaction Cost
+# Analysis](https://ml4trading.io/primer/implementation-shortfall-and-transaction-cost-analysis/)
+# covers how a learned policy and the static schedules are scored against a common benchmark.
 
 # %% [markdown]
 # ## 1. Setup and Imports

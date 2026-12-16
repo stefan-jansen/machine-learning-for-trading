@@ -50,6 +50,17 @@
 # ## Data Policy
 #
 # All examples use **real ETF data** (no synthetic data).
+#
+# [Range-Based Volatility Estimators from OHLC
+# Data](https://ml4trading.io/primer/range-based-volatility-estimators-from-ohlc-data/) explains
+# what the Parkinson, Garman-Klass and Yang-Zhang estimators each use the bar for and where their
+# efficiency advantage comes from. [Momentum and Mean
+# Reversion](https://ml4trading.io/primer/momentum-and-mean-reversion/) covers the trend and
+# reversal families, including why the recent month is skipped and what volatility scaling is for.
+# [Point-in-Time Feature Construction and Data
+# Vintages](https://ml4trading.io/primer/point-in-time-feature-construction-and-data-vintages/) is
+# the discipline behind the cross-sectional z-score warning, with the audit that catches foresight
+# in a finished feature matrix.
 
 # %%
 """Price and Volume Feature Families: the core feature families derived from a single asset's price and volume history."""

@@ -56,6 +56,11 @@
 # `15_itch_lee_ready` measures how often that rule agrees with DataBento's own aggressor
 # labels, which are the venue's record of which side crossed. This notebook applies the
 # rule; that one says how well it does.
+#
+# [Trade Signing and the Lee-Ready
+# Algorithm](https://ml4trading.io/primer/trade-signing-and-the-lee-ready-algorithm/) treats trade
+# direction as something inferred rather than observed, and walks through the quote test, the tick
+# test and the alignment choices that decide how often the inference is right.
 
 # %%
 """TAQ LOB Reconstruction — measuring trade aggression with Lee-Ready classification."""

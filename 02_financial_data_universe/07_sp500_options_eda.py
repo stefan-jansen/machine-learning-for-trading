@@ -48,6 +48,12 @@
 # |---------|--------|----------|
 # | S&P 500 options (EDA slice) | `load_sp500_options_eda()` | 2020, 8 underlyings |
 # | S&P 500 daily prices | `load_sp500_daily_bars()` | 2020, same 8 underlyings |
+#
+# The point-in-time section below asks whether every field on a chain row was knowable when the
+# row is dated. [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# separates the event, publication and decision timestamps that question rests on, and lists the
+# ways a dataset breaks the rule.
 
 # %%
 """S&P 500 Options Analytics — options chain structure, volatility surfaces, and data quality."""

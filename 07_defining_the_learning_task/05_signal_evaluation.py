@@ -46,6 +46,15 @@
 #   underpin fold-aware IC evaluation under **Fold-Aware Evaluation**.
 # - `03_label_methods` - supplies the forward-return labels used as `y_true`.
 # - Familiarity with rank correlations (Spearman) and walk-forward CV.
+#
+# [The Information Coefficient](https://ml4trading.io/primer/the-information-coefficient/) defines
+# the statistic from scratch and says what a plausible magnitude is; [Reading the Information
+# Coefficient: Stability, ICIR, and Horizon
+# Decay](https://ml4trading.io/primer/reading-the-information-coefficient-stability-icir-and-horizon-decay/)
+# goes on to the IC time series, the ICIR and the horizon decay this notebook measures. For the
+# break-even analysis, [Trading Costs: Spread, Slippage, and Market
+# Impact](https://ml4trading.io/primer/trading-costs-spread-slippage-and-market-impact/) explains
+# what the cost figure it is compared against is made of.
 
 # %%
 """Signal Evaluation - IC analysis, quintile spreads, and classification diagnostics for alpha signals."""

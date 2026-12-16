@@ -53,6 +53,13 @@
 # `11_hmm_regimes` for the hidden Markov model and for the filtered-against-smoothed
 # distinction. `12_wasserstein_regimes` for the clustering alternative.
 # `06_strategy_definition/02_cv_foundations` for why the folds below carry a gap.
+#
+# [Walk-Forward Validation for Time
+# Series](https://ml4trading.io/primer/walk-forward-validation-for-time-series/) explains the fold
+# structure the regime model is refit inside, and why the gap between training and test blocks is
+# there. [Regime Models for Feature Engineering: HMMs, Markov Switching, and Distributional
+# Clustering](https://ml4trading.io/primer/regime-models-for-feature-engineering-hmms-markov-switching-and-distributional-clustering/)
+# covers the filtered probabilities the comparison consumes.
 
 # %% [markdown]
 # ## Setup

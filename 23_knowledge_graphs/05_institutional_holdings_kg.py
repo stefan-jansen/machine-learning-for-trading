@@ -44,6 +44,11 @@
 #
 # **Prerequisites**: Familiarity with graph data models (Section 23.2).
 # A live Neo4j instance is required for the graph loading step.
+#
+# [Graph Centrality as a Structural Risk
+# Signal](https://ml4trading.io/primer/graph-centrality-as-a-structural-risk-signal/) covers how
+# degree and eigenvector measures read on an ownership graph, which is the other way of asking the
+# crowding question the Jaccard similarity answers pairwise.
 
 # %%
 """Build an institutional-ownership graph from structured SEC 13F data."""

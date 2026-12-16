@@ -42,6 +42,12 @@
 #
 # **Prerequisites:** Read [`06_ml4t_execution_demo`](06_ml4t_execution_demo.ipynb) for impact-model APIs and
 # [`04_vwap_twap_execution`](04_vwap_twap_execution.ipynb) for benchmark scheduling logic.
+#
+# [Square-Root Market Impact and Participation-Based Cost
+# Models](https://ml4trading.io/primer/square-root-market-impact-and-participation-based-cost-models/)
+# covers the participation rate and its scaling with average daily volume, which is what a cap on
+# bar participation is limiting and why the limit keeps the impact charge in the range the model
+# was built for.
 
 # %% [markdown]
 # ## Imports & Setup

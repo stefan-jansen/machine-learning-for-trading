@@ -36,6 +36,11 @@
 # **Book Reference**: Chapter 17, Section 17.8 (Deep learning for portfolio construction)
 #
 # **Prerequisites**: `11_dl_portfolio_allocation` (differentiable Sharpe concept)
+#
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# covers how wide a Sharpe estimate's distribution is on a short window, which is what the SoftMin
+# objective is reading when it penalizes the worst rolling window.
 
 # %% [markdown]
 # ## 1. Setup

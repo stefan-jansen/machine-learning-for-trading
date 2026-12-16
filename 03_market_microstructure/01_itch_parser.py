@@ -57,6 +57,12 @@
 # ```
 #
 # Files are ~5GB compressed from: https://emi.nasdaq.com/ITCH/
+#
+# The message types below only make sense against the book they act on. [Limit Order Book
+# Mechanics and Queue
+# Priority](https://ml4trading.io/primer/limit-order-book-mechanics-and-queue-priority/) describes
+# that structure from scratch: how orders rest at a price, what price-time priority decides, and
+# what an add, a cancel and an execution each do to it.
 
 # %% [markdown]
 # ## ITCH Message Types

@@ -71,6 +71,14 @@
 # - `01_word2vec_training.py` - what the static vectors averaged here actually encode
 # - `04_bert_finetuning.py` - fine-tuning a checkpoint on this corpus, and the leakage that
 #   comes with the domain-specific one
+#
+# [Domain Adaptation vs Task Fine-Tuning in Financial
+# NLP](https://ml4trading.io/primer/domain-adaptation-vs-task-fine-tuning-in-financial-nlp/)
+# separates the two things the published checkpoint arrives with - a domain-adapted representation
+# and a task already learned - which is why its score is not a statement about representation
+# quality alone. [Self-Attention and Contextual
+# Embeddings](https://ml4trading.io/primer/self-attention-and-contextual-embeddings/) explains
+# what the third representation does that averaging static vectors cannot.
 
 # %%
 """Compare TF-IDF, averaged GloVe and a pre-trained transformer on one sentiment split."""

@@ -32,6 +32,14 @@
 # (Comparing allocator performance)
 #
 # **Prerequisites**: `02_mean_variance_optimization`, `06_hierarchical_risk_parity`
+#
+# [Portfolio Construction as the Translation
+# Layer](https://ml4trading.io/primer/portfolio-construction-as-the-translation-layer/) frames the
+# question this comparison answers - how much of the outcome the translation from signal to
+# weights is responsible for. [Risk Contribution, Risk Parity, and Why Capital Weights
+# Mislead](https://ml4trading.io/primer/risk-contribution-risk-parity-and-why-capital-weights-mislead/)
+# explains why the inverse-volatility baseline is a stronger benchmark than its simplicity
+# suggests.
 # %% [markdown]
 # ## 1. Setup and Imports
 

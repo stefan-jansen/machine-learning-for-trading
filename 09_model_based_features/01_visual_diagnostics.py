@@ -45,6 +45,16 @@
 #
 # None. This is the starting point for Chapter 9. The transforms that follow from these
 # diagnostics are in `02_structural_breaks` and `03_fractional_differencing`.
+#
+# [Stationarity and Unit Roots](https://ml4trading.io/primer/stationarity-and-unit-roots/) defines
+# the property being tested for and separates a trend-stationary series from a
+# difference-stationary one, because the remedy differs. [Stationarity Tests: ADF, KPSS, and
+# Rolling Stability
+# Signals](https://ml4trading.io/primer/stationarity-tests-adf-kpss-and-rolling-stability-signals/)
+# covers the two tests used here, including how to read them jointly when their nulls point in
+# opposite directions. [ACF and PACF
+# Interpretation](https://ml4trading.io/primer/acf-and-pacf-interpretation/) explains what the
+# correlogram measures at each lag.
 
 # %% [markdown]
 # ## Setup

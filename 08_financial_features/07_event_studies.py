@@ -51,6 +51,11 @@
 # ## Data Policy
 #
 # All examples use **real ETF data**.
+#
+# A confounding event inside the window is the main reason an abnormal return is not what it
+# appears to be. [Causality, Confounding, and Why Good Signals Can Be
+# Misleading](https://ml4trading.io/primer/causality-confounding-and-why-good-signals-can-be-misleading/)
+# gives the vocabulary for that problem and the worked examples behind the caveats listed here.
 
 # %%
 """Event Studies: abnormal returns around signal triggers and macro announcements."""

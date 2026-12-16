@@ -44,6 +44,14 @@
 #
 # **Prerequisites:** Access to six market panels, VIX, and licensed NASDAQ-100 minute bars with
 # tick-direction volume fields.
+#
+# [Square-Root Market Impact and Participation-Based Cost
+# Models](https://ml4trading.io/primer/square-root-market-impact-and-participation-based-cost-models/)
+# covers the model written down here - the participation rate, the volume and volatility scaling,
+# and what calibrating the coefficient requires. [Inelastic Markets and Flow-Driven
+# Prices](https://ml4trading.io/primer/inelastic-markets-and-flow-driven-prices/) covers why a
+# trade moves the price at all, which is what separates measuring a move around an order from
+# showing the order caused it.
 
 # %%
 """Unit-aware market-impact scenarios and capacity analysis."""

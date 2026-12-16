@@ -66,6 +66,12 @@
 #   this notebook empirically justifies.
 # - Familiarity with OHLCV bar data and ATR (true range with Wilder smoothing).
 # - Polars `max_horizontal` / `min_horizontal` and forward-shifted columns.
+#
+# Excursion widths are measured in units of recent volatility, and the regime split asks whether
+# that volatility persists. [Volatility: Realized, Implied, and Why It
+# Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/) covers
+# how realized volatility is estimated over a window and why its clustering is what makes a
+# volatility-scaled barrier work.
 
 # %%
 """Maximum Favorable and Adverse Excursion - ATR-normalized trade path analysis for barrier calibration."""

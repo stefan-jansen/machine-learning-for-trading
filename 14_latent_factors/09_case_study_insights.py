@@ -32,6 +32,11 @@
 # **Prerequisites**: the case-study pipelines have populated their
 # `run_log/registry.db` files and prediction artifacts. This notebook reads
 # those immutable artifacts; it does not train models or write results.
+#
+# [Reading the Information Coefficient: Stability, ICIR, and Horizon
+# Decay](https://ml4trading.io/primer/reading-the-information-coefficient-stability-icir-and-horizon-decay/)
+# covers the statistics this comparison is made in - the per-date IC series, the difference
+# between Pearson and Spearman, and why a fold summary is not an uncertainty estimate.
 
 # %%
 """Cross-case-study synthesis of latent-factor validation results."""

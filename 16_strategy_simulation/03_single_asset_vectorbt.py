@@ -40,6 +40,12 @@
 # - **Exit**: RSI above the configured upper threshold
 # - **Rebalancing**: Daily
 # - **Transaction Costs**: Fee plus slippage on each fill
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# explains what a vectorized engine's array semantics commit you to about timing and fills, which
+# is what has to be checked against the intended protocol rather than taken from the library's
+# defaults.
 
 # %% [markdown]
 # ## Setup

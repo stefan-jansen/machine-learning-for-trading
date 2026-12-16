@@ -44,6 +44,11 @@
 #
 # Uses **real NASDAQ ITCH data**. The notebook raises a clear error when ITCH
 # is missing rather than substituting a synthetic toy panel.
+#
+# The Roll spread estimator reads a spread out of the negative autocorrelation that quoting
+# creates, so the estimator and the noise are the same phenomenon. [Microstructure Noise and
+# Bid-Ask Bounce](https://ml4trading.io/primer/microstructure-noise-and-bid-ask-bounce/) explains
+# that mechanism and what it means for features built on short-horizon returns.
 
 # %%
 """Microstructure Features: trade-based liquidity and order flow features from tick data."""

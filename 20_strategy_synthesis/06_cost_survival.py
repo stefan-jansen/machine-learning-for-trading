@@ -35,6 +35,12 @@
 #
 # **Prerequisites**: Run [`01_aggregate_synthesis`](01_aggregate_synthesis.ipynb) first.
 # Each case study's registry must contain Ch18 `cost_sensitivity`-stage backtests.
+#
+# [Instrument-Appropriate Transaction Cost
+# Models](https://ml4trading.io/primer/instrument-appropriate-transaction-cost-models/) covers the
+# three cost components and how they differ by instrument, which is the basis of the caveat here:
+# a per-leg basis-point sweep is the wrong model for single-name options and for intraday
+# equities, and the breakeven it reports is not comparable to the others.
 
 # %%
 """Ch20 Friction Survival — cross-case-study cost-sweep analysis from registry."""

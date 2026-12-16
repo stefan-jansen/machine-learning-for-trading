@@ -34,6 +34,12 @@
 # - Distinguish real-strategy evidence from synthetic convention and stress tests
 #
 # **Book reference**: Chapter 16, Section 16.3
+#
+# [Why Identical Weights Can Mean Different
+# Strategies](https://ml4trading.io/primer/why-identical-weights-can-mean-different-strategies/)
+# enumerates the contract terms - fill basis, valuation timing, affordability, accounting - that a
+# shared target stream does not fix, which is what this audit measures and what an unsupported
+# pair fails to express.
 
 # %% [markdown]
 # ## Setup

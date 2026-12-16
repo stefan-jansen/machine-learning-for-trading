@@ -59,6 +59,11 @@
 #
 # - **Upstream**: `data/prediction_markets/download.py`
 # - **Related**: [`13_polymarket_prediction_markets`](13_polymarket_prediction_markets.ipynb) (the unregulated, higher-volume alternative)
+#
+# Repairing a carry-forward feed is a preprocessing step that can quietly move information
+# backwards in time. [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# classifies that failure alongside the others and gives the test a repair has to pass.
 
 # %%
 """Kalshi Prediction Markets - build event probability indicators from regulated binary contracts."""

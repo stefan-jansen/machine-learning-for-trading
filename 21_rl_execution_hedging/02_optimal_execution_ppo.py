@@ -65,6 +65,14 @@
 #   through `data.load_crypto_perps`.
 # - `rl_environments.ExecutionEnv`, the Gymnasium environment all three
 #   strategies are run in.
+#
+# [The Policy Gradient Theorem and Actor-Critic
+# Architectures](https://ml4trading.io/primer/policy-gradient-theorem-and-actor-critic-architectures/)
+# covers how a continuous pacing action is parameterized and why the clipped update keeps a policy
+# from moving too far on one batch. [Reward Shaping and Expected Utility
+# Theory](https://ml4trading.io/primer/reward-shaping-and-expected-utility-theory/) covers how a
+# cost-against-exposure trade-off becomes a scalar reward, and what the risk-aversion parameter in
+# the analytical benchmark is doing in utility terms.
 
 # %% [markdown]
 # ## Setup
