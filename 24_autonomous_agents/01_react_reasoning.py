@@ -39,6 +39,11 @@
 # Workflows; Cognitive Architectures)
 #
 # **Prerequisites**: None. This is the first notebook in the Chapter 24 workshop.
+#
+# [ReAct, Tree of Thoughts, and Reflexion as Engineering
+# Patterns](https://ml4trading.io/primer/react-tree-of-thoughts-and-reflexion-as-engineering-patterns/)
+# sets out which error each of four reasoning patterns addresses and what each spends in model
+# requests, tool calls and sequential latency.
 
 # %%
 """LLM Providers and the ReAct Loop - multi-provider agent reasoning."""

@@ -47,6 +47,11 @@
 # Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
 # covers each layer the gates here check separately - the feature computation, the prediction and
 # the sizing - and why a difference in any one of them is a defect rather than a tolerance.
+#
+# [Technical Parity Testing for Research-to-Live ML
+# Pipelines](https://ml4trading.io/primer/technical-parity-testing-for-research-to-live-ml-pipelines/)
+# sets out what a parity test has to compare on each side of the research-to-live boundary -
+# features, predictions, orders - and what tolerance each comparison is allowed.
 
 # %%
 """Pipeline Verification: stage-by-stage backtest vs live parity checks."""

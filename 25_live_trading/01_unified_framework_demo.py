@@ -43,6 +43,11 @@
 # Stores](https://ml4trading.io/primer/training-serving-skew-point-in-time-joins-and-feature-stores/)
 # covers the general form of the failure described above: when the offline and the online path are
 # written twice, they disagree, and the disagreement surfaces only in production.
+#
+# [Technical Parity Testing for Research-to-Live ML
+# Pipelines](https://ml4trading.io/primer/technical-parity-testing-for-research-to-live-ml-pipelines/)
+# covers what one shared strategy class does and does not guarantee, and which differences between
+# a backtest and a live run still need their own test.
 
 # %% [markdown]
 # ## Setup

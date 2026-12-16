@@ -56,6 +56,17 @@
 # covers the scores computed here and what each rewards, the calibration-against-sharpness
 # decomposition a reliability diagram displays, and why a forecast can be well calibrated and
 # still uninformative.
+#
+# [Point-in-Time Integrity and Contamination-Resistant
+# Evaluation](https://ml4trading.io/primer/point-in-time-integrity-and-contamination-resistant-evaluation/)
+# gives the eligibility rule a historical forecast has to satisfy across a model's training
+# data, its runtime information and the question-selection procedure.
+#
+# [Probability Calibration for Temporally Ordered Forecasting
+# Systems](https://ml4trading.io/primer/probability-calibration-for-temporally-ordered-forecasting-systems/)
+# covers how logistic recalibration and isotonic regression differ as corrections, how to fit one
+# on outcomes that resolve with a delay, and how a cumulative sum of residuals detects a correction
+# that has gone stale.
 
 # %%
 """Scoring, Replay, and Security - capstone evaluation and governance."""

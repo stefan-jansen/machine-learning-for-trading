@@ -52,6 +52,12 @@
 #
 # **Book reference**: Section 22.7, on the three RAG failure modes - retrieval,
 # context and synthesis - and the metrics that separate them.
+#
+# [Evaluating RAG Systems: Recall, Faithfulness, Abstention, and Claim-Level
+# Diagnostics](https://ml4trading.io/primer/evaluating-rag-systems-recall-faithfulness-abstention-and-claim-level-diagnostics/)
+# traces an answer from the evidence available at the decision date through to
+# each reported claim, measuring retrieval recall, faithfulness, claim-level
+# support and abstention at each step.
 
 # %% [markdown]
 # ## 1. Setup

@@ -57,6 +57,11 @@
 #
 # **Book reference**: Section 22.4, which discusses domain embeddings, the
 # FinMTEB benchmark, and Matryoshka embedding compression.
+#
+# [Evaluating RAG Systems: Recall, Faithfulness, Abstention, and Claim-Level
+# Diagnostics](https://ml4trading.io/primer/evaluating-rag-systems-recall-faithfulness-abstention-and-claim-level-diagnostics/)
+# sets out what retrieval recall measures over an unlabelled corpus, and what
+# a proxy relevance rule can and cannot establish about a ranking.
 
 # %% [markdown]
 # ## Setup

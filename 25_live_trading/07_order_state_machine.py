@@ -29,6 +29,12 @@
 # The book's Figure 25.2 draws the full state graph. The transition table built below is the
 # authoritative version of it, and the diagram this notebook renders later is a reading aid for
 # the paths an operator meets most.
+#
+# [Event-Driven Architecture and Deterministic Strategy
+# Design](https://ml4trading.io/primer/event-driven-architecture-and-deterministic-strategy-design/)
+# covers why an event-driven loop replays identically only when every state transition is a
+# function of the events that preceded it, and what a wall-clock read or an unordered callback
+# does to that property.
 
 # %%
 """Model order states, transitions, and audit trails."""

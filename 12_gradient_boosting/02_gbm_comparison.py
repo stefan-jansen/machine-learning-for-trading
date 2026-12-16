@@ -37,6 +37,12 @@
 # - **Section 12.2**: Library comparison and GPU training discussion
 # - **Related**: `04_optuna_tuning` for hyperparameter optimization
 # - **Related**: `08_shap_analysis` for SHAP fundamentals
+#
+# [Gradient Boosting as Functional Gradient
+# Descent](https://ml4trading.io/primer/gradient-boosting-as-functional-gradient-descent/)
+# gives the algorithm all four implementations share, and shows what shrinkage
+# leaves for the next tree and how the choice of loss changes what each round
+# corrects.
 
 # %%
 """GBM Library Benchmark - compare sklearn, XGBoost, LightGBM and CatBoost on accuracy, speed and memory."""

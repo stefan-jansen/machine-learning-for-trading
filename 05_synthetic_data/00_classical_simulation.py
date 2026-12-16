@@ -78,6 +78,12 @@
 # Validation](https://ml4trading.io/primer/stylized-facts-of-financial-time-series-for-simulation-and-validation/)
 # names the properties the model comparison is scored against, including the heavy tails and
 # volatility clustering a Gaussian model cannot produce.
+#
+# [Stochastic Volatility, Jumps, and GARCH as Financial Simulation
+# Baselines](https://ml4trading.io/primer/stochastic-volatility-jumps-and-garch-as-financial-simulation-baselines/)
+# derives how jump-diffusion, GARCH and Heston each produce heavy-tailed returns, and why that
+# shared statistic says nothing about what each forecasts for tomorrow's variance after a large
+# loss.
 
 # %%
 """Classical Simulation Methods - Educational implementation of stochastic models."""

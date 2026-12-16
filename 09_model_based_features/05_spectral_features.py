@@ -56,6 +56,12 @@
 # Design](https://ml4trading.io/primer/wavelets-for-multi-scale-diagnostics-and-causal-feature-design/)
 # covers Part 1, including why the standard decomposition is a diagnostic and how its insight is
 # translated into something computable on the day.
+#
+# [Frequency-Domain Features for Financial Time
+# Series](https://ml4trading.io/primer/frequency-domain-features-for-financial-time-series/) covers
+# turning a periodogram into columns a model can read: which band powers to keep, how a rolling
+# window trades resolution against staleness, and why a filter that reads future observations
+# cannot be used as a feature.
 
 # %% [markdown]
 # ## Setup

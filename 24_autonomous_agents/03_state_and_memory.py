@@ -40,6 +40,11 @@
 #
 # **Prerequisites**: [`01_react_reasoning`](01_react_reasoning.ipynb) (providers),
 # [`02_tool_contracts`](02_tool_contracts.ipynb) (tools).
+#
+# [State Schemas, Checkpointing, and
+# Replay](https://ml4trading.io/primer/state-schemas-checkpointing-and-replay/) sets out what
+# an agent has to record at each step for a later run to resume it, reproduce it or explain a
+# different answer, and what separates checkpoint recovery from exact trace replay.
 
 # %%
 """Agent State, Memory, and Quality Gates: explicit, inspectable run state."""

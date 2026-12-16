@@ -56,6 +56,11 @@
 #
 # **Book reference**: Section 22.5, on hybrid retrieval architectures, the RRF
 # derivation, and vector database selection criteria.
+#
+# [Hybrid Retrieval for Financial Documents: Dense Search, BM25, and Rank
+# Fusion](https://ml4trading.io/primer/hybrid-retrieval-for-financial-documents-dense-search-bm25-and-rank-fusion/)
+# derives BM25 and reciprocal rank fusion on four chunks of one filing, and
+# covers how to measure what each retriever contributes on its own.
 
 # %% [markdown]
 # ## Setup

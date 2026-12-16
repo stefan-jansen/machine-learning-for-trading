@@ -43,6 +43,11 @@
 # Tradeoff](https://ml4trading.io/primer/the-bias-variance-tradeoff/) sets out that decomposition
 # and why variance dominates on financial data, which is the reason the two families behave
 # differently here.
+#
+# [Gradient Boosting as Functional Gradient
+# Descent](https://ml4trading.io/primer/gradient-boosting-as-functional-gradient-descent/) derives
+# why fitting a tree to the negative gradient of a loss is a descent step in function space, which
+# is what separates boosting from the bagging it is compared against here.
 
 # %%
 """Ensemble Foundations - benchmark bagging against boosting on financial return prediction."""

@@ -48,6 +48,12 @@
 # score proper - that reporting your true belief is what optimizes it - and the decomposition into
 # calibration and resolution, which is what the calibration exponent fitted at the end of this
 # notebook is adjusting.
+#
+# [Forecast Aggregation Under Dependence and
+# Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
+# derives why averaging probability forecasts understates the evidence when forecasters hold
+# complementary information and overstates it when they share a source, and covers linear and
+# logarithmic pools, extremization, and weighting incoherent forecasters.
 
 # %%
 """From Opinions to Probabilities - aggregation math for multi-agent forecasting."""

@@ -50,6 +50,11 @@
 # Returns](https://ml4trading.io/primer/sharpe-ratio-under-autocorrelation-and-non-normal-returns/)
 # covers what the square-root-of-time annualization assumes, and what to do when daily portfolio
 # returns are serially dependent.
+#
+# [Benchmark-Relative Portfolio Evaluation: Tracking Error, Information Ratio, and Active
+# Share](https://ml4trading.io/primer/benchmark-relative-portfolio-evaluation-tracking-error-information-ratio-and-active-share/)
+# sets out how active weights define the portfolio embedded in the difference from a benchmark, and
+# how forecast tracking error differs from the figure a return history reports.
 
 # %%
 """Compute risk-return metrics, drawdowns, and stress-period analysis for ETF portfolios."""

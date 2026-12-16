@@ -59,6 +59,11 @@
 # covers the surrounding controls these limits implement - capital caps, rollout stages, shadow
 # portfolios and rollback readiness - which is the context that makes a kill switch a release gate
 # rather than a library feature.
+#
+# [Kill-Switch Framework: Graduated Intervention for Automated
+# Trading](https://ml4trading.io/primer/kill-switch-framework-graduated-intervention-for-automated-trading/)
+# sets out the graduated responses between running normally and halting - widening, reducing,
+# refusing new risk, flattening - and which condition should trigger each.
 
 # %% [markdown]
 # ## Setup

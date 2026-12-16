@@ -55,6 +55,10 @@
 # Metrics, and What They
 # Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/) explains
 # what squared error targets, and what a metric conceals about ranking quality and tail behavior.
+#
+# [Making Transformers Time-Aware](https://ml4trading.io/primer/making-transformers-time-aware/)
+# explains why self-attention without positional information treats a return series as an
+# unordered set, which is what the shuffle test here detects.
 
 # %%
 """Test whether simple linear models can outperform Transformers on time series."""

@@ -58,6 +58,11 @@
 # Finite Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/)
 # quantifies that instability, which is the baseline the relative VaR and ES errors here have to
 # be read against.
+#
+# [Stochastic Volatility, Jumps, and GARCH as Financial Simulation
+# Baselines](https://ml4trading.io/primer/stochastic-volatility-jumps-and-garch-as-financial-simulation-baselines/)
+# covers what the classical baselines reproduce in the tail, which is what a learned generator
+# has to beat before its added machinery is earning anything.
 
 # %%
 """Tail-GAN: Tail-risk preserving scenario generation (Cont et al., 2022)."""

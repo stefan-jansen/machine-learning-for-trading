@@ -45,6 +45,11 @@
 # Data](https://ml4trading.io/primer/range-based-volatility-estimators-from-ohlc-data/) covers
 # what the average true range measures and how much more efficient a range estimator is than a
 # close-to-close one, which is what makes an ATR-scaled stop adapt faster than a fixed percentage.
+#
+# [Drawdowns, Recovery, and Path-Dependent
+# Risk](https://ml4trading.io/primer/drawdowns-recovery-and-path-dependent-risk/) covers why the
+# gain needed to recover a loss grows faster than the loss, and how much of a drawdown comes from
+# clustering rather than from the returns themselves.
 
 # %% [markdown]
 # ## Setup

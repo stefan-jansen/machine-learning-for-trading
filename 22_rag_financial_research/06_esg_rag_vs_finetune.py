@@ -52,6 +52,12 @@
 #
 # **Prerequisites**: the Bloomberg financial news archive
 # (`data/alternative/news/bloomberg/`). No RAG answers are generated here.
+#
+# [Evaluating RAG Systems: Recall, Faithfulness, Abstention, and Claim-Level
+# Diagnostics](https://ml4trading.io/primer/evaluating-rag-systems-recall-faithfulness-abstention-and-claim-level-diagnostics/)
+# sets out the evidence contract a retrieval answer has to meet before it can be
+# compared with a classifier's output, and how faithfulness and claim-level support
+# are scored.
 
 # %% [markdown]
 # ## 1. Setup

@@ -41,6 +41,16 @@
 # ## References
 # - Lundberg & Lee (2017). "A Unified Approach to Interpreting Model Predictions"
 # - Lundberg et al. (2020). "From Local Explanations to Global Understanding with Explainable AI for Trees"
+#
+# [TreeSHAP for Interaction
+# Analysis](https://ml4trading.io/primer/treeshap-for-interaction-analysis/) derives how TreeSHAP
+# recurses over a tree's structure instead of enumerating coalitions, and how to read an
+# interaction matrix on a tree whose only positive leaf needs two features at once.
+#
+# [Native Tree Feature Importance and Permutation
+# Importance](https://ml4trading.io/primer/native-tree-feature-importance-and-permutation-importance/)
+# places split counts and gain beside permutation importance and SHAP, and matches each diagnostic
+# to the feature decision it answers.
 
 # %% [markdown]
 # ## 1. Setup

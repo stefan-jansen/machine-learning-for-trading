@@ -68,6 +68,11 @@
 # Evaluation and Event-Time Alignment for Text
 # Signals](https://ml4trading.io/primer/coverage-aware-evaluation-and-event-time-alignment-for-text-signals/)
 # covers the filing-date anchor and the evaluation that follows from quarterly, sparse coverage.
+#
+# [Long-Document Chunking and Hierarchical
+# Pooling](https://ml4trading.io/primer/long-document-chunking-and-hierarchical-pooling/) covers
+# splitting a filing into passages a model can read and pooling their scores back into one number
+# per document, and how the chunk boundary changes what a section-level signal measures.
 
 # %%
 """SEC Filing Text Signals - FinBERT sentiment and embedding-based alpha factors."""

@@ -64,6 +64,11 @@
 # Proxies](https://ml4trading.io/primer/forecast-evaluation-with-noisy-volatility-proxies/) covers
 # the asymmetric loss used to score the volatility forecasts, and why the target it scores against
 # is itself an estimate.
+#
+# [Drawdowns, Recovery, and Path-Dependent
+# Risk](https://ml4trading.io/primer/drawdowns-recovery-and-path-dependent-risk/) shows what a
+# quantile of the loss distribution cannot see: reordering the same returns leaves volatility
+# unchanged while moving maximum drawdown by a factor of four.
 
 # %%
 """Value at Risk and Conditional Value at Risk on real ETF returns."""

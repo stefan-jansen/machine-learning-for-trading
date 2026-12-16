@@ -31,6 +31,11 @@
 # ## Cross-References
 # - **Section 12.5**: Rashomon effect, explanation multiplicity
 # - **Related**: `08_shap_analysis` (SHAP fundamentals), `11_conformal_gbm` (UQ)
+#
+# [Native Tree Feature Importance and Permutation
+# Importance](https://ml4trading.io/primer/native-tree-feature-importance-and-permutation-importance/)
+# works through two models with identical forecasts receiving different importance
+# scores, and which permutation scheme suits correlated predictors.
 
 # %% [markdown]
 # ## 1. Setup
