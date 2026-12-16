@@ -47,6 +47,12 @@
 # PatchTST: Nie et al. (2023); iTransformer: Liu et al. (2024).
 #
 # **Prerequisites**: `03_great_debate`; ETF features from `case_studies/etfs/`.
+#
+# [Making Transformers
+# Time-Aware](https://ml4trading.io/primer/making-transformers-time-aware/) works
+# through the same panel tokenized by time step, by patch and with channel
+# independence, and covers what a forecast issued before a scheduled release may
+# condition on.
 
 # %%
 """Compare PatchTST and iTransformer on ETF returns."""

@@ -71,6 +71,11 @@
 # published. [Bitemporal Data Models and As-Of
 # Queries](https://ml4trading.io/primer/bitemporal-data-models-and-as-of-queries/) gives the
 # schema that makes such a join possible in the first place.
+#
+# [Vintage Macroeconomic Data and Release-Calendar
+# Alignment](https://ml4trading.io/primer/vintage-macroeconomic-data-and-release-calendar-alignment/)
+# shows what a carried-forward calendar grid does to a series that is revised, and why the same
+# two-month payroll average takes different values depending on which vintage it is read from.
 
 # %%
 """Macro Data Alignment - align multi-frequency macro data for daily trading models with PIT correctness."""

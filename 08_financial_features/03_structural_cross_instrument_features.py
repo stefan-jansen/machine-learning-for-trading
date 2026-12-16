@@ -54,6 +54,11 @@
 # Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
 # explains implied volatility as a risk-neutral expectation and the variance risk premium computed
 # from it.
+#
+# [Residualization, Peer Sets, and Relative-Value
+# Features](https://ml4trading.io/primer/residualization-peer-sets-and-relative-value-features/)
+# covers how to strip the variation a group of instruments shares before reading what is left as a
+# relative-value signal, and how the peer set's definition decides what the residual means.
 
 # %%
 """Structural and Cross-Instrument Features: carry, cross-asset, and options-implied families."""

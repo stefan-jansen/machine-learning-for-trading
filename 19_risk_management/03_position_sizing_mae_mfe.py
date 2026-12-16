@@ -45,6 +45,11 @@
 # Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers how
 # much sampling error sits in a far percentile, which is what the excursion quantiles behind the
 # stop and target levels inherit.
+#
+# [Drawdowns, Recovery, and Path-Dependent
+# Risk](https://ml4trading.io/primer/drawdowns-recovery-and-path-dependent-risk/) derives the
+# path-risk theory this notebook connects to trade construction, including the recovery arithmetic
+# and the enumeration that bounds the clustering contribution.
 
 # %% [markdown]
 # ## Setup

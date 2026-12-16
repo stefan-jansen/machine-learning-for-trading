@@ -66,6 +66,12 @@
 #   downloaded by `data/equities/fundamentals/filings_download.py`; nothing here
 #   contacts the SEC, so no EDGAR identity is needed and the notebook produces
 #   the same values on every run.
+#
+# [Point-in-Time Integrity for Document AI and Financial
+# RAG](https://ml4trading.io/primer/point-in-time-integrity-for-document-ai-and-financial-rag/)
+# separates a document's publication time from the time a system indexed it, and
+# works through deciding which of several overlapping disclosures was in force at
+# a cutoff.
 
 # %% [markdown]
 # ## Setup

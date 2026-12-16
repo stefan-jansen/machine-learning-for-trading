@@ -40,6 +40,11 @@
 # Mislead](https://ml4trading.io/primer/risk-contribution-risk-parity-and-why-capital-weights-mislead/)
 # explains why the inverse-volatility baseline is a stronger benchmark than its simplicity
 # suggests.
+#
+# [Benchmark-Relative Portfolio Evaluation: Tracking Error, Information Ratio, and Active
+# Share](https://ml4trading.io/primer/benchmark-relative-portfolio-evaluation-tracking-error-information-ratio-and-active-share/)
+# covers reading active share and tracking error together, which is what separates two allocations
+# with similar Sharpe ratios.
 # %% [markdown]
 # ## 1. Setup and Imports
 

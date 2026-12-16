@@ -48,6 +48,11 @@
 # - `ml4t-live` installed at the version `pyproject.toml` pins (`uv sync` from repo root).
 # - Read §25.7 for the operational framing; `10_safety_risk_demo` for the configurable surface.
 # - No broker credentials and no exchange access: every demo runs against a synthetic broker.
+#
+# [Kill-Switch Framework: Graduated Intervention for Automated
+# Trading](https://ml4trading.io/primer/kill-switch-framework-graduated-intervention-for-automated-trading/)
+# covers what a halt has to persist for a restart to resume in the same state, and why
+# reconciliation at startup is part of the kill switch rather than separate from it.
 
 # %% [markdown]
 # ## Setup

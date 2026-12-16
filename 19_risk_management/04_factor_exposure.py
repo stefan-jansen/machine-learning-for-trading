@@ -36,6 +36,12 @@
 #
 # ## Prerequisites
 # Familiarity with linear regression and the Fama-French factor framework.
+#
+# [Factor Risk Decomposition and Unintended
+# Exposures](https://ml4trading.io/primer/factor-risk-decomposition-and-unintended-exposures/)
+# covers how a dollar-neutral portfolio acquires market beta, how to allocate forecast
+# variance across exposures and residual risk, and how to attach a confidence interval to
+# an estimated beta.
 
 # %% [markdown]
 # ## Setup

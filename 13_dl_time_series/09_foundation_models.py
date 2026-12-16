@@ -61,6 +61,10 @@
 # quantities. [The Information
 # Coefficient](https://ml4trading.io/primer/the-information-coefficient/) explains what a rank
 # correlation does measure, which is what makes it usable here when a squared error would not be.
+#
+# [Making Transformers Time-Aware](https://ml4trading.io/primer/making-transformers-time-aware/)
+# covers what a token choice decides about what attention can find, which is what separates a
+# quantised-value tokenizer from a patch one.
 
 # %%
 """Time Series Foundation Models - evaluate zero-shot Chronos and TTM against task-specific baselines."""

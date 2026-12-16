@@ -17,7 +17,7 @@ run, and keep running, in a live market.
   <a href="https://amzn.to/4eigy2F">Get the book</a> ·
   <a href="https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_home">ml4trading.io</a> ·
   <a href="#courses-and-workshops">Courses and free live sessions</a> ·
-  <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">112 background primers</a> ·
+  <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">137 background primers</a> ·
   <a href="https://discord.gg/Jdh9EANngc">Discord</a>
 </p>
 
@@ -365,7 +365,7 @@ preamble. Full details in the **[Docker environments guide](envs/README.md)**.
 The [companion website](https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_home) carries three things the chapters lean on but do not
 reprint.
 
-- **[112 primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_primer)** are free, open explainers, one page per concept,
+- **[137 primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_primer)** are free, open explainers, one page per concept,
   covering what a chapter assumes you already know: limit order book mechanics, bitemporal data
   models, fractional differencing, multiple testing in factor research, conformal prediction, the
   deflated Sharpe ratio, hierarchical risk parity, Almgren-Chriss execution, walk-forward

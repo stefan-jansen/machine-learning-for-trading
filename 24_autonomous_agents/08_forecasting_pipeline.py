@@ -46,6 +46,11 @@
 # [`05_aggregation_math`](05_aggregation_math.ipynb),
 # [`06_multi_agent_research`](06_multi_agent_research.ipynb),
 # [`07_adversarial_debate`](07_adversarial_debate.ipynb).
+#
+# [Forecast Aggregation Under Dependence and
+# Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
+# gives the aggregation rules the panel stage here depends on, and says what each assumes about
+# the forecasters.
 
 # %%
 """Full Forecasting Pipeline - agent-debate-supervisor end-to-end."""

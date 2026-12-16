@@ -40,6 +40,11 @@
 # **Prerequisites**: [`01_react_reasoning`](01_react_reasoning.ipynb) (providers),
 # [`02_tool_contracts`](02_tool_contracts.ipynb) (tools),
 # [`03_state_and_memory`](03_state_and_memory.ipynb) (state and gates).
+#
+# [Tool Contracts, Structured Outputs, and
+# Provenance](https://ml4trading.io/primer/tool-contracts-structured-outputs-and-provenance/)
+# covers structured outputs and the provenance graph that identifies everything derived from
+# one bad observation.
 
 # %%
 """The Research Agent - ReAct loop with rich output extraction."""

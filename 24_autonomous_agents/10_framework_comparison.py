@@ -68,6 +68,11 @@
 # identical on every machine. Set `RUN_LIVE = True` to run both variants against a current
 # question through the chapter's `LLMClient`, which costs money and reproduces nothing; use
 # `LLM_PROVIDER=mock` for the deterministic client.
+#
+# [State Schemas, Checkpointing, and
+# Replay](https://ml4trading.io/primer/state-schemas-checkpointing-and-replay/) covers what a
+# typed state record has to hold for a run to be resumed or replayed, which is what the three
+# framework styles here express differently.
 
 # %%
 """Framework comparison: one four-phase pipeline, native and as a LangGraph."""

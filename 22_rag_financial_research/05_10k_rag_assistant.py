@@ -58,6 +58,11 @@
 #
 # **Book reference**: Section 22.8 on the 10-K assistant, and Section 22.6 on
 # constraint prompting.
+#
+# [Evaluating RAG Systems: Recall, Faithfulness, Abstention, and Claim-Level
+# Diagnostics](https://ml4trading.io/primer/evaluating-rag-systems-recall-faithfulness-abstention-and-claim-level-diagnostics/)
+# covers what an abstention rate measures and where a retrieval score stops
+# being enough to accept an answer.
 
 # %% [markdown]
 # ## 1. Setup

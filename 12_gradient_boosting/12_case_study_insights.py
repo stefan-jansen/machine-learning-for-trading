@@ -51,6 +51,11 @@
 # it. [Loss Functions, Error Metrics, and What They
 # Hide](https://ml4trading.io/primer/loss-functions-error-metrics-and-what-they-hide/) covers the
 # loss comparison and the classification-regression metric symmetry.
+#
+# [Gradient Boosting as Functional Gradient
+# Descent](https://ml4trading.io/primer/gradient-boosting-as-functional-gradient-descent/) explains
+# what the loss function and the tree depth compared here each control in the descent the algorithm
+# performs.
 
 # %%
 """Case Study Insights: Gradient Boosting cross-case-study registry aggregation.

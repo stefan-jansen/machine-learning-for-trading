@@ -52,6 +52,11 @@
 # **Prerequisites**: the RAG pipeline of sections 22.1 to 22.6, and
 # [`04_ragas_evaluation`](04_ragas_evaluation.ipynb) for the retrieval-quality
 # metrics these sit beside.
+#
+# [Evaluating RAG Systems: Recall, Faithfulness, Abstention, and Claim-Level
+# Diagnostics](https://ml4trading.io/primer/evaluating-rag-systems-recall-faithfulness-abstention-and-claim-level-diagnostics/)
+# covers reading an abstention rate as a cost rather than a score, which is
+# what the defended policy here trades for its coverage.
 
 # %% [markdown]
 # ## 1. Setup

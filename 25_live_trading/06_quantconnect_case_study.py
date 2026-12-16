@@ -50,6 +50,10 @@
 # covers the choice this notebook makes about where the boundary goes - which computation happens
 # offline and which happens at decision time - and why materializing predictions avoids a second
 # implementation of the feature pipeline.
+#
+# [Event-Driven Architecture and Deterministic Strategy
+# Design](https://ml4trading.io/primer/event-driven-architecture-and-deterministic-strategy-design/)
+# covers what a strategy has to keep out of its own body to run the same way on a different engine.
 
 # %% [markdown]
 # ## 1. Load Predictions from the ETFs Pipeline

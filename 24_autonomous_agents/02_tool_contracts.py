@@ -40,6 +40,16 @@
 #
 # **Prerequisites**: [`01_react_reasoning`](01_react_reasoning.ipynb) (LLM providers
 # and the ReAct pattern).
+#
+# [Tool Contracts, Structured Outputs, and
+# Provenance](https://ml4trading.io/primer/tool-contracts-structured-outputs-and-provenance/)
+# covers what a tool contract has to state on both sides of the interface, and why a response
+# that satisfies its schema can still carry evidence the forecast may not use.
+#
+# [Point-in-Time Integrity and Contamination-Resistant
+# Evaluation](https://ml4trading.io/primer/point-in-time-integrity-and-contamination-resistant-evaluation/)
+# gives the eligibility rule a historical forecast has to satisfy across its runtime
+# information, which is what the cutoff filter here enforces.
 
 # %%
 """Tool Contracts and Provenance - search protocol, audit trails, and domain policy."""

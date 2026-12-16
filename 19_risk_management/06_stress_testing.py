@@ -48,6 +48,10 @@
 # Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers how
 # fat-tailed draws change a loss quantile and how precisely the simulated expected shortfall is
 # pinned down.
+#
+# [Drawdowns, Recovery, and Path-Dependent
+# Risk](https://ml4trading.io/primer/drawdowns-recovery-and-path-dependent-risk/) covers why the
+# ordering of returns, not only their distribution, decides the drawdown a scenario produces.
 
 # %% [markdown]
 # ## Setup

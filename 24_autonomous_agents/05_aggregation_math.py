@@ -48,6 +48,13 @@
 # score proper - that reporting your true belief is what optimizes it - and the decomposition into
 # calibration and resolution, which is what the calibration exponent fitted at the end of this
 # notebook is adjusting.
+#
+# [Forecast Aggregation Under Dependence and
+# Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
+# derives the consensus an observer who saw every forecaster's private signal would hold, and why
+# the extremization that recovers it from their average is a function of the realized evidence:
+# where the three saw only shared evidence the correct coefficient is one, so no coefficient read
+# off how far they agree is right in both cases.
 
 # %%
 """From Opinions to Probabilities - aggregation math for multi-agent forecasting."""

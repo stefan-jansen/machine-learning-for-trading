@@ -65,6 +65,11 @@
 # transcript and the figure are the same on every machine; the setup cell reports which
 # provider made it and when. `RUN_LIVE = True` with `ANTHROPIC_API_KEY` and `TAVILY_API_KEY`
 # debates a current question instead and will not reproduce these values.
+#
+# [Forecast Aggregation Under Dependence and
+# Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
+# shows that agreement among forecasters does not say whether they read the same sources, so no
+# extremization coefficient inferred from their agreement is right in both cases.
 
 # %%
 """Bull vs Bear Debate - adversarial stress-testing of forecasts."""

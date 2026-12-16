@@ -50,6 +50,11 @@
 #
 # **Prerequisites**: [`04_research_agent`](04_research_agent.ipynb) (the agent),
 # [`05_aggregation_math`](05_aggregation_math.ipynb) (the aggregation rules).
+#
+# [Forecast Aggregation Under Dependence and
+# Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
+# works through three dependent forecasters on one question, which is the case this run cannot
+# separate.
 
 # %%
 """Multi-Agent Research - parallel agents on one shared question."""
