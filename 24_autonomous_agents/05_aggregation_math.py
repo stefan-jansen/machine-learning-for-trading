@@ -51,10 +51,11 @@
 #
 # [Forecast Aggregation Under Dependence and
 # Extremization](https://ml4trading.io/primer/forecast-aggregation-under-dependence-and-extremization/)
-# derives why the average of several probability forecasts understates the consensus an observer
-# who saw all their evidence would hold, why the extremization that corrects it depends on the
-# realized evidence rather than on how far the forecasters agree, and what error correlation can
-# and cannot establish about their dependence.
+# derives why the average of several probability forecasts is too conservative when their private
+# signals are conditionally independent given the outcome, and why the extremization that corrects
+# it is a function of the realized evidence: where the forecasters saw only shared evidence the
+# correct coefficient is one, so no coefficient read off how far they agree is right in both
+# cases.
 
 # %%
 """From Opinions to Probabilities - aggregation math for multi-agent forecasting."""

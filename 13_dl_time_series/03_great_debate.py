@@ -58,8 +58,8 @@
 #
 # [Making Transformers Time-Aware](https://ml4trading.io/primer/making-transformers-time-aware/)
 # derives the permutation equivariance that self-attention has before positional information is
-# added, and ends on the experiments this notebook runs: shuffle a window, reverse it, and measure
-# how far the prediction moves.
+# added, and ends on a set of experiments that includes the one this notebook runs: shuffle a
+# window and measure how far the prediction moves.
 
 # %%
 """Test whether simple linear models can outperform Transformers on time series."""
