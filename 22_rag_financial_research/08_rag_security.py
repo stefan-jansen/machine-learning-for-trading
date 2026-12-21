@@ -53,6 +53,13 @@
 # [`04_ragas_evaluation`](04_ragas_evaluation.ipynb) for the retrieval-quality
 # metrics these sit beside.
 #
+# [Prompt Injection, Retrieval Poisoning, and Least
+# Privilege](https://ml4trading.io/primer/prompt-injection-retrieval-poisoning-and-least-privilege/)
+# separates instructions arriving inside a retrieved document from material
+# planted in the corpus so that retrieval will find it, sets out the two
+# boundaries a defense can sit on, and maps seven controls to the failure each
+# one addresses.
+#
 # [Evaluating RAG Systems: Recall, Faithfulness, Abstention, and Claim-Level
 # Diagnostics](https://ml4trading.io/primer/evaluating-rag-systems-recall-faithfulness-abstention-and-claim-level-diagnostics/)
 # covers reading an abstention rate as a cost rather than a score, which is
