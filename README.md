@@ -18,35 +18,54 @@ run, and keep running, in a live market.
   <a href="https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_home">ml4trading.io</a> ·
   <a href="#courses-and-workshops">Courses and free live sessions</a> ·
   <a href="https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_hero_primer">137 background primers</a> ·
+  <a href="#the-six-libraries">Six Python libraries</a> ·
   <a href="https://discord.gg/Jdh9EANngc">Discord</a>
 </p>
 
-**Looking for the second edition?** It is complete and stable on the `second-edition` branch:
-`git checkout second-edition`, and everything is exactly where that book describes it.
-
-**Which edition you want depends on what you are after, and many readers use both.** The second
-edition teaches the machine learning algorithms themselves, one family per chapter, some of them
-coded from scratch: in [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.com/stefan-jansen/machine-learning-for-trading/tree/second-edition/13_unsupervised_learning/03_clustering_algorithms),
-`06_gaussian_mixture_models.ipynb` walks through the expectation-maximization algorithm before
-fitting a mixture and `02_kmeans_implementation.ipynb` codes k-means by hand. This third edition is
-about the process that turns a model into a strategy you can run and keep running, so a notebook
-here configures a method, explains why it is configured that way, and moves on. For the families
-both editions cover, among them linear models, trees and gradient boosting, clustering,
-dimensionality reduction and the basic network architectures, the second edition is where they are
-taught; the methods this edition adds are only here. The
-[primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_reading_path)
-cover the surrounding statistics one page per concept.
+**Looking for the second edition?** `git checkout second-edition` - complete, stable, and exactly
+where that book describes it. It teaches the ML algorithms themselves, one family per chapter; this
+edition teaches the process that turns a model into a strategy you can run. [How the two editions
+divide the material](#what-the-two-editions-each-teach).
 
 ## Contents
 
+- [The six libraries](#the-six-libraries) the notebooks are built on, each usable on its own
 - [What's new in the third edition](#whats-new-in-the-third-edition)
 - [Nine case studies](#nine-case-studies), the structural centerpiece of this edition
 - [Courses and workshops](#courses-and-workshops)
 - [The code, chapter by chapter](#the-code-chapter-by-chapter), 27 chapter guides
 - [Quick start](#quick-start): install, download the data, run your first notebook
-- [Companion resources](#companion-resources): primers, agent skills, and the six libraries
+- [Companion resources](#companion-resources): primers and agent skills
 - [Repository layout](#repository-layout)
 - [Community](#community): the reader Discord
+
+---
+
+## The Six Libraries
+
+The notebooks in this repository do not reimplement the pipeline chapter by chapter. They call six
+Python packages, one per stage of the workflow, which are released on PyPI and documented
+independently. `uv sync` installs all six, so if you have run the quick start you already have them;
+each also installs on its own and works without the book.
+
+| Library | Stage | What it does | Install | Source |
+|---|---|---|---|---|
+| [`ml4t-data`](https://ml4trading.io/docs/data/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_data) | Data | Unified market-data acquisition from 19+ providers behind one interface | `pip install ml4t-data` | [`ml4t/data`](https://github.com/ml4t/data) |
+| [`ml4t-engineer`](https://ml4trading.io/docs/engineer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_engineer) | Signal | Features, labels, alternative bars, and leakage-safe dataset preparation | `pip install ml4t-engineer` | [`ml4t/engineer`](https://github.com/ml4t/engineer) |
+| [`ml4t-models`](https://ml4trading.io/docs/models/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_models) | Models | Finance-native latent factors, SDFs, direct prediction, and portfolio learning | `pip install ml4t-models` | [`ml4t/models`](https://github.com/ml4t/models) |
+| [`ml4t-diagnostic`](https://ml4trading.io/docs/diagnostic/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_diagnostic) | Evaluation | Feature validation, strategy diagnostics, and the Deflated Sharpe Ratio | `pip install ml4t-diagnostic` | [`ml4t/diagnostic`](https://github.com/ml4t/diagnostic) |
+| [`ml4t-backtest`](https://ml4trading.io/docs/backtest/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_backtest) | Strategy | Event-driven backtesting with realistic execution | `pip install ml4t-backtest` | [`ml4t/backtest`](https://github.com/ml4t/backtest) |
+| [`ml4t-live`](https://ml4trading.io/docs/live/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_live) | Deployment | Production trading with broker integrations | `pip install ml4t-live` | [`ml4t/live`](https://github.com/ml4t/live) |
+
+Each carries the guards the book argues for, built into the default path rather than left to the
+caller. `ml4t-engineer` moves a train/test boundary so one timestamp cannot land in both partitions,
+and fits scalers and quantile cutoffs on training rows only. `ml4t-diagnostic` deflates a Sharpe
+ratio by the number of configurations tried and warns when that count looks implausibly low.
+`ml4t-backtest` fills at the next bar's open by default, not at the price the signal was computed
+from.
+
+The API reference for each is at
+[ml4trading.io/libraries](https://ml4trading.io/libraries/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_hub).
 
 ---
 
@@ -89,6 +108,21 @@ uncertainty estimates.
 The data layer moves to **Polars** for fast, expression-based manipulation, and every chapter ships in **reproducible
 Docker environments** so results repeat across machines; PyTorch, LightGBM, Optuna, and Plotly round out the modeling
 and visualization stack.
+
+### What the Two Editions Each Teach
+
+The second edition teaches the machine learning algorithms themselves, one family per chapter, some
+coded from scratch: in [`13_unsupervised_learning/03_clustering_algorithms/`](https://github.com/stefan-jansen/machine-learning-for-trading/tree/second-edition/13_unsupervised_learning/03_clustering_algorithms),
+`06_gaussian_mixture_models.ipynb` walks through the expectation-maximization algorithm before
+fitting a mixture, and `02_kmeans_implementation.ipynb` codes k-means by hand. This third edition is
+about the process that turns a model into a strategy you can run and keep running, so a notebook
+here configures a method, explains why it is configured that way, and moves on. For the families
+both editions cover, among them linear models, trees and gradient boosting, clustering,
+dimensionality reduction and the basic network architectures, the second edition is where they are
+taught; the methods this edition adds are only here. The
+[primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_reading_path)
+cover the surrounding statistics one page per concept, which is why the book itself does not reprint
+the technique material now available everywhere.
 
 ### Nine Case Studies
 
@@ -276,6 +310,9 @@ source $HOME/.local/bin/env   # the installer's own line; puts uv on PATH here a
 uv sync
 ```
 
+Either path installs [the six libraries](#the-six-libraries) the notebooks call, so nothing else is
+needed to import `ml4t.data`, `ml4t.engineer` or any of the rest.
+
 Option B compiles several dependencies from source, `scikit-learn` among them, so it needs a C/C++
 compiler and the Python headers: `sudo apt install build-essential python3-dev` on Ubuntu, Debian
 and WSL2, `xcode-select --install` on macOS. Budget about **16 GB** of disk (11 GB environment,
@@ -362,8 +399,8 @@ preamble. Full details in the **[Docker environments guide](envs/README.md)**.
 
 ## Companion Resources
 
-The [companion website](https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_home) carries three things the chapters lean on but do not
-reprint.
+The [companion website](https://ml4trading.io?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_home) carries two more things the chapters lean on but do not
+reprint, beside [the six libraries](#the-six-libraries) above.
 
 - **[137 primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_primer)** are free, open explainers, one page per concept,
   covering what a chapter assumes you already know: limit order book mechanics, bitemporal data
@@ -378,18 +415,6 @@ reprint.
   website account. The skills themselves are Markdown, Apache-2.0, and installed from
   [`ml4t/skills`](https://github.com/ml4t/skills) by `scripts/install.sh`, which flattens them into
   whatever directory your agent reads.
-- **[Six Python libraries](https://ml4trading.io/libraries/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_libraries)** carry the pipeline the notebooks are
-  built on, one per stage of the workflow. Each is a production package, documented and usable on
-  its own:
-
-| Library                                                     | Stage      | What it does | Source                                             |
-|-------------------------------------------------------------|------------|--------------------------------------------------------------------------------|----------------------------------------------------|
-| [`ml4t-data`](https://ml4trading.io/docs/data/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_data)             | Data       | Unified market-data acquisition from 19+ providers behind one interface | [`ml4t/data`](https://github.com/ml4t/data) |
-| [`ml4t-engineer`](https://ml4trading.io/docs/engineer/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_engineer)     | Signal     | Features, labels, alternative bars, and leakage-safe dataset preparation | [`ml4t/engineer`](https://github.com/ml4t/engineer) |
-| [`ml4t-models`](https://ml4trading.io/docs/models/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_models)         | Models     | Finance-native latent factors, SDFs, direct prediction, and portfolio learning | [`ml4t/models`](https://github.com/ml4t/models) |
-| [`ml4t-diagnostic`](https://ml4trading.io/docs/diagnostic/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_diagnostic) | Evaluation | Feature validation, strategy diagnostics, and the Deflated Sharpe Ratio | [`ml4t/diagnostic`](https://github.com/ml4t/diagnostic) |
-| [`ml4t-backtest`](https://ml4trading.io/docs/backtest/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_backtest)     | Strategy   | Event-driven backtesting with realistic execution | [`ml4t/backtest`](https://github.com/ml4t/backtest) |
-| [`ml4t-live`](https://ml4trading.io/docs/live/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_resources_docs_live)             | Deployment | Production trading with broker integrations | [`ml4t/live`](https://github.com/ml4t/live) |
 
 ---
 
