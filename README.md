@@ -57,15 +57,16 @@ each also installs on its own and works without the book.
 | [`ml4t-backtest`](https://ml4trading.io/docs/backtest/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_backtest) | Strategy | Event-driven backtesting with realistic execution | `pip install ml4t-backtest` | [`ml4t/backtest`](https://github.com/ml4t/backtest) |
 | [`ml4t-live`](https://ml4trading.io/docs/live/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_live) | Deployment | Production trading with broker integrations | `pip install ml4t-live` | [`ml4t/live`](https://github.com/ml4t/live) |
 
-Each implements the guards the book argues for, which is the reason to reach for one over a generic
-equivalent. Given a timestamp column, `ml4t-engineer` walks a train/test boundary back to a group
-edge so one timestamp cannot land in both partitions, and its quantile cutoffs are computed from the
-training indices you pass. `ml4t-diagnostic` deflates a Sharpe ratio by the number of configurations
-tried, and its `DSRSettings` validator warns when that count looks implausibly low for the search
-actually run. `ml4t-backtest` ships profiles whose execution mode is `next_bar`, so an order fills at
-the following bar's open rather than at the price its signal was computed from.
+What distinguishes them from a generic equivalent is the error each one is built to prevent, and
+they take the inputs that make the guard checkable. Given a timestamp column, `ml4t-engineer` moves
+a train/test split to a timestamp-group boundary, so one timestamp cannot land in both partitions,
+and its quantile cutoffs are computed from training indices you pass rather than from the whole
+panel. `ml4t-diagnostic` deflates a Sharpe ratio by the number of configurations tried, which it
+takes as an argument because only the caller knows how large the search was. `ml4t-backtest` ships
+profiles whose execution mode is `next_bar`, so a market order fills at the following bar's open and
+not at the price its own signal was computed from.
 
-The API reference for each is at
+The API reference for each, including where a guard needs an argument from you, is at
 [ml4trading.io/libraries](https://ml4trading.io/libraries/?utm_source=github&utm_medium=readme&utm_campaign=ml4t_resources&utm_content=readme_libraries_hub).
 
 ---
