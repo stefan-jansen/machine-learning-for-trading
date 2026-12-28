@@ -195,6 +195,51 @@ def download_kalshi(
     return result
 
 
+# The CLOB `/prices-history` endpoint that ml4t-data (through 0.4.1) calls is retired
+# and answers HTTP 410. This is Polymarket's replacement.
+POLYMARKET_HISTORY_URL = "https://data-api.polymarket.com/v2/prices-history"
+# Three hours is the finest resolution Polymarket keeps permanently; finer buckets
+# only cover recent weeks, so they would make older bars silently disappear.
+POLYMARKET_BUCKET_SECONDS = 10_800
+
+
+def _fetch_polymarket_daily(provider, slug: str, start_date: str, end_date: str) -> pl.DataFrame:
+    """Fetch daily YES-outcome OHLCV for one market from the v2 price-history API.
+
+    Dates are inclusive UTC days. As in the library, volume is the number of price
+    observations in the day, not traded volume.
+    """
+    from datetime import datetime, timedelta
+
+    start_ts = datetime.fromisoformat(start_date).replace(tzinfo=UTC).timestamp()
+    end_ts = (datetime.fromisoformat(end_date).replace(tzinfo=UTC) + timedelta(days=1)).timestamp()
+
+    params = {
+        "token_id": provider.resolve_symbol(slug, "yes"),
+        "interval": "max",
+        "bucket_seconds": POLYMARKET_BUCKET_SECONDS,
+    }
+    points: list[dict] = []
+    while True:
+        provider._acquire_rate_limit()
+        response = provider.session.get(POLYMARKET_HISTORY_URL, params=params)
+        if response.status_code != 200:
+            raise RuntimeError(f"HTTP {response.status_code}: {response.text[:200]}")
+        payload = response.json()
+        points.extend(
+            {"t": point["timestamp"], "p": point["price"]}
+            for point in payload["data"]
+            if start_ts <= point["timestamp"] < end_ts
+        )
+        cursor = payload["pagination"].get("next_cursor")
+        if not cursor:
+            break
+        params["cursor"] = cursor
+
+    df = provider._aggregate_to_ohlc(points, f"{slug}:YES", "daily")
+    return provider._validate_response(df)
+
+
 def download_polymarket(
     config: dict,
     storage_path: Path,
@@ -246,7 +291,7 @@ def download_polymarket(
         print(f"  {slug[:40]}...", end=" ", flush=True)
 
         try:
-            df = provider.fetch_ohlcv(slug, start_date, end_date, frequency="daily")
+            df = _fetch_polymarket_daily(provider, slug, start_date, end_date)
             if df.is_empty():
                 print("EMPTY")
                 failed.append(slug)
@@ -285,7 +330,7 @@ def download_polymarket(
                         question = market.get("question", "")[:50]
                         print(f"  [{category}:{query}] {slug[:40]}...", end=" ", flush=True)
                         try:
-                            df = provider.fetch_ohlcv(slug, start_date, end_date, frequency="daily")
+                            df = _fetch_polymarket_daily(provider, slug, start_date, end_date)
                             if not df.is_empty():
                                 df = df.with_columns(pl.lit(category).alias("category"))
                                 frames.append(df)
@@ -293,8 +338,8 @@ def download_polymarket(
                                 print(f"OK ({len(df):,} rows) [{question}]")
                             else:
                                 print("EMPTY")
-                        except Exception:
-                            print("ERROR")
+                        except Exception as exc:
+                            print(f"ERROR ({exc})")
             except Exception as exc:
                 print(f"  Search for '{category}' failed: {exc}")
 
