@@ -5,15 +5,17 @@ The defect this prevents: two case studies with their providers swapped. A membe
 test over `data/README.md` passes that, because both provider names appear there. This
 resolves the provider from each case study's own code instead:
 
-    case_studies/<id>/01_feasibility_analysis.py   the `from data import load_*` it runs
+    case_studies/<id>/01_feasibility_analysis.py   every `from data import load_*` it runs
       -> data/<area>/loader.py                     where that loader is defined
-        -> the loader's docstring, else data/<area>/README.md's `**Source**:` line
+        -> the loader's docstring, else its row in data/README.md's loader table,
+           else data/<area>/README.md's `**Source**:` line
 
 and compares the answer with the provider the README states in that case study's row.
 """
 
 from __future__ import annotations
 
+import ast
 import re
 import sys
 from pathlib import Path
@@ -35,9 +37,9 @@ PROVIDER_SPELLINGS: dict[str, tuple[str, ...]] = {
     "Chen-Pelger-Zhu": ("chen-pelger-zhu", "chen, pelger, and zhu"),
 }
 
-IMPORT = re.compile(r"^from data import \(?\s*(?P<names>[^)\n]*)", re.MULTILINE)
 LOADER_DEF = re.compile(r"^def (?P<name>load_[a-z0-9_]+)\(", re.MULTILINE)
 SOURCE_LINE = re.compile(r"^-?\s*\*\*Source\*\*:\s*(?P<value>.+)$", re.MULTILINE)
+LOADER_ROW = re.compile(r"^\|\s*`(?P<name>load_[a-z0-9_]+)\(\)`\s*\|(?P<rest>.*)$", re.MULTILINE)
 ENTRY_NOTEBOOK = "01_feasibility_analysis.py"
 
 
@@ -55,12 +57,22 @@ def loader_names(case_study: Path) -> list[str]:
     if not entry.is_file():
         raise FileNotFoundError(f"{case_study.name}: no {ENTRY_NOTEBOOK} to resolve loaders from")
     text = entry.read_text(encoding="utf-8")
-    names: list[str] = []
-    for match in IMPORT.finditer(text):
-        names += [n.strip() for n in match["names"].split(",") if n.strip().startswith("load_")]
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as exc:  # a jupytext .py that does not parse is a defect of its own
+        raise ValueError(f"{case_study.name}: {ENTRY_NOTEBOOK} does not parse: {exc}") from exc
+    names = [
+        alias.name
+        for node in ast.walk(tree)
+        if isinstance(node, ast.ImportFrom)
+        and node.module is not None
+        and node.module.split(".")[0] == "data"
+        for alias in node.names
+        if alias.name.startswith("load_")
+    ]
     if not names:
         raise ValueError(f"{case_study.name}: {ENTRY_NOTEBOOK} imports no data loader")
-    return names
+    return sorted(set(names))
 
 
 def loader_modules() -> dict[str, Path]:
@@ -71,6 +83,12 @@ def loader_modules() -> dict[str, Path]:
         for match in LOADER_DEF.finditer(text):
             found.setdefault(match["name"], module)
     return found
+
+
+def catalog_providers() -> dict[str, set[str]]:
+    """Per-loader provenance, from the Loader/Dataset/Source table in data/README.md."""
+    text = (DATA / "README.md").read_text(encoding="utf-8")
+    return {m["name"]: providers_in(m["rest"]) for m in LOADER_ROW.finditer(text)}
 
 
 def loader_docstring(module: Path, name: str) -> str:
@@ -84,7 +102,7 @@ def loader_docstring(module: Path, name: str) -> str:
     return rest if end < 0 else rest[:end]
 
 
-def resolve(case_study: Path, modules: dict[str, Path]) -> set[str]:
+def resolve(case_study: Path, modules: dict[str, Path], catalog: dict[str, set[str]]) -> set[str]:
     """Every provider the case study's own loaders attribute their data to."""
     resolved: set[str] = set()
     for name in loader_names(case_study):
@@ -95,6 +113,14 @@ def resolve(case_study: Path, modules: dict[str, Path]) -> set[str]:
         if from_doc:
             resolved |= from_doc
             continue
+        if catalog.get(name):
+            resolved |= catalog[name]
+            continue
+        if name in catalog:
+            raise ValueError(
+                f"{case_study.name}: the loader table in data/README.md names no provider for "
+                f"{name}; its Source cell says what step made the file, not who supplied the data"
+            )
         card = module.parent / "README.md"
         if not card.is_file():
             raise FileNotFoundError(
@@ -126,6 +152,7 @@ def readme_rows() -> dict[str, str]:
 
 def main() -> int:
     modules = loader_modules()
+    catalog = catalog_providers()
     rows = readme_rows()
     directories = sorted(d.name for d in CASE_STUDIES.iterdir() if (d / ENTRY_NOTEBOOK).is_file())
     errors = []
@@ -141,7 +168,7 @@ def main() -> int:
         if case_study not in rows:
             continue
         try:
-            resolved = resolve(CASE_STUDIES / case_study, modules)
+            resolved = resolve(CASE_STUDIES / case_study, modules, catalog)
         except (FileNotFoundError, LookupError, ValueError) as exc:
             errors.append(str(exc))
             continue
@@ -151,7 +178,9 @@ def main() -> int:
                 f"{case_study}: the README row names no provider; its data comes from "
                 f"{sorted(resolved)}"
             )
-        elif not stated <= resolved:
+        elif stated != resolved:
+            # Equality, not containment: a case study whose loaders span two providers has to
+            # name both, or a wrong attribution on one loader hides inside the union.
             errors.append(
                 f"{case_study}: the README says {sorted(stated)}, but its loaders attribute the "
                 f"data to {sorted(resolved)}"

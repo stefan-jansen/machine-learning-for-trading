@@ -398,8 +398,8 @@ consulting the top-level doc.
 | `load_sp500_options()` | Raw options chains (legacy) | AlgoSeek |
 | `load_sp500_options_eda()` | Options EDA slice (8 symbols, 2019-2020) | AlgoSeek (slim) |
 | `load_sp500_options_straddles_raw()` | ATM-band raw chains, lifecycle-preserving (2017-2021) | AlgoSeek (slim) |
-| `load_sp500_options_surface()` | Daily IV surface summary | Materialized |
-| `load_sp500_options_straddles()` | Daily ATM straddles | Materialized |
+| `load_sp500_options_surface()` | Daily IV surface summary | AlgoSeek (materialized) |
+| `load_sp500_options_straddles()` | Daily ATM straddles | AlgoSeek (materialized) |
 | `load_nasdaq100_bars()` | NASDAQ-100 bars (minute default; resampling, quotes, full microstructure) | AlgoSeek |
 | `load_nasdaq100_taq()` | TAQ tick data (AAPL, 2020-03-13 / 2020-03-16) | AlgoSeek |
 | `load_mbo_data()` | MBO order book data | Databento |

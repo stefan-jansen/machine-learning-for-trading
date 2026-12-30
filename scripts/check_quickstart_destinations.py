@@ -8,7 +8,9 @@ file would lose both.
 
 It diffs the README against a base revision, takes every shell command the base had and
 the current file does not, and requires each to appear in a file the current README links
-to by a relative path.
+to by a relative path. A command is tracked per execution mode, because a guide that shows
+only `uv run python scripts/verify_installation.py` does not tell a Docker reader how to
+verify a container install, and matching on the script path alone would call that covered.
 
     uv run python scripts/check_quickstart_destinations.py [--base <rev>]
 """
@@ -31,15 +33,24 @@ TRACKED = re.compile(r"(?P<token>--[a-z][a-z0-9-]+|(?:data|scripts|docs)/[A-Za-z
 SCAFFOLDING = {"--free-only", "--version", "--help", "--rm", "--profile", "-LsSf"}
 
 
-def commands(text: str) -> set[str]:
-    tokens: set[str] = set()
+def mode_of(line: str) -> str:
+    """How the reader runs the command, since a guide covers one mode and not the other."""
+    return "docker" if "docker compose run" in line or "docker run" in line else "local"
+
+
+def commands(text: str) -> set[tuple[str, str]]:
+    """Every tracked (mode, token) the page tells a reader to run."""
+    found: set[tuple[str, str]] = set()
     for fence in FENCE.finditer(text):
         for line in fence["body"].splitlines():
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
-            tokens |= {m["token"] for m in TRACKED.finditer(line)}
-    return tokens - SCAFFOLDING
+            mode = mode_of(line)
+            found |= {
+                (mode, m["token"]) for m in TRACKED.finditer(line) if m["token"] not in SCAFFOLDING
+            }
+    return found
 
 
 def linked_files(text: str) -> list[Path]:
@@ -85,15 +96,17 @@ def main() -> int:
     corpus = {path: path.read_text(encoding="utf-8") for path in destinations}
 
     errors = []
-    for token in sorted(removed):
+    for mode, token in sorted(removed):
         holders = [
-            path.relative_to(ROOT).as_posix() for path, text in corpus.items() if token in text
+            path.relative_to(ROOT).as_posix()
+            for path, text in corpus.items()
+            if any(token in line and mode_of(line) == mode for line in text.splitlines())
         ]
         if holders:
-            print(f"check_quickstart_destinations: {token} -> {', '.join(holders)}")
+            print(f"check_quickstart_destinations: {mode} {token} -> {', '.join(holders)}")
         else:
             errors.append(
-                f"{token} was cut from the README and appears in none of the "
+                f"the {mode} form of {token} was cut from the README and appears in none of the "
                 f"{len(destinations)} files it links to"
             )
 

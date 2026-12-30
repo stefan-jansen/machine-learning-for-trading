@@ -8,7 +8,7 @@ ML4T is six Python packages, one per stage of that workflow, and the book that d
 packages are on PyPI, documented on their own, and used without the book. The book,
 [*Machine Learning for Trading, 3rd Edition*](https://amzn.to/4eigy2F) by
 [Stefan Jansen](https://www.linkedin.com/in/applied-ai/), runs the same process end to end on nine
-markets and reports what each one earned.
+markets and reports what each backtest produced, and what deploying it would take.
 
 <p align="center">
   <a href="https://amzn.to/4eigy2F"><img src="assets/cover.png" width="38%" alt="Machine Learning for Trading, 3rd Edition"></a>
@@ -59,10 +59,9 @@ Each stage is an installable package, released on PyPI and documented at
 pip install ml4t-data ml4t-engineer ml4t-models ml4t-diagnostic ml4t-backtest ml4t-live
 ```
 
-What separates them from a general-purpose equivalent is the error each is built to prevent. These
-are the errors specific to quantitative trading, which a library written for any other domain has no
-reason to guard against, and each package takes the inputs that make its guard checkable. Given a
-timestamp column, `ml4t-engineer` moves a
+What separates them from a general-purpose equivalent is the error each prevents: the errors
+specific to quantitative trading, which a library for any other domain has no reason to guard
+against. Each takes the inputs that make its guard checkable. Given a timestamp column, `ml4t-engineer` moves a
 train/test split to a timestamp-group boundary, so one timestamp cannot land in both partitions.
 `ml4t-diagnostic` deflates a Sharpe ratio by the number of configurations tried, which it takes as
 an argument because only the caller knows how large the search was. `ml4t-backtest` ships profiles
@@ -190,14 +189,15 @@ before you install anything.
 git clone https://github.com/stefan-jansen/machine-learning-for-trading.git
 cd machine-learning-for-trading
 cp .env.example .env            # the defaults work as-is
-uv sync                         # or: docker compose pull ml4t
+uv sync
 uv run python data/download_all.py --free-only
 uv run python scripts/verify_installation.py
-ML4T_DATA_PATH="$PWD/data" uv run jupyter lab
+ML4T_DATA_PATH="${ML4T_DATA_PATH:-$PWD/data}" uv run jupyter lab
 ```
 
 Budget about 16 GB of disk and twelve minutes for the free datasets. Everything is run from the
-repository root.
+repository root. Every command above has a `docker compose` form in the
+[installation guide](docs/installation.md#quick-start-all-platforms); do not mix the two paths.
 
 - **[Installation](docs/installation.md)** - Linux, Windows WSL2, macOS, Docker and GPU in full,
   including which path to take on which platform and the
