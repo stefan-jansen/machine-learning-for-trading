@@ -49,7 +49,7 @@ Each stage is an installable package, released on PyPI and documented at
 | Package | Stage | What it does |
 |---|---|---|
 | [`ml4t-data`](https://github.com/ml4t/data) | Data | Market data from 24 providers behind one interface |
-| [`ml4t-engineer`](https://github.com/ml4t/engineer) | Signal | Features, labels, alternative bars, leakage-safe datasets |
+| [`ml4t-engineer`](https://github.com/ml4t/engineer) | Features | Labels, alternative bars, point-in-time joins, leakage-safe datasets |
 | [`ml4t-models`](https://github.com/ml4t/models) | Models | Latent factors, SDFs, direct prediction, portfolio learning |
 | [`ml4t-diagnostic`](https://github.com/ml4t/diagnostic) | Evaluation | Feature validation, strategy diagnostics, Deflated Sharpe Ratio |
 | [`ml4t-backtest`](https://github.com/ml4t/backtest) | Strategy | Event-driven backtesting with realistic execution |
