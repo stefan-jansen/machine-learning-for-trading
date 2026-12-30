@@ -4329,7 +4329,7 @@ requires-dist = [
     { name = "llama-index-vector-stores-chroma", specifier = ">=0.5.5" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "ml4t-backtest", specifier = ">=0.1.3" },
-    { name = "ml4t-data", specifier = ">=0.1.6" },
+    { name = "ml4t-data", specifier = ">=0.1.9,<0.2" },
     { name = "ml4t-diagnostic", specifier = ">=0.1.4" },
     { name = "ml4t-engineer", specifier = ">=0.1.3" },
     { name = "ml4t-live", specifier = ">=0.1.0" },
@@ -4431,7 +4431,7 @@ wheels = [
 
 [[package]]
 name = "ml4t-data"
-version = "0.1.6"
+version = "0.1.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -4453,9 +4453,9 @@ dependencies = [
     { name = "structlog" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b5/73/d7d855a132f48b3a03994103d574b1c917a0bb5c4acc4d44211644867b73/ml4t_data-0.1.6.tar.gz", hash = "sha256:991e5d772652e785aa7718f90866c8cb7a446c440efa876b186ed8372f021092", size = 778252, upload-time = "2026-09-11T17:17:54.717Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2b/2f/5f8708e99062bc9021722b48dc5ca5cfb67cea77e05acdc37fc895d123c2/ml4t_data-0.1.9.tar.gz", hash = "sha256:e94d5a767360ca13422eb643cfc9098650c6d102667b4ec6821aba931f24e095", size = 782237, upload-time = "2026-12-30T19:39:29.517Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4a/93/559c8fa0a60e30a8361231c1ab2b0b14a38fc7797f675c1caa7cf573762b/ml4t_data-0.1.6-py3-none-any.whl", hash = "sha256:473118d21abddd4a04b7402ab822f5c74fe69c45ddf087b20b032f286c2b7958", size = 490512, upload-time = "2026-09-11T17:17:53.014Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/48/6fc6ae423f5bc34937d5f22dc0516e02e1b302d5f10b5b3356685e83fca0/ml4t_data-0.1.9-py3-none-any.whl", hash = "sha256:a9ac4477af71bcaa593210cd0f6c87e4ba8e0e26779795aad7b40188e71cfdcd", size = 485398, upload-time = "2026-12-30T19:39:27.992Z" },
 ]
 
 [[package]]

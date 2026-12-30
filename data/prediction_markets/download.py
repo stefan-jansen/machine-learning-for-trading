@@ -293,8 +293,8 @@ def download_polymarket(
                                 print(f"OK ({len(df):,} rows) [{question}]")
                             else:
                                 print("EMPTY")
-                        except Exception:
-                            print("ERROR")
+                        except Exception as exc:
+                            print(f"ERROR ({exc})")
             except Exception as exc:
                 print(f"  Search for '{category}' failed: {exc}")
 
