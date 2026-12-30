@@ -18,6 +18,7 @@ verify a container install, and matching on the script path alone would call tha
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -64,14 +65,55 @@ def linked_files(text: str) -> list[Path]:
     return sorted(set(paths))
 
 
-def base_readme(rev: str) -> str:
-    result = subprocess.run(
-        ["git", "show", f"{rev}:README.md"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
+def git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False)
+
+
+def resolves(rev: str) -> bool:
+    return git("rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}").returncode == 0
+
+
+def resolve_base(explicit: str | None) -> str:
+    """The revision to compare against, in a checkout that may hold only one commit.
+
+    `actions/checkout` fetches the pull request's merge ref at depth 1, so neither
+    `origin/main` nor `main` exists there and hardcoding either made this check fail in
+    CI while passing on every developer machine. The merge ref's first parent is the
+    base branch's tip, which answers it without a network call; the fetch is the last
+    resort, because a check that cannot read its base must say so rather than pass.
+    """
+    if explicit:
+        if not resolves(explicit):
+            raise SystemExit(f"check_quickstart_destinations: {explicit} is not a revision")
+        return explicit
+
+    candidates = []
+    base_ref = os.environ.get("GITHUB_BASE_REF")
+    if base_ref:
+        candidates += [f"origin/{base_ref}", base_ref]
+        if len(git("rev-list", "--parents", "-n", "1", "HEAD").stdout.split()) == 3:
+            candidates.append("HEAD^1")
+    candidates += ["origin/HEAD", "origin/main", "main"]
+
+    for rev in candidates:
+        if resolves(rev):
+            return rev
+
+    target = base_ref or "main"
+    fetch = git("fetch", "--depth", "1", "origin", target)
+    if fetch.returncode == 0 and resolves("FETCH_HEAD"):
+        print(f"check_quickstart_destinations: fetched {target} to compare against")
+        return "FETCH_HEAD"
+
+    raise SystemExit(
+        "check_quickstart_destinations: no base revision to compare with; tried "
+        + ", ".join(candidates)
+        + f", and fetching {target} failed:\n{fetch.stderr}"
     )
+
+
+def base_readme(rev: str) -> str:
+    result = git("show", f"{rev}:README.md")
     if result.returncode != 0:
         raise SystemExit(
             f"check_quickstart_destinations: cannot read {rev}:README.md\n{result.stderr}"
@@ -81,13 +123,12 @@ def base_readme(rev: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--base", default="origin/main", help="revision the README is compared with"
-    )
+    parser.add_argument("--base", default=None, help="revision the README is compared with")
     args = parser.parse_args()
 
+    base = resolve_base(args.base)
     current = README.read_text(encoding="utf-8")
-    removed = commands(base_readme(args.base)) - commands(current)
+    removed = commands(base_readme(base)) - commands(current)
     if not removed:
         print("check_quickstart_destinations: the README cut no tracked command")
         return 0
