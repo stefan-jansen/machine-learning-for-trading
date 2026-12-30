@@ -47,7 +47,7 @@ cross-asset (factors, macro, prediction markets, news, text).
 | SEC 8-K (SP100)          | Equity       | Fundamentals  | Event        | ~100    | 2024-2025 | SEC EDGAR        | No     |
 | 13F Institutional        | Equity       | Positioning   | Quarterly    | 10 inst | rolling   | SEC EDGAR        | No     |
 | Form 4 Insider           | Equity       | Positioning   | Event        | varies  | varies    | SEC EDGAR        | No     |
-| Firm Characteristics     | Equity       | Packaged      | Monthly      | anon    | 1967-2016 | GitHub           | No     |
+| Firm Characteristics     | Equity       | Packaged      | Monthly      | anon    | 1967-2016 | Chen-Pelger-Zhu  | No     |
 | CME Futures              | Futures      | Market        | Daily/Hourly | 30      | 2011-2025 | Databento        | Paid   |
 | CFTC Commitment of Traders | Futures    | Positioning   | Weekly       | 25+     | 2020-2025 | CFTC public      | No     |
 | Crypto Perps             | Crypto       | Market        | 1h           | 19      | 2020-2025 | Binance Public   | No     |
@@ -398,8 +398,8 @@ consulting the top-level doc.
 | `load_sp500_options()` | Raw options chains (legacy) | AlgoSeek |
 | `load_sp500_options_eda()` | Options EDA slice (8 symbols, 2019-2020) | AlgoSeek (slim) |
 | `load_sp500_options_straddles_raw()` | ATM-band raw chains, lifecycle-preserving (2017-2021) | AlgoSeek (slim) |
-| `load_sp500_options_surface()` | Daily IV surface summary | Materialized |
-| `load_sp500_options_straddles()` | Daily ATM straddles | Materialized |
+| `load_sp500_options_surface()` | Daily IV surface summary | AlgoSeek (materialized) |
+| `load_sp500_options_straddles()` | Daily ATM straddles | AlgoSeek (materialized) |
 | `load_nasdaq100_bars()` | NASDAQ-100 bars (minute default; resampling, quotes, full microstructure) | AlgoSeek |
 | `load_nasdaq100_taq()` | TAQ tick data (AAPL, 2020-03-13 / 2020-03-16) | AlgoSeek |
 | `load_mbo_data()` | MBO order book data | Databento |
