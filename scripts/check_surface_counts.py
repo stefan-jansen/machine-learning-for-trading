@@ -19,7 +19,6 @@ import urllib.request
 from datetime import UTC, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HOMEPAGE_URL = "https://ml4trading.io/"
@@ -56,7 +55,7 @@ WORDS = {
 # What renders as nothing or as punctuation around a count: comments, tags, link targets,
 # brackets, code marks and emphasis. A fenced block is program output and is dropped whole.
 MARKUP_RE = re.compile(
-    r"^(?P<fence>```+|~~~+).*?^(?P=fence)|<!--.*?-->|</?[a-z][^>]*>|\]\([^)\s]*\)"
+    r"^[ \t]*(?P<fence>```+|~~~+).*?^[ \t]*(?P=fence)|<!--.*?-->|</?[a-z][^>]*>|\]\([^)\s]*\)"
     r"|[*`\[\]]|(?<!\w)_+|_+(?!\w)",
     re.S | re.M | re.I,
 )
@@ -68,11 +67,11 @@ _PHRASE = rf"{_WORD}(?:(?:-|{_GAP}|(?:(?<=hundred)|(?<=thousand)){_GAP}and{_GAP}
 # preposition, determiner or verb there starts another phrase ("two in most chapters"), and
 # so does a plural, which is then what the number counts ("two notebooks cover case studies").
 _ADJECTIVE = (
-    r"(?!(?:of|per|in|on|for|from|to|by|with|across|through|and|or|the|a|an|each|every|is|are)\b)"
-    r"(?![\w-]*[^\Wsui]s\b)[a-z][\w-]*"
+    r"(?!(?:of|per|in|on|for|from|to|by|with|across|through|and|or|the|a|an|each|every|is|are)(?![\w-]))"
+    r"(?![\w-]*[^\Wsui]s(?![\w-]))[a-z][\w-]*"
 )
 COUNT_RE = re.compile(
-    rf"(?<![\w.,–-])(?<!S&P )(?<!chapter )(?P<number>\d[\d,]*|{_PHRASE})(?![\w.-])\+?"
+    rf"(?P<label>\bchapter{_GAP})?(?<![\w.,–-])(?<!S&P )(?P<number>\d[\d,]*|{_PHRASE})(?![\w.-])\+?"
     rf"(?:{_GAP}{_ADJECTIVE}){{0,2}}?{_GAP}"
     rf"(?:{'|'.join(f'(?P<n{i}>{p})' for i, p in enumerate(NOUNS.values()))})\b",
     re.IGNORECASE,
@@ -101,7 +100,10 @@ class Homepage(HTMLParser):
         attributes = dict(attrs)
         classes = (attributes.get("class") or "").split()
         if tag == "a" and "home-lesson" in classes:
-            self._lesson = urlsplit(attributes.get("href") or "").path.rsplit("/", 1)[-1]
+            href = attributes.get("href") or "no link"
+            # A link that does not lead to Maven is no session, so it is kept whole.
+            on_maven = re.fullmatch(r"https://maven\.com/p/(\w+)", href.split("?")[0])
+            self._lesson = on_maven[1] if on_maven else href
             self.lessons[self._lesson] = ""
         elif tag == "h3" or "home-lesson-when" in classes:
             self._text = []
@@ -126,13 +128,15 @@ def number(phrase: str) -> int:
     """`61` for "61", "sixty-one" or "sixty one", and `161` for "one hundred and sixty-one"."""
     if phrase[0].isdigit():
         return int(phrase.replace(",", ""))
-    total = 0
+    thousands = rest = 0
     for word in re.findall(r"[a-z]+", phrase.lower()):
-        if word in ("hundred", "thousand"):
-            total = max(total, 1) * WORDS[word]
+        if word == "thousand":
+            thousands, rest = max(rest, 1) * 1000, 0
+        elif word == "hundred":
+            rest = max(rest, 1) * 100
         elif word != "and":
-            total += WORDS[word]
-    return total
+            rest += WORDS[word]
+    return thousands + rest
 
 
 def counts_in(text: str) -> list[tuple[str, int, int, str]]:
@@ -142,7 +146,9 @@ def counts_in(text: str) -> list[tuple[str, int, int, str]]:
     found = []
     for match in COUNT_RE.finditer(plain):
         value = number(match["number"])
-        if value == 1:  # "one" before a plural is a pronoun: "one may skip chapters"
+        # "One" before a plural is a pronoun ("one may skip chapters"), and "Chapter 12 case
+        # studies" are those of one chapter.
+        if value == 1 or match["label"]:
             continue
         noun = next(n for i, n in enumerate(NOUNS) if match[f"n{i}"])
         line = plain.count("\n", 0, match.start()) + 1
@@ -217,7 +223,7 @@ def fetch_schedule(url: str) -> dict:
     props = offerings.fetch_profile(url)
     # `collect` reads an absent list as an empty one, and an empty schedule agrees with a
     # README that lists nothing.
-    free = props.get("free_items")
+    free = props.get("free_items") if isinstance(props, dict) else None
     if not isinstance(free, dict) or not isinstance(free.get("items"), list):
         raise Unreadable("the payload carries no list of free sessions")
     return props
@@ -227,7 +233,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("readmes", nargs="*", type=Path, default=[ROOT / "README.md"])
     parser.add_argument(
-        "--counts-only", action="store_true", help="the READMEs carry no offerings block"
+        "--counts-only", action="store_true", help="compare no sessions and leave Maven unread"
     )
     parser.add_argument("--homepage-url", default=HOMEPAGE_URL)
     parser.add_argument("--schedule-url", default=offerings.PROFILE_URL)
@@ -252,8 +258,9 @@ def main() -> int:
     if figures is not None:
         print("Site: " + (", ".join(f"{v} {n}" for n, v in figures.items()) or "no counts"))
 
-    schedule = read(args.schedule_url, fetch_schedule, args.schedule_url)
-    upcoming = just_ran = None
+    schedule = upcoming = just_ran = None
+    if not args.counts_only:
+        schedule = read(args.schedule_url, fetch_schedule, args.schedule_url)
     if schedule is not None:
         lessons = read(args.schedule_url, offerings.collect, schedule, args.now - REFRESH_INTERVAL)
         if lessons is not None:
