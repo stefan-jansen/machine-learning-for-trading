@@ -1,3 +1,5 @@
+# uv.lock beside this file holds the exact versions the image installs. After an edit
+# here run `uv lock --project envs/py312/bsts`: the image build refuses a stale lock.
 [project]
 name = "ml4t-bsts"
 version = "3.0.0"
@@ -16,6 +18,11 @@ dependencies = [
     "matplotlib>=3.8",
     "plotly>=5.20,<7",
     "tfcausalimpact==0.0.18",
+    # tfcausalimpact asks for tensorflow without an upper bound. 2.22 is built against
+    # the numpy 2 C API and reports a mismatch on the 1.26.4 above, and it no longer
+    # requires setuptools, which supplies the `distutils` that tensorflow-probability
+    # 0.25.0 imports and Python 3.12 dropped from the standard library.
+    "tensorflow<2.22",
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
     "jupytext>=1.16",
@@ -26,9 +33,10 @@ dependencies = [
     "pytest-timeout>=2.3",
 ]
 
-[build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.build_meta"
+# This table also stops uv from reading the settings of the repository's root
+# pyproject.toml, so the lock resolves the same here and in the image build.
+[tool.uv]
+package = false
 
 [tool.ruff]
 line-length = 100
