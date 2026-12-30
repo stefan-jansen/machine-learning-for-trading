@@ -99,13 +99,15 @@ def check(tmp_path):
     threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
 
-    def run(readme, homepage, schedule, *, now=NOW, homepage_status=200, schedule_status=200):
+    def run(
+        readme, homepage, schedule, *, now=NOW, homepage_status=200, schedule_status=200, options=()
+    ):
         pages["/home"] = (homepage_status, homepage)
         pages["/schedule"] = (schedule_status, schedule)
         path = tmp_path / "README.md"
         if readme is not None:
             path.write_text(readme)
-        command = [str(SCRIPT), str(path), "--now", now]
+        command = [str(SCRIPT), str(path), *options, "--now", now]
         command += ["--homepage-url", f"{base}/home", "--schedule-url", f"{base}/schedule"]
         result = subprocess.run(
             command,
@@ -150,9 +152,24 @@ def test_two_figures_for_one_noun_are_unreadable(check):
         ("Nine case studies", "Eight end-to-end case studies", "the site says 9 case studies"),
         ("Nine case studies", "Eight case\nstudies", "the site says 9 case studies"),
         ("61 agent skills", "**60** agent skills", "the site says 61 agent skills"),
+        ("61 agent skills", "__60__ agent skills", "the site says 61 agent skills"),
+        ("61 agent skills", "<b>60</b> agent skills", "the site says 61 agent skills"),
+        ("61 agent skills", "One hundred sixty-one agent skills", "says 61 agent skills"),
+        ("61 agent skills", "a hundred and sixty one agent skills", "says 61 agent skills"),
         ("One directory", "The book's twenty-six chapters. One directory", "says 27 chapters"),
     ],
-    ids=["112 primers", "word", "adjective", "wrapped", "bold", "hyphenated"],
+    ids=[
+        "112 primers",
+        "word",
+        "adjective",
+        "wrapped",
+        "bold",
+        "underscores",
+        "tag",
+        "hundred",
+        "hundred and",
+        "hyphenated",
+    ],
 )
 def test_mismatch_exits_nonzero(check, right, wrong, reported):
     assert right in COUNTS
@@ -167,8 +184,10 @@ def test_numbers_that_count_something_else_are_not_compared(check):
     other = (
         "\nPart II (6-10) and chapters 11-15 use 24 providers, 100 ETFs and 16 GB of disk.\n"
         "Expect two notebooks in most chapters, three of the libraries, and one case study.\n"
-        "The 24 providers feed notebooks that later chapters reuse.\n"
+        "The 2027 edition will revise some later chapters.\n"
         "The S&P 500 options case studies run in 2027. A list of 12\n\nchapters follows.\n"
+        "Two notebooks cover case studies. One may skip chapters. Read the Chapter 12 case studies.\n"
+        "\n```\n300 packages, 63 packages checked\n```\n"
     )
     readme = _readme(TWO_SESSIONS, COUNTS + other)
     code, out = check(readme, _homepage(TWO_SESSIONS), _schedule(TWO_SESSIONS))
@@ -256,15 +275,44 @@ def test_unreadable_readme_exits_nonzero(check):
     code, out = check(readme, homepage, schedule, schedule_status=404)
     assert code == 2 and "/schedule: HTTP Error 404" in out, out
 
+    # A 203 is a page some intermediary changed, and it parses like the real one.
+    code, out = check(readme, homepage, schedule, homepage_status=203)
+    assert code == 2 and "/home: HTTP Error 203" in out, out
+    code, out = check(readme, homepage, schedule, schedule_status=203)
+    assert code == 2 and "/schedule: HTTP Error 203" in out, out
+
+
+def test_a_drift_beside_an_outage_keeps_the_outage_exit_code(check):
+    """The workflow retries on exit 2, so a drift must not turn a partial run into a final one."""
+    readme = _readme(TWO_SESSIONS, COUNTS.replace("137 primer", "112 primer"))
+    homepage, schedule = _homepage(TWO_SESSIONS), _schedule(TWO_SESSIONS)
+    code, out = check(readme, homepage, schedule, schedule_status=503)
+    assert code == 2, out
+    assert "DRIFT" in out and "NOT CHECKED" in out
+
+
+def test_a_readme_without_sessions_can_have_its_counts_compared(check):
+    homepage, schedule = _homepage(TWO_SESSIONS), _schedule(TWO_SESSIONS)
+    code, out = check(COUNTS, homepage, schedule, options=["--counts-only"])
+    assert code == 0, out
+
+
+def test_a_homepage_lesson_is_known_by_its_link(check):
+    homepage = re.sub(r' data-measure-lesson="\w+"', "", _homepage(TWO_SESSIONS))
+    code, out = check(_readme(TWO_SESSIONS), homepage, _schedule(TWO_SESSIONS))
+    assert code == 0, out
+
 
 @pytest.mark.parametrize(
     ("readme", "schedule", "reported"),
     [
         (_readme({}), _schedule({}).replace("free_items", "items"), "no list of free sessions"),
-        (_readme({}).replace("all end", "end"), _schedule({}), "only one of the two"),
-        ("Nothing to compare here.\n", _schedule({}), "states no count and lists no sessions"),
+        (_readme({}), _schedule({}).replace('{"items": []}', '["x"]'), "no list of free sessions"),
+        (_readme({}).replace("all end", "end"), _schedule({}), "the offerings block or one of"),
+        (COUNTS, _schedule({}), "the offerings block or one of"),
+        (_readme({}, "Nothing to compare here.\n"), _schedule({}), "states no count"),
     ],
-    ids=["schedule without its list", "half a block", "nothing stated"],
+    ids=["schedule moved", "schedule reshaped", "half a block", "no block", "no count"],
 )
 def test_input_that_reads_as_empty_is_not_agreement(check, readme, schedule, reported):
     code, out = check(readme, _homepage({}), schedule)

@@ -14,10 +14,12 @@ import argparse
 import importlib.util
 import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import UTC, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 HOMEPAGE_URL = "https://ml4trading.io/"
@@ -39,33 +41,38 @@ NOUNS = {
     "chapters": r"chapters",
     "case studies": r"case\s+studies",
 }
-_UNITS = ["two", "three", "four", "five", "six", "seven", "eight", "nine"]
-_TEENS = [
-    "ten",
-    "eleven",
-    "twelve",
-    "thirteen",
-    "fourteen",
-    "fifteen",
-    "sixteen",
-    "seventeen",
-    "eighteen",
-    "nineteen",
-]
-_TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
-WORDS = {word: n for n, word in enumerate(_UNITS + _TEENS, start=2)}
-for _i, _ten in enumerate(_TENS, start=2):
-    WORDS[_ten] = _i * 10
-    for _n, _unit in enumerate(["one", *_UNITS], start=1):
-        WORDS[f"{_ten}-{_unit}"] = _i * 10 + _n
+WORDS = {
+    word: value
+    for words, first, step in (
+        ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen", 1, 1),
+        ("fifteen sixteen seventeen eighteen nineteen", 15, 1),
+        ("twenty thirty forty fifty sixty seventy eighty ninety", 20, 10),
+        ("hundred", 100, 0),
+        ("thousand", 1000, 0),
+    )
+    for value, word in zip(range(first, 10**4, step or 10**4), words.split(), strict=False)
+}
 
+# What renders as nothing or as punctuation around a count: comments, tags, link targets,
+# brackets, code marks and emphasis. A fenced block is program output and is dropped whole.
+MARKUP_RE = re.compile(
+    r"^(?P<fence>```+|~~~+).*?^(?P=fence)|<!--.*?-->|</?[a-z][^>]*>|\]\([^)\s]*\)"
+    r"|[*`\[\]]|(?<!\w)_+|_+(?!\w)",
+    re.S | re.M | re.I,
+)
 # At most one line break, so a count wraps across lines but never across paragraphs.
 _GAP = r"(?:[ \t]+\n?[ \t]*|\n[ \t]*)"
-# Up to two adjectives may sit between the number and the noun ("six Python packages").
-# A preposition or determiner there starts another phrase ("two notebooks per chapter").
-_ADJECTIVE = r"(?!(?:of|per|in|on|for|from|to|by|with|across|and|or|the|a|an|each|every|is|are)\b)[a-z][\w-]*"
+_WORD = rf"(?:{'|'.join(sorted(WORDS, key=len, reverse=True))})(?!\w)"
+_PHRASE = rf"{_WORD}(?:(?:-|{_GAP}|(?:(?<=hundred)|(?<=thousand)){_GAP}and{_GAP}){_WORD}){{0,7}}"
+# Up to two adjectives may sit between the number and the noun ("six Python packages"). A
+# preposition, determiner or verb there starts another phrase ("two in most chapters"), and
+# so does a plural, which is then what the number counts ("two notebooks cover case studies").
+_ADJECTIVE = (
+    r"(?!(?:of|per|in|on|for|from|to|by|with|across|through|and|or|the|a|an|each|every|is|are)\b)"
+    r"(?![\w-]*[^\Wsui]s\b)[a-z][\w-]*"
+)
 COUNT_RE = re.compile(
-    rf"(?<![\w.,–-])(?<!S&P )(?P<number>\d[\d,]*|{'|'.join(sorted(WORDS, key=len, reverse=True))})(?![\w.-])\+?"
+    rf"(?<![\w.,–-])(?<!S&P )(?<!chapter )(?P<number>\d[\d,]*|{_PHRASE})(?![\w.-])\+?"
     rf"(?:{_GAP}{_ADJECTIVE}){{0,2}}?{_GAP}"
     rf"(?:{'|'.join(f'(?P<n{i}>{p})' for i, p in enumerate(NOUNS.values()))})\b",
     re.IGNORECASE,
@@ -94,7 +101,7 @@ class Homepage(HTMLParser):
         attributes = dict(attrs)
         classes = (attributes.get("class") or "").split()
         if tag == "a" and "home-lesson" in classes:
-            self._lesson = attributes.get("data-measure-lesson") or attributes.get("href") or "?"
+            self._lesson = urlsplit(attributes.get("href") or "").path.rsplit("/", 1)[-1]
             self.lessons[self._lesson] = ""
         elif tag == "h3" or "home-lesson-when" in classes:
             self._text = []
@@ -115,14 +122,28 @@ class Homepage(HTMLParser):
             self._text = None
 
 
+def number(phrase: str) -> int:
+    """`61` for "61", "sixty-one" or "sixty one", and `161` for "one hundred and sixty-one"."""
+    if phrase[0].isdigit():
+        return int(phrase.replace(",", ""))
+    total = 0
+    for word in re.findall(r"[a-z]+", phrase.lower()):
+        if word in ("hundred", "thousand"):
+            total = max(total, 1) * WORDS[word]
+        elif word != "and":
+            total += WORDS[word]
+    return total
+
+
 def counts_in(text: str) -> list[tuple[str, int, int, str]]:
     """Every (noun, value, line number, wording) that states how many of a noun there are."""
-    # Emphasis, code and link brackets are blanked in place so offsets keep their line.
-    plain = re.sub(r"[*`\[\]]", " ", text)
+    # Markup is blanked in place, so every offset keeps its line.
+    plain = MARKUP_RE.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), text)
     found = []
     for match in COUNT_RE.finditer(plain):
-        number = match["number"].lower()
-        value = WORDS[number] if number in WORDS else int(number.replace(",", ""))
+        value = number(match["number"])
+        if value == 1:  # "one" before a plural is a pronoun: "one may skip chapters"
+            continue
         noun = next(n for i, n in enumerate(NOUNS) if match[f"n{i}"])
         line = plain.count("\n", 0, match.start()) + 1
         found.append((noun, value, line, " ".join(match[0].split())))
@@ -140,13 +161,11 @@ def site_counts(page: Homepage) -> dict[str, int]:
     return counts
 
 
-def readme_sessions(text: str) -> dict[str, str] | None:
-    """Maven slug to rendered start for each upcoming session, or None without a block."""
+def readme_sessions(text: str) -> dict[str, str]:
+    """Maven slug to rendered start for each upcoming session in the offerings block."""
     block = BLOCK_RE.search(text)
     if block is None:
-        if "<!-- offerings:all" in text:
-            raise Unreadable("only one of the two offerings markers is present")
-        return None
+        raise Unreadable("the offerings block or one of its two markers is missing")
     sessions = {}
     for slug, start in SESSION_RE.findall(block[1]):
         if start.endswith(" UTC"):
@@ -174,6 +193,20 @@ def compare_sessions(
     return drift
 
 
+class OnlyOK(urllib.request.HTTPErrorProcessor):
+    """Refuse every final status but 200: urllib passes a 203 or a 206 as a success."""
+
+    def http_response(self, request, response):
+        response = super().http_response(request, response)
+        if response.status != 200:
+            raise urllib.error.HTTPError(
+                request.full_url, response.status, response.reason, response.headers, response
+            )
+        return response
+
+    https_response = http_response
+
+
 def fetch_homepage(url: str) -> Homepage:
     request = urllib.request.Request(url, headers={"User-Agent": offerings.USER_AGENT})
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -184,7 +217,8 @@ def fetch_schedule(url: str) -> dict:
     props = offerings.fetch_profile(url)
     # `collect` reads an absent list as an empty one, and an empty schedule agrees with a
     # README that lists nothing.
-    if not isinstance((props.get("free_items") or {}).get("items"), list):
+    free = props.get("free_items")
+    if not isinstance(free, dict) or not isinstance(free.get("items"), list):
         raise Unreadable("the payload carries no list of free sessions")
     return props
 
@@ -192,10 +226,15 @@ def fetch_schedule(url: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("readmes", nargs="*", type=Path, default=[ROOT / "README.md"])
+    parser.add_argument(
+        "--counts-only", action="store_true", help="the READMEs carry no offerings block"
+    )
     parser.add_argument("--homepage-url", default=HOMEPAGE_URL)
     parser.add_argument("--schedule-url", default=offerings.PROFILE_URL)
     parser.add_argument("--now", type=offerings.parse_instant, default=datetime.now(UTC))
     args = parser.parse_args()
+    # Both fetches go through `urlopen`, which uses the installed opener.
+    urllib.request.install_opener(urllib.request.build_opener(OnlyOK))
     drift: list[str] = []
     unreadable: list[str] = []
 
@@ -232,10 +271,10 @@ def main() -> int:
         if text is None:
             continue
         counts = counts_in(text)
-        sessions = read(path, readme_sessions, text)
+        sessions = None if args.counts_only else read(path, readme_sessions, text)
         print(f"{path}: {len(counts)} counts, {len(sessions or {})} upcoming sessions")
-        if not counts and sessions is None:
-            unreadable.append(f"{path}: states no count and lists no sessions")
+        if not counts:
+            unreadable.append(f"{path}: states no count that could be compared")
         for noun, value, line, wording in counts if figures is not None else []:
             if noun not in figures:
                 unreadable.append(f'{path}:{line} "{wording}": the site renders no {noun} figure')
@@ -250,7 +289,7 @@ def main() -> int:
         print(f"NOT CHECKED {line}")
     if not drift and not unreadable:
         print("Every count and session list agrees")
-    return 1 if drift else 2 if unreadable else 0
+    return 2 if unreadable else 1 if drift else 0
 
 
 if __name__ == "__main__":
