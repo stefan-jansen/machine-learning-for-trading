@@ -58,8 +58,10 @@ dependencies = [
     # delisted ticker alike, so a throttled reader was told AAPL does not exist. The
     # empty branch now refetches through Ticker.history(raise_errors=True) and reports
     # what the vendor said. 0.1.4 also drops the current session's placeholder bar
-    # instead of raising on it, which is the behaviour chapter 2 documents.
-    "ml4t-data>=0.1.6",
+    # instead of raising on it, which is the behaviour chapter 2 documents. 0.1.9 reads
+    # Polymarket prices from the Data API; the endpoint used before is retired (HTTP 410).
+    # Versions 0.2.0 to 0.4.1 still call the retired endpoint, hence the upper bound.
+    "ml4t-data>=0.1.9,<0.2",
     # ml4t-diagnostic 0.1.2: cross_sectional_ic_series() reports an undefined date
     # (all predictions or all returns tied) as null rather than NaN, so a
     # drop_nulls("ic") followed by .mean() can no longer come back nan.
