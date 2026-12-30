@@ -156,6 +156,7 @@ def test_two_figures_for_one_noun_are_unreadable(check):
         ("61 agent skills", "<b>60</b> agent skills", "the site says 61 agent skills"),
         ("61 agent skills", "One hundred sixty-one agent skills", "says 61 agent skills"),
         ("61 agent skills", "a hundred and sixty one agent skills", "says 61 agent skills"),
+        ("Nine case studies", "## Chapter\nEight case studies", "the site says 9 case studies"),
         ("Nine case studies", "Eight hands-on case studies", "the site says 9 case studies"),
         ("One directory", "The book's twenty-six chapters. One directory", "says 27 chapters"),
     ],
@@ -169,6 +170,7 @@ def test_two_figures_for_one_noun_are_unreadable(check):
         "tag",
         "hundred",
         "hundred and",
+        "after a heading",
         "hands-on",
         "hyphenated",
     ],
@@ -189,7 +191,7 @@ def test_numbers_that_count_something_else_are_not_compared(check):
         "The 2027 edition will revise some later chapters.\n"
         "The S&P 500 options case studies run in 2027. A list of 12\n\nchapters follows.\n"
         "Two notebooks cover case studies. One may skip chapters. Read the Chapter **12** case studies.\n"
-        "\n```\n300 packages\n```\n- Run it:\n  ```\n  63 packages checked\n  ```\n"
+        "\n```\n    ```\n300 packages\n```\n- Run it:\n  ```\n  63 packages checked\n  ```\n"
     )
     readme = _readme(TWO_SESSIONS, COUNTS + other)
     code, out = check(readme, _homepage(TWO_SESSIONS), _schedule(TWO_SESSIONS))
@@ -297,13 +299,15 @@ def test_a_readme_without_sessions_can_have_its_counts_compared(check):
     homepage, schedule = _homepage(TWO_SESSIONS), _schedule(TWO_SESSIONS)
     code, out = check(COUNTS, homepage, schedule, options=["--counts-only"], schedule_status=503)
     assert code == 0, out
+    assert "Every count agrees" in out and "upcoming sessions" not in out
     wrong = COUNTS.replace("137 primer", "112 primer")
     code, out = check(wrong, homepage, schedule, options=["--counts-only"])
     assert code == 1, out
 
 
-def test_a_homepage_lesson_that_does_not_lead_to_maven_is_a_mismatch(check):
-    homepage = _homepage(TWO_SESSIONS).replace("https://maven.com/p/c08373", "/p/c08373")
+@pytest.mark.parametrize("link", ["/p/c08373", "c08373"])
+def test_a_homepage_lesson_that_does_not_lead_to_maven_is_a_mismatch(check, link):
+    homepage = re.sub(r"https://maven.com/p/c08373[^\"]*", link, _homepage(TWO_SESSIONS))
     code, out = check(_readme(TWO_SESSIONS), homepage, _schedule(TWO_SESSIONS))
     assert code == 1, out
     assert "/home omits session c08373" in out

@@ -55,7 +55,7 @@ WORDS = {
 # What renders as nothing or as punctuation around a count: comments, tags, link targets,
 # brackets, code marks and emphasis. A fenced block is program output and is dropped whole.
 MARKUP_RE = re.compile(
-    r"^[ \t]*(?P<fence>```+|~~~+).*?^[ \t]*(?P=fence)|<!--.*?-->|</?[a-z][^>]*>|\]\([^)\s]*\)"
+    r"^(?P<indent>[ \t]*)(?P<fence>```+|~~~+).*?^(?P=indent)(?P=fence)[ \t]*$|<!--.*?-->|</?[a-z][^>]*>|\]\([^)\s]*\)"
     r"|[*`\[\]]|(?<!\w)_+|_+(?!\w)",
     re.S | re.M | re.I,
 )
@@ -71,7 +71,7 @@ _ADJECTIVE = (
     r"(?![\w-]*[^\Wsui]s(?![\w-]))[a-z][\w-]*"
 )
 COUNT_RE = re.compile(
-    rf"(?P<label>\bchapter{_GAP})?(?<![\w.,–-])(?<!S&P )(?P<number>\d[\d,]*|{_PHRASE})(?![\w.-])\+?"
+    rf"(?P<label>\bchapter[ \t]+)?(?<![\w.,–-])(?<!S&P )(?P<number>\d[\d,]*|{_PHRASE})(?![\w.-])\+?"
     rf"(?:{_GAP}{_ADJECTIVE}){{0,2}}?{_GAP}"
     rf"(?:{'|'.join(f'(?P<n{i}>{p})' for i, p in enumerate(NOUNS.values()))})\b",
     re.IGNORECASE,
@@ -101,9 +101,9 @@ class Homepage(HTMLParser):
         classes = (attributes.get("class") or "").split()
         if tag == "a" and "home-lesson" in classes:
             href = attributes.get("href") or "no link"
-            # A link that does not lead to Maven is no session, so it is kept whole.
-            on_maven = re.fullmatch(r"https://maven\.com/p/(\w+)", href.split("?")[0])
-            self._lesson = on_maven[1] if on_maven else href
+            # A link that does not lead to Maven is no session; quoted, it equals no slug.
+            on_maven = re.fullmatch(r"https://maven\.com/p/(\w+)(?:[?#].*)?", href)
+            self._lesson = on_maven[1] if on_maven else repr(href)
             self.lessons[self._lesson] = ""
         elif tag == "h3" or "home-lesson-when" in classes:
             self._text = []
@@ -279,7 +279,8 @@ def main() -> int:
             continue
         counts = counts_in(text)
         sessions = None if args.counts_only else read(path, readme_sessions, text)
-        print(f"{path}: {len(counts)} counts, {len(sessions or {})} upcoming sessions")
+        listed = "" if sessions is None else f", {len(sessions)} upcoming sessions"
+        print(f"{path}: {len(counts)} counts{listed}")
         if not counts:
             unreadable.append(f"{path}: states no count that could be compared")
         for noun, value, line, wording in counts if figures is not None else []:
@@ -295,7 +296,7 @@ def main() -> int:
     for line in unreadable:
         print(f"NOT CHECKED {line}")
     if not drift and not unreadable:
-        print("Every count and session list agrees")
+        print(f"Every count {'' if args.counts_only else 'and session list '}agrees")
     return 2 if unreadable else 1 if drift else 0
 
 
