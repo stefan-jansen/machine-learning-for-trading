@@ -77,7 +77,8 @@ jobs:
               - 'pyproject.toml'
               - 'envs/py312/Dockerfile'
               - 'envs/py312/pyproject.toml'
-              - 'envs/py312/bsts-pyproject.toml'
+              - 'envs/py312/bsts/pyproject.toml'
+              - 'envs/py312/bsts/uv.lock'
             benchmark:
               - 'uv.lock'
               - 'pyproject.toml'

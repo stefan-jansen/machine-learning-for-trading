@@ -81,10 +81,14 @@ RUN /opt/ml4t/bin/pip install --no-cache-dir --no-build-isolation "signatory>=1.
 
 # tfcausalimpact requires pandas<=2.2 and NumPy 1.x, while the signature stack
 # above requires NumPy 2.x. Keep both valid dependency sets in isolated
-# interpreters inside the same reader image.
+# interpreters inside the same reader image. Neither set fits the root uv.lock, so this
+# one has its own lock: a rebuild installs the same versions whatever was released since,
+# and `--locked` fails if the lock no longer matches its pyproject.toml. `--inexact`
+# keeps the pip that `python -m venv` puts there.
 RUN python -m venv /opt/bsts
-COPY envs/py312/bsts-pyproject.toml /build/bsts/pyproject.toml
-RUN uv pip install --python /opt/bsts/bin/python --no-cache /build/bsts && \
+COPY envs/py312/bsts/pyproject.toml envs/py312/bsts/uv.lock /build/bsts/
+RUN UV_PROJECT_ENVIRONMENT=/opt/bsts uv sync --project /build/bsts --locked --inexact \
+        --no-cache && \
     /opt/bsts/bin/python -m ipykernel install --prefix=/opt/bsts --name python3 \
         --display-name "Python 3.12 (BSTS)" && \
     /opt/bsts/bin/python -c "import importlib.metadata as m; import causalimpact; assert m.version('tfcausalimpact') == '0.0.18'"
