@@ -20,6 +20,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+import pytest
+
 REPO = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location(
     "update_offerings", REPO / ".github" / "scripts" / "update_offerings.py"
@@ -379,25 +381,85 @@ def test_research_series_links_to_the_series_while_members_are_upcoming():
     assert "/lls/4a6aef" not in offerings.render_all(*offerings.collect(props, after))
 
 
-def test_december_trading_workshop_offer_keeps_tracking_inside_its_eastern_window():
-    props = _props(
-        [_course(1, "ml4t-ai-agents", "Trading workshop")],
-        [_cohort(1, "2026-12-12T15:00:00Z")],
+OFFERS_COPY = {
+    "schema": 1,
+    "record_commit": "abc",
+    "offers": [
+        {
+            "course": "ml4t-ai-agents",
+            "code": "LL25-TRADING",
+            "saving": "$100",
+            "starts": "2026-12-28T00:00:00-05:00",
+            "ends": "2027-01-04T00:00:00-05:00",
+        },
+        {
+            "course": "ml4t-foundations",
+            "code": "LL25-FOUNDATIONS",
+            "saving": "$200",
+            "starts": "2026-12-27T00:00:00-05:00",
+            "ends": "2027-01-04T00:00:00-05:00",
+        },
+    ],
+}
+
+
+def _offer_props() -> dict:
+    return _props(
+        [
+            _course(1, "ml4t-ai-agents", "Trading workshop"),
+            _course(9, "ml4t-foundations", "Foundations", None, fmt="full_course"),
+        ],
+        [_cohort(1, "2027-01-30T15:00:00Z"), _cohort(9, None, type="self_paced")],
     )
-    before_cutoff = datetime(2026, 12, 12, 14, 59, tzinfo=UTC)
-    block = offerings.render_all(*offerings.collect(props, before_cutoff))
-    target = urlsplit(re.search(r"\[Trading workshop\]\(([^)]+)\)", block).group(1))
-    assert parse_qs(target.query) == {
-        "promoCode": ["ML4T-WS-50"],
-        "utm_source": ["github"],
-        "utm_medium": ["readme"],
-        "utm_campaign": ["trading_workshop_20261212"],
-        "utm_content": ["readme_offering_ml4t_ai_agents"],
-    }
-    before_start = datetime(2026, 11, 1, 3, 59, tzinfo=UTC)  # Oct 31, 23:59 Eastern
-    assert "promoCode" not in offerings.render_all(*offerings.collect(props, before_start))
-    props["course_cohorts"] = [_cohort(1, "2027-01-23T15:00:00Z")]
-    assert "promoCode" not in offerings.render_all(*offerings.collect(props, before_cutoff))
+
+
+def _link(block: str, title: str):
+    return urlsplit(re.search(rf"\[{title}\]\(([^)]+)\)", block).group(1))
+
+
+def test_an_offer_in_the_published_copy_puts_its_code_on_the_course_link():
+    """The code comes from the hub's record, for a dated cohort and a self-paced seat alike."""
+    offers = offerings.parse_offers(OFFERS_COPY)
+    now = datetime(2026, 12, 31, 7, tzinfo=UTC)
+    block = offerings.render_all(*offerings.collect(_offer_props(), now, offers))
+    workshop = parse_qs(_link(block, "Trading workshop").query)
+    assert workshop["promoCode"] == ["LL25-TRADING"]
+    assert workshop["utm_campaign"] == ["trading_workshop_20270130"]
+    assert parse_qs(_link(block, "Foundations").query)["promoCode"] == ["LL25-FOUNDATIONS"]
+    # The tracking refresh keeps the code.
+    assert "promoCode=LL25-TRADING" in offerings.tag_readme_urls(block, block)
+
+
+def test_an_offer_leaves_the_link_when_its_window_closes():
+    offers = offerings.parse_offers(OFFERS_COPY)
+    last = datetime(2027, 1, 4, 4, 59, tzinfo=UTC)  # Jan 3, 23:59 Eastern
+    assert "promoCode=LL25-TRADING" in offerings.render_all(
+        *offerings.collect(_offer_props(), last, offers)
+    )
+    after = datetime(2027, 1, 4, 7, tzinfo=UTC)  # the next daily run
+    assert "promoCode" not in offerings.render_all(
+        *offerings.collect(_offer_props(), after, offers)
+    )
+    before = datetime(2026, 12, 28, 4, 59, tzinfo=UTC)  # Dec 27, 23:59 Eastern
+    block = offerings.render_all(*offerings.collect(_offer_props(), before, offers))
+    assert "promoCode=LL25-TRADING" not in block
+    assert "promoCode=LL25-FOUNDATIONS" in block
+
+
+def test_an_offer_on_another_course_leaves_a_link_without_a_code():
+    copy = {**OFFERS_COPY, "offers": [{**OFFERS_COPY["offers"][0], "course": "agent-engineering"}]}
+    offers = offerings.parse_offers(copy)
+    now = datetime(2026, 12, 31, 7, tzinfo=UTC)
+    assert "promoCode" not in offerings.render_all(*offerings.collect(_offer_props(), now, offers))
+
+
+def test_an_unreadable_offers_copy_is_refused():
+    """A copy in a shape this script does not know must stop the run, not drop every code."""
+    with pytest.raises(ValueError, match="schema"):
+        offerings.parse_offers({**OFFERS_COPY, "schema": 2})
+    broken = {**OFFERS_COPY, "offers": [{"course": "ml4t-ai-agents", "code": "X"}]}
+    with pytest.raises(ValueError, match="unreadable offer"):
+        offerings.parse_offers(broken)
 
 
 def test_hand_written_placement_tag_survives_a_refresh():
