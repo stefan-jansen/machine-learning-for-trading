@@ -755,6 +755,8 @@ def load_sp500_options_surface(
 ) -> pl.DataFrame:
     """Load the daily IV surface summary for S&P 500 options.
 
+    Materialized from the AlgoSeek daily option chains; see data/README.md#attribution.
+
     One row per (symbol, date) with ATM implied vol at 7d/30d/90d tenors,
     25-delta risk reversal, term structure slope/ratio, bid-ask spread, and
     IV convergence quality.

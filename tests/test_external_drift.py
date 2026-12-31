@@ -11,7 +11,8 @@ Design rules (mirror ``work/2026-07-06-public-test-suite/PLAN.md``):
   Never a full-universe or full-history pull.
 - **No billed APIs.** Only free sources run. Key-gated free sources (FRED,
   OANDA) skip cleanly when their free key is absent; geo-restricted sources
-  (Kalshi / Polymarket) skip when blocked rather than fail.
+  skip when blocked rather than fail. Polymarket skips only a refusal that its
+  geoblock endpoint confirms, so that a retired endpoint fails.
 - **Provider-level, not script-level.** We call the same providers the
   ``data/**/download.py`` scripts use, so a provider/API change surfaces here
   without writing files or pulling gigabytes.
@@ -26,7 +27,10 @@ never per-PR (they touch the network).
 from __future__ import annotations
 
 import os
+import re
+from datetime import UTC, datetime, timedelta
 
+import httpx
 import pytest
 
 pytestmark = pytest.mark.drift
@@ -216,10 +220,10 @@ def test_fx_oanda_reachable():
 def test_prediction_markets_reachable():
     """Prediction-markets source (Kalshi) — geo-restricted, skip when blocked.
 
-    Kalshi and Polymarket restrict API access by jurisdiction, so a listing can
-    fail at the network layer from some regions even though the endpoints are
-    up. This dataset is optional; a geo/network block skips rather than fails so
-    the weekly job doesn't file spurious drift issues from a blocked runner.
+    Kalshi restricts API access by jurisdiction, so a listing can fail at the
+    network layer from some regions even though the endpoint is up. This dataset
+    is optional; a geo/network block skips rather than fails so the weekly job
+    doesn't file spurious drift issues from a blocked runner.
     """
     try:
         from ml4t.data.providers.kalshi import KalshiProvider
@@ -241,6 +245,53 @@ def test_prediction_markets_reachable():
     assert isinstance(markets, list) and markets[0].get("ticker"), (
         "prediction_markets: Kalshi listing shape changed (no 'ticker') — schema drift"
     )
+
+
+def _polymarket_geoblocked(exc: Exception) -> bool:
+    """Whether ``exc`` is a refused request from a region that Polymarket blocks.
+
+    The geoblock endpoint reports trading restrictions and says ``blocked`` also
+    where market data is served (US runners, for one). Only a 403 or 451 together
+    with that report counts; any other status, such as the 410 of a retired
+    endpoint, is drift.
+    """
+    if not re.match(r"polymarket: HTTP (403|451)\b", str(exc)):
+        return False
+    try:
+        response = httpx.get("https://polymarket.com/api/geoblock", timeout=10)
+        return response.raise_for_status().json()["blocked"] is True
+    except (httpx.HTTPError, ValueError, KeyError, TypeError):
+        return False
+
+
+def test_prediction_markets_polymarket_reachable():
+    """Prediction-markets source (Polymarket) — daily history of one active market.
+
+    Listing markets is not enough: the price history comes from another host, whose
+    endpoint Polymarket retired (HTTP 410) while the listing kept working.
+    """
+    from ml4t.data.providers.polymarket import PolymarketProvider
+
+    today = datetime.now(UTC).date()
+    week_ago = (today - timedelta(days=7)).isoformat()
+    provider = PolymarketProvider()
+    try:
+        # Listed by 24-hour volume. A market opened in the last week can have no
+        # completed price bucket yet, so take the busiest one that is older.
+        markets = provider.list_markets(active=True, closed=False, limit=100)
+        slug = next(
+            (m["slug"] for m in markets if m.get("startDate", week_ago) < week_ago),
+            None,
+        )
+        assert slug, "prediction_markets/polymarket: no listed market older than a week (drift?)"
+        df = provider.fetch_ohlcv(slug, week_ago, today.isoformat(), frequency="daily")
+    except Exception as exc:
+        if _polymarket_geoblocked(exc):
+            pytest.skip(f"Polymarket blocks this runner's region: {exc}")
+        raise
+    finally:
+        provider.close()
+    _assert_schema(df, {"timestamp", "symbol", "close"}, f"prediction_markets/polymarket {slug}")
 
 
 if __name__ == "__main__":

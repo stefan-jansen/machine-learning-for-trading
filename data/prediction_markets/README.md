@@ -71,6 +71,11 @@ Both loaders accept `symbols`, `start_date`, and `end_date` filters and
 return canonical `(timestamp, symbol, open, high, low, close, volume)`
 schema. Polymarket also surfaces a `category` column (provider label).
 
+Polymarket daily bars are built from price samples three hours apart (eight
+per UTC day), or twelve hours apart (two per day, at 00:00 and 12:00 UTC)
+before 2026-07-06. Their `volume` counts the samples and is not traded
+volume.
+
 ## Consumers
 
 - Chapter 2 — cross-asset EDA (demonstrates events-as-assets framing)
@@ -82,8 +87,8 @@ schema. Polymarket also surfaces a `category` column (provider label).
   candles. Kalshi's developer terms permit personal research use
   (https://kalshi.com/developers/terms). Cite "Kalshi" when publishing
   results.
-- **Polymarket**: public Gamma/CLOB endpoints; no API key for historical
-  candles. Polymarket's ToS permit read-only research use
+- **Polymarket**: public Gamma and Data API endpoints; no API key for
+  historical prices. Polymarket's ToS permit read-only research use
   (https://polymarket.com/terms-of-service). Cite "Polymarket" when
   publishing.
 - **Disk**: under 2 MB total for both venues (historical OHLCV only —
