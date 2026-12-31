@@ -19,6 +19,11 @@ intro. A cron that runs daily cannot keep a callout about a session that starts 
 which it did on the Sep 30 session. The courses section carries the same sessions
 with their dates attached, where a past one is visibly past.
 
+Discount codes come from a second source: the published copy of the course hub's offer
+record at OFFERS_URL. Each course link in the block carries the code that copy has running on
+that course, and only that one, so a new code appears and an ended one disappears on the next
+daily run with no edit here. A copy that cannot be read stops the run.
+
 Outside those markers, only tracking queries on existing marketing URLs change;
 the visible copy and affiliate links stay hand-edited.
 
@@ -46,9 +51,9 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 PROFILE_URL = "https://maven.com/stefan-jansen"
@@ -62,9 +67,14 @@ _tag_spec.loader.exec_module(marketing_links)
 EASTERN = ZoneInfo("America/New_York")
 RESEARCH_SERIES_ID = "4a6aef"
 RESEARCH_SERIES_LESSONS = {"cf69b8", "b7d06f", "bb56cd"}
-TRADING_OFFER_START = datetime(2026, 11, 1, tzinfo=EASTERN)
-# ML4T-WS-50 was paused Dec 1 and resumed Dec 4 for the run's last week (Stefan).
-TRADING_OFFER_END = datetime(2026, 12, 13, tzinfo=EASTERN)
+# Current public discount codes. The course hub keeps the record in a private repository and
+# publishes this copy of it; a code or a deadline changes there, never here. Each offer names a
+# Maven course slug, its code and its window as two instants, the end excluded:
+#   {"schema": 1, "offers": [{"course": "research-to-production", "code": "R2P-DEC",
+#     "starts": "2026-12-04T00:00:00-05:00", "ends": "2027-01-04T00:00:00-05:00"}]}
+OFFERS_URL = "https://gist.githubusercontent.com/stefan-jansen/e66c6a8095dea9cd14efed3f22f5de43/raw/offers.json"
+OFFERS_SCHEMA = 1
+COURSE_PATH = re.compile(r"^/stefan-jansen/([a-z0-9-]+)(?:/|$)")
 USER_AGENT = "ml4t-readme-offerings"
 
 NEXT_DATA_RE = re.compile(
@@ -140,6 +150,57 @@ def fetch_profile(url: str = PROFILE_URL) -> dict:
     return json.loads(match.group(1))["props"]["pageProps"]
 
 
+def fetch_offers(url: str = OFFERS_URL) -> list[dict]:
+    """The published offers, each with its window parsed, or ValueError naming what is wrong.
+
+    A copy that cannot be read stops the run rather than rendering the block without codes:
+    dropping a running discount from every link is a change nobody asked for.
+    """
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        copy = json.loads(resp.read().decode("utf-8"))
+    return parse_offers(copy)
+
+
+def parse_offers(copy: dict) -> list[dict]:
+    if copy.get("schema") != OFFERS_SCHEMA:
+        raise ValueError(f"offers copy has schema {copy.get('schema')!r}, not {OFFERS_SCHEMA}")
+    parsed = []
+    for offer in copy.get("offers", []):
+        try:
+            parsed.append(
+                {
+                    "course": offer["course"],
+                    "code": offer["code"],
+                    "starts": datetime.fromisoformat(offer["starts"]),
+                    "ends": datetime.fromisoformat(offer["ends"]),
+                }
+            )
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"offers copy holds an unreadable offer {offer!r}: {exc}") from exc
+    return parsed
+
+
+def with_offer(url: str, offers: list[dict], now: datetime) -> str:
+    """The course link with the code that applies to its course now, and no other code.
+
+    The code goes first in the query, where the tracking refresh leaves it. A code the link
+    carried before is dropped, so an ended code leaves the README on the first run after its
+    window closes.
+    """
+    parts = urlsplit(url)
+    course = COURSE_PATH.match(parts.path)
+    slug = course.group(1) if course else None
+    query = [(k, v) for k, v in parse_qsl(parts.query) if k != "promoCode"]
+    code = next(
+        (o["code"] for o in offers if o["course"] == slug and o["starts"] <= now < o["ends"]),
+        None,
+    )
+    if code:
+        query.insert(0, ("promoCode", code))
+    return urlunsplit(parts._replace(query=urlencode(query)))
+
+
 def parse_instant(value: str | None) -> datetime | None:
     if not value:
         return None
@@ -161,7 +222,9 @@ def span(start: datetime, end: datetime | None) -> str:
     return f"{first.strftime('%b %-d')} – {end.astimezone(EASTERN).strftime('%b %-d, %Y')}"
 
 
-def collect(props: dict, now: datetime) -> tuple[list[dict], list[dict], list[dict]]:
+def collect(
+    props: dict, now: datetime, offers: list[dict] | None = None
+) -> tuple[list[dict], list[dict], list[dict]]:
     """Return (upcoming free lessons, upcoming live cohorts, standing offerings).
 
     The first two are dated and sort soonest first. The third is what a reader can
@@ -170,7 +233,10 @@ def collect(props: dict, now: datetime) -> tuple[list[dict], list[dict], list[di
     self-paced seat and was absent from the README entirely, and
     `research-to-production` disappears from it between cohorts, which on
     2026-09-24 was both full courses missing from the page at once.
+
+    Every course link carries the code `offers` has running on that course at `now`.
     """
+    offers = offers or []
     lessons = []
     for item in props.get("free_items", {}).get("items", []):
         start = parse_instant(item.get("start_datetime"))
@@ -213,13 +279,7 @@ def collect(props: dict, now: datetime) -> tuple[list[dict], list[dict], list[di
         if start is None or start <= now:
             continue
         slug = course["course_slug"]
-        url = f"https://maven.com/stefan-jansen/{slug}"
-        if (
-            slug == "ml4t-ai-agents"
-            and start.astimezone(EASTERN).date() == date(2026, 12, 12)
-            and TRADING_OFFER_START <= now < TRADING_OFFER_END
-        ):
-            url += "?promoCode=ML4T-WS-50"
+        url = with_offer(f"https://maven.com/stefan-jansen/{slug}", offers, now)
         cohorts.append(
             {
                 "title": course["course_name"],
@@ -257,7 +317,7 @@ def collect(props: dict, now: datetime) -> tuple[list[dict], list[dict], list[di
             {
                 "title": course["course_name"],
                 "slug": slug,
-                "url": f"https://maven.com/stefan-jansen/{slug}",
+                "url": with_offer(f"https://maven.com/stefan-jansen/{slug}", offers, now),
                 "mode": mode,
                 "description": (course.get("course_description") or "").strip(),
             }
@@ -565,8 +625,14 @@ def main() -> int:
         print(f"could not read {PROFILE_URL}: {exc}", file=sys.stderr)
         return 2
 
+    try:
+        offers = fetch_offers()
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        print(f"could not read the offers copy {OFFERS_URL}: {exc}", file=sys.stderr)
+        return 2
+
     now = datetime.now(UTC)
-    lessons, cohorts, standing = collect(props, now)
+    lessons, cohorts, standing = collect(props, now, offers)
     allblock = render_all(lessons, cohorts, standing, recent_lessons(props, now))
     allblock = tag_readme_urls(allblock, allblock)
 
