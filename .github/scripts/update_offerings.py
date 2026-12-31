@@ -72,7 +72,7 @@ RESEARCH_SERIES_LESSONS = {"cf69b8", "b7d06f", "bb56cd"}
 # Maven course slug, its code and its window as two instants, the end excluded:
 #   {"schema": 1, "offers": [{"course": "research-to-production", "code": "R2P-DEC",
 #     "starts": "2026-12-04T00:00:00-05:00", "ends": "2027-01-04T00:00:00-05:00"}]}
-OFFERS_URL = "https://gist.githubusercontent.com/stefan-jansen/GIST_ID/raw/offers.json"
+OFFERS_URL = "https://gist.githubusercontent.com/stefan-jansen/e66c6a8095dea9cd14efed3f22f5de43/raw/offers.json"
 OFFERS_SCHEMA = 1
 COURSE_PATH = re.compile(r"^/stefan-jansen/([a-z0-9-]+)(?:/|$)")
 USER_AGENT = "ml4t-readme-offerings"
